@@ -28,15 +28,15 @@ export default function ProductCard({ p, rank }: { p: Product; rank?: number }) 
         )}
       </Link></Spot>
       <div className="pt-3.5 px-0.5">
-        <p className="text-[12px] text-sub">{p.brand}</p>
-        <Link href={`/products/${p.id}/`} className="text-[14.5px] leading-snug line-clamp-2 mt-0.5 hover:underline">{p.name}</Link>
+        <p className="text-[13px] text-sub">{p.brand}</p>
+        <Link href={`/products/${p.id}/`} className="text-[15.5px] leading-snug line-clamp-2 mt-0.5 hover:underline">{p.name}</Link>
         <p className="mt-1.5 flex items-baseline gap-1.5">
           {p.salePercent > 0 && <span className="text-cobalt font-bold">{p.salePercent}%</span>}
           <span className="font-bold">{won(salePrice(p))}</span>
           {p.salePercent > 0 && <span className="text-sub text-xs line-through">{won(p.price)}</span>}
         </p>
-        <p className="mt-1.5 flex items-center gap-2 text-[11.5px] text-sub">
-          <span className="flex items-center gap-0.5"><Star size={11} className="fill-ink text-ink" />{p.rating} ({p.reviews.toLocaleString()})</span>
+        <p className="mt-1.5 flex items-center gap-2 text-[13px] text-sub">
+          <span className="flex items-center gap-0.5"><Star size={12} className="fill-ink text-ink" />{p.rating} ({p.reviews.toLocaleString()})</span>
           {p.group === "skincare" && <span className="truncate">{p.skinTypes.slice(0, 2).map((s) => SKIN_KO[s]).join("·")}</span>}
         </p>
       </div>

@@ -79,3 +79,9 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 @keyframes bob { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-5px,0); } }
 .bob { animation: bob var(--d, 12s) ease-in-out infinite; }
 @keyframes swap { 0% { opacity: 0; transform: translateY(6px); } 12%,88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+
+/* 로고: 들어올 때 살짝 번지듯 나타나고, 가끔 은은한 빛이 지나간다 */
+@keyframes logo-in { from { opacity: 0; filter: blur(6px); letter-spacing: .08em; } to { opacity: 1; filter: none; letter-spacing: -0.01em; } }
+@keyframes logo-sheen { 0%, 70% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+.logo { background: linear-gradient(100deg, #111 40%, #9bb6cc 50%, #111 60%) 120% 0 / 250% 100% repeat-x; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: logo-in 1.4s cubic-bezier(.2,.7,.2,1) both, logo-sheen 7s ease-in-out 1.6s infinite; }

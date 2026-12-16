@@ -28,7 +28,7 @@ export default function Header() {
       <div className="bg-[#f1f1f0] text-ink/70 text-[12px] text-center py-2 px-4 tracking-wide">3만 원 이상 무료배송 · 첫 구매 15% 할인 쿠폰</div>
       <div className="mx-auto max-w-[1280px] px-4 md:px-8 h-[68px] flex items-center gap-6">
         <button className="md:hidden p-2 -ml-2" onClick={() => setOpen(!open)} aria-label="메뉴">{open ? <X size={22} /> : <Menu size={22} />}</button>
-        <Link href="/" className="font-display text-[34px] leading-none tracking-tight italic">gyeol</Link>
+        <Link href="/" className="logo font-display text-[27px] leading-none tracking-[-0.01em] italic">gyeol</Link>
         <nav className="hidden md:block ml-10 lg:ml-16">
           <ul className="flex items-center gap-6 text-[15px] font-medium">
             {NAV.filter((n) => !n.ai).map((n) => (
