@@ -69,7 +69,7 @@ export default function SkinTest() {
             <div className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-4">
               {routine.map((p, i) => <div key={p!.id}><p className="label text-cobalt mb-2">Step {String(i + 1).padStart(2, "0")}</p><ProductCard p={p!} /></div>)}
             </div>
-            <p className="mt-6 text-xs text-sub">규칙 기반 결과라 AI 비용이 들지 않아요. 의학적 진단은 아니에요.</p>
+            <p className="mt-6 text-xs text-sub">참고용 결과예요. 의학적 진단은 아니에요.</p>
           </section>
         </>
       )}
