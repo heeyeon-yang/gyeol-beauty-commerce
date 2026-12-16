@@ -5,7 +5,7 @@ import { MessageCircle, X, Send, Zap, Cpu, Brain, Settings2 } from "lucide-react
 import { useStore } from "./Store";
 import ProductArt from "./ProductArt";
 import { answer, type ChatReply, type Route } from "@/lib/router";
-import { salePrice, usd } from "@/lib/data";
+import { salePrice, usd, getProduct, type Product } from "@/lib/data";
 
 type Msg = { from: "me" | "bot"; text: string; r?: ChatReply };
 const API = process.env.NEXT_PUBLIC_CHAT_API; // 배포 시 Lambda URL. 없으면 브라우저에서 같은 라우터로 목업 응답.
@@ -34,7 +34,13 @@ export default function ChatWidget() {
     setMsgs((m) => [...m, { from: "me", text: q }]); setInput(""); setBusy(true);
     let r: ChatReply;
     if (API) {
-      r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: q, memberId: member?.id }) }).then((x) => x.json());
+      try {
+        const spent = msgs.reduce((a, m) => a + (m.r?.cost ?? 0), 0);
+        const j = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: q, memberId: member?.id, sessionSpent: spent }) }).then((x) => x.json());
+        r = { ...j, products: (j.productIds ?? []).map(getProduct).filter(Boolean) as Product[] };
+      } catch {
+        r = { ...answer(q, member), reason: "API unreachable, answered in browser" };
+      }
     } else {
       r = answer(q, member);
       await new Promise((ok) => setTimeout(ok, r.route === "cache" ? 250 : r.route === "small" ? 700 : 1400));
@@ -55,7 +61,7 @@ export default function ChatWidget() {
         <section className="fixed z-50 bottom-24 right-3 sm:right-5 w-[calc(100vw-24px)] sm:w-[400px] h-[min(640px,calc(100vh-130px))] bg-white rounded-3xl shadow-2xl border border-line flex flex-col overflow-hidden">
           <div className="px-5 py-4 bg-blush flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-rose text-white grid place-items-center font-black">g.</div>
-            <div className="flex-1"><p className="font-bold">gyeol Beauty Chat</p><p className="text-xs text-sub">{member ? `Hi ${member.name.split(" ")[0]} · ${member.skinType} skin` : "Ask about orders, products & routines"}</p></div>
+            <div className="flex-1"><p className="font-bold">gyeol Beauty Chat</p><p className="text-xs text-sub">{member ? `Hi ${member.name.split(" ")[0]} · ${member.skinType} skin` : "Ask about orders, products & routines"}{API ? "" : " · demo mode"}</p></div>
             <button onClick={() => setOps(!ops)} title="Show AI routing" className={`h-9 px-3 rounded-full text-xs font-semibold flex items-center gap-1 border ${ops ? "bg-ink text-white border-ink" : "border-line bg-white"}`}><Settings2 size={14} />Ops</button>
           </div>
           {ops && used.length > 0 && (
@@ -104,6 +110,9 @@ function Bot({ text, r, ops }: { text: string; r?: ChatReply; ops?: boolean }) {
           <span className={`inline-flex items-center gap-1 border rounded-full px-2 py-0.5 font-semibold ${R.cls}`}><R.icon size={11} />{R.label}</span>
           <span className="text-sub">{r.intent} · {fmt(r.cost)}{r.route !== "large" && ` (large: ${fmt(r.baseline)})`}</span>
           <span className="w-full text-sub">{r.reason}</span>
+          {r.steps && r.steps.length > 0 && (
+            <span className="w-full text-sub">{r.steps.map((s) => `${s.stage}${s.model ? ` (${s.model})` : ""}`).join(" → ")}</span>
+          )}
         </div>
       )}
     </div>

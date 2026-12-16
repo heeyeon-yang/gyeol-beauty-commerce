@@ -28,6 +28,17 @@ npm run dev          # http://localhost:3000 , 저장하면 화면 바로 반영
 ```
 Node.js 20 이상 필요.
 
+## 챗봇 백엔드까지 같이 보기
+터미널 2개:
+```bash
+# 1) 챗봇 API (server/README.md 참고, 기본 목업 모드라 비용 0)
+cd server && npm install && npm run dev
+# 2) 프론트: 루트에 .env.local 만들고 NEXT_PUBLIC_CHAT_API=http://localhost:8787/chat
+npm run dev
+```
+챗봇 Ops 토글을 켜면 단계별로 어떤 모델이 처리했는지(classify → judge 등) 보여요.
+API 주소가 없으면(GitHub Pages) 브라우저 안 데모 라우터로 동작.
+
 ## 배포
 - GitHub Pages: main에 푸시하면 `.github/workflows/pages.yml`이 자동 배포 (https://heeyeon-yang.github.io/gyeol-beauty-commerce/)
 - AWS: `npm run build` → `out/`을 S3 + CloudFront에 업로드 (basePath 없이)
