@@ -31,7 +31,7 @@ export default function ChatWidget() {
             <p className="font-semibold text-[15px] leading-tight">gyeol AI 상담</p>
             <p className="text-[12px] text-sub truncate">{member ? `${member.name}님 · ${SKIN_KO[member.skinType]} 피부` : "로그인 없이 상담 중"}{ops && msgs.length > 0 ? ` · AI 비용 ${(spent * 1400).toFixed(1)}원` : ""}</p>
           </div>
-          <button onClick={() => setOps(!ops)} title="AI 경로 표시" className={`h-8 px-2.5 rounded-md text-[12px] font-semibold border ${ops ? "bg-[#efeef2] text-[#111111] border-[#e6e3ee]" : "border-line text-sub"}`}>Ops</button>
+          <button onClick={() => setOps(!ops)} title="AI 경로 표시" className={`h-8 px-2.5 rounded-md text-[12px] font-semibold border ${ops ? "bg-[#efeef2] text-[#111111] border-[#e6e3ee]" : "border-line text-sub"}`}>시연 정보</button>
           <button onClick={reset} title="새 대화" className="h-8 w-8 grid place-items-center rounded-md text-sub hover:bg-ice"><RotateCcw size={16} /></button>
           <Link href="/ai/" onClick={() => setChatOpen(false)} title="크게 보기" className="h-8 w-8 grid place-items-center rounded-md text-sub hover:bg-ice"><Maximize2 size={16} /></Link>
           <button onClick={() => setChatOpen(false)} title="닫기" className="h-8 w-8 grid place-items-center rounded-md text-sub hover:bg-ice"><X size={18} /></button>

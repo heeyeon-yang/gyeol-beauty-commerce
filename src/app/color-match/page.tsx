@@ -111,7 +111,7 @@ export default function ColorMatch() {
           <p className="mt-16 eyebrow text-cobalt text-[15px]">Picked for you</p>
           <h3 className="mt-1 font-bold tracking-[-0.03em] text-[32px]">나에게 어울리는 컬러</h3>
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">{recs.map((p) => <ProductCard key={p!.id} p={p!} />)}</div>
-          <p className="mt-6 text-xs text-sub">브라우저에서 색 값으로 추정한 결과라 AI 비용이 들지 않아요. 조명에 따라 달라질 수 있으니 참고용으로 봐주세요.</p>
+          <p className="mt-6 text-xs text-sub">조명에 따라 달라질 수 있으니 참고용으로 봐주세요.</p>
         </section>
       )}
     </div>

@@ -60,7 +60,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<Pending>(null);
-  const [ops, setOps] = useState(true);
+  const [ops, setOps] = useState(false); // 시연 정보(경로·비용·응답 시간). 고객 화면에선 기본으로 숨김
   const flow = useRef<Flow>(null);
   const nid = useRef(1);
   const push = (m: Omit<Msg, "id">) => setMsgs((l) => [...l, { at: Date.now(), ...m, id: nid.current++ }]);
