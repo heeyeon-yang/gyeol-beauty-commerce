@@ -24,7 +24,7 @@ export default function Detail({ id }: { id: string }) {
     <div className="mx-auto max-w-[1280px] px-4 md:px-8 pt-8">
       <p className="text-sm text-sub"><Link href="/">홈</Link> / <Link href={`/products/?c=${p.category}`}>{catLabel(p.category)}</Link></p>
       <div className="mt-5 grid md:grid-cols-2 gap-10 md:gap-16">
-        <div className="rounded-[32px] overflow-hidden bg-ice"><ProductArt p={p} className="w-full aspect-square" fill /></div>
+        <div className="rounded-lg overflow-hidden bg-ice"><ProductArt p={p} className="w-full aspect-square" fill /></div>
         <div className="md:pt-4">
           <p className="text-sub">{p.brand}</p>
           <h1 className="mt-1 font-bold tracking-[-0.03em] text-[30px] md:text-[38px] leading-tight">{p.name}</h1>
@@ -76,7 +76,7 @@ export default function Detail({ id }: { id: string }) {
         <h2 className="font-bold tracking-[-0.03em] text-[28px]">리뷰</h2>
         <div className="mt-5 grid md:grid-cols-3 gap-4">
           {REVIEWS.map(([t, b], i) => (
-            <div key={i} className="rounded-[22px] bg-ice p-6"><p className="flex gap-0.5">{[...Array(5 - (i === 2 ? 1 : 0))].map((_, k) => <Star key={k} size={14} className="fill-ink" />)}</p><p className="mt-3 font-semibold">{t}</p><p className="mt-1.5 text-sm text-sub leading-relaxed">{b}</p></div>
+            <div key={i} className="rounded-lg bg-ice p-6"><p className="flex gap-0.5">{[...Array(5 - (i === 2 ? 1 : 0))].map((_, k) => <Star key={k} size={14} className="fill-ink" />)}</p><p className="mt-3 font-semibold">{t}</p><p className="mt-1.5 text-sm text-sub leading-relaxed">{b}</p></div>
           ))}
         </div>
         <p className="mt-2 text-xs text-sub">데모용 예시 리뷰예요</p>

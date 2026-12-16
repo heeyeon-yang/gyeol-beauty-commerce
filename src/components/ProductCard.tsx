@@ -9,7 +9,7 @@ export default function ProductCard({ p, rank }: { p: Product; rank?: number }) 
   const { add } = useStore();
   return (
     <div className="group">
-      <Link href={`/products/${p.id}/`} className="block relative rounded-[22px] overflow-hidden bg-ice">
+      <Link href={`/products/${p.id}/`} className="block relative rounded-lg overflow-hidden bg-ice">
         <ProductArt p={p} className="w-full aspect-[4/5] transition-transform duration-700 group-hover:scale-[1.04]" fill />
         {rank && <span className="absolute top-3 left-3 font-display italic text-[28px] leading-none text-ink/80">{String(rank).padStart(2, "0")}</span>}
         <div className="absolute top-3 right-3 flex flex-col gap-1 items-end">

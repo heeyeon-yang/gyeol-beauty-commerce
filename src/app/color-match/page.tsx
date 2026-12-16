@@ -62,7 +62,7 @@ export default function ColorMatch() {
           <p className="eyebrow text-cobalt text-[15px]">Find your color.</p>
           <h1 className="mt-2 font-bold tracking-[-0.03em] text-[38px] md:text-[52px] leading-[1.15]">내 피부에 맞는<br />컬러 찾기</h1>
           <p className="mt-5 text-sub text-[17px] leading-relaxed max-w-md">자연광에서 필터 없이 찍은 셀카를 올려주세요. 피부 톤은 브라우저 안에서 바로 계산하고, 사진은 기기 밖으로 나가지 않아요.</p>
-          <label className="mt-9 flex flex-col items-center justify-center gap-2 h-44 rounded-[24px] border border-dashed border-cobalt/40 hover:border-cobalt cursor-pointer bg-ice transition">
+          <label className="mt-9 flex flex-col items-center justify-center gap-2 h-44 rounded-lg border border-dashed border-cobalt/40 hover:border-cobalt cursor-pointer bg-ice transition">
             <Upload className="text-cobalt" /><span className="font-semibold">셀카 올리기</span><span className="text-xs text-sub">JPG, PNG</span>
             <input type="file" accept="image/*" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
           </label>
@@ -74,13 +74,13 @@ export default function ColorMatch() {
               </button>
             ))}
           </div>
-          <div className="mt-8 rounded-[24px] bg-ice p-6">
+          <div className="mt-8 rounded-lg bg-ice p-6">
             <p className="text-sm text-sub">질문 3개로 알아보기 ({quiz.length}/{QUIZ.length})</p>
             <p className="mt-2 font-bold tracking-[-0.03em] text-[22px]">{QUIZ[quiz.length].q}</p>
             <div className="mt-3 flex flex-wrap gap-2">{QUIZ[quiz.length].a.map(([l, t]) => <button key={l} onClick={() => answerQuiz(t)} className="h-10 px-4 rounded-full bg-white text-sm hover:bg-cobalt hover:text-white transition">{l}</button>)}</div>
           </div>
         </div>
-        <div className={`rounded-[32px] overflow-hidden bg-gradient-to-br from-white via-ice to-mist relative ${img ? "" : "aspect-[4/5] grid place-items-center"}`}>
+        <div className={`rounded-lg overflow-hidden bg-gradient-to-br from-white via-ice to-mist relative ${img ? "" : "aspect-[4/5] grid place-items-center"}`}>
           {!img && <Orbit className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] text-cobalt/25" />}
           <canvas ref={canvas} className={img ? "w-full cursor-crosshair" : "hidden"}
             onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); sample(((e.clientX - r.left) / r.width) * e.currentTarget.width, ((e.clientY - r.top) / r.height) * e.currentTarget.height); }} />
@@ -97,14 +97,14 @@ export default function ColorMatch() {
 
       {res && info && (
         <section id="result" className="mt-16 scroll-mt-28">
-          <div className="relative overflow-hidden rounded-[32px] bg-night text-white p-8 md:p-14 grid md:grid-cols-[1fr_1.2fr] gap-10 items-center">
-            <Orbit className="absolute -left-40 top-0 w-[1000px] text-white/15" />
+          <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-[#f1eff8] via-[#f6f1ec] to-[#f3e3d6] text-ink p-8 md:p-14 grid md:grid-cols-[1fr_1.2fr] gap-10 items-center">
+            
             <div className="relative">
-              <p className="eyebrow text-aqua text-[15px]">You are {info.en}.</p>
+              <p className="eyebrow font-display italic text-ink/60 text-[22px] text-[15px]">You are {info.en}.</p>
               <h2 className="mt-2 font-bold tracking-[-0.03em] text-[48px] md:text-[64px] leading-none">{info.title}</h2>
-              <p className="mt-4 text-white/80 text-[17px] leading-relaxed">{info.desc}</p>
-              <p className="mt-4 text-sm text-white/60">언더톤 <b className="text-white">{TONE_KO[res.tone]}</b> · 밝기 <b className="text-white">{{ light: "밝음", medium: "중간", deep: "깊음" }[res.depth]}</b> · 피부색 <span className="inline-block align-middle h-4 w-4 rounded-full" style={{ background: res.hex }} /></p>
-              <button onClick={() => ask(`나 ${info.title}인데 립 틴트랑 블러셔 추천해줘`)} className="mt-8 h-12 px-6 rounded-full bg-cobalt font-semibold hover:bg-cobalt-dark">AI 스타일리스트에게 묻기</button>
+              <p className="mt-4 text-ink/70 text-[17px] leading-relaxed">{info.desc}</p>
+              <p className="mt-4 text-sm text-sub">언더톤 <b className="text-ink">{TONE_KO[res.tone]}</b> · 밝기 <b className="text-ink">{{ light: "밝음", medium: "중간", deep: "깊음" }[res.depth]}</b> · 피부색 <span className="inline-block align-middle h-4 w-4 rounded-full" style={{ background: res.hex }} /></p>
+              <button onClick={() => ask(`나 ${info.title}인데 립 틴트랑 블러셔 추천해줘`)} className="mt-8 h-12 px-6 rounded-md bg-ink text-white font-medium hover:gap-3">AI 스타일리스트에게 묻기</button>
             </div>
             <div className="relative flex gap-2 md:gap-3">{info.palette.map((c) => <span key={c} className="flex-1 aspect-[1/2.2] rounded-full" style={{ background: c }} />)}</div>
           </div>
