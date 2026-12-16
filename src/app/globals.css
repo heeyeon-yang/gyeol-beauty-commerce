@@ -91,10 +91,11 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 .invite::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.7); animation: invite 6s cubic-bezier(.25,.6,.3,1) infinite; pointer-events: none; }
 
 /* 시연 정보 토글: 우리만 쓰는 버튼이라 하늘색으로 눈에 띄게, 켜지면 새틴처럼 천천히 흐른다 */
-.demo-pill { border-radius: 99px; border: 1px solid #9ccbe8; color: #2f6f96; background: #f2f8fc; transition: background .3s, color .3s; }
-.demo-pill:hover { background: #e6f2fa; }
-.demo-pill.is-on { background: linear-gradient(115deg, #a9d6f0 0%, #d3ecfa 20%, #a9d6f0 40%, #a2d1ee 55%, #dcf0fb 72%, #a9d6f0 100%) 0% 50% / 300% 100%;
-  border-color: #8fc4e6; color: #0d2a3d; animation: satin-drift 7s ease-in-out infinite alternate; }
+.demo-pill { border-radius: 99px; border: 1px solid #6fb3dd; color: #1f5f88; background: #fff; font-weight: 600; transition: background .3s, color .3s, border-color .3s; }
+.demo-pill:hover { background: #eef7fc; }
+/* 켰을 때만: 하늘색 새틴이 한 번 흐르고 멈춘다 */
+.demo-pill.is-on { background: linear-gradient(115deg, #a9d6f0 0%, #d3ecfa 20%, #a9d6f0 40%, #a2d1ee 55%, #dcf0fb 72%, #a9d6f0 100%) 100% 50% / 300% 100%;
+  border-color: #8fc4e6; color: #0d2a3d; animation: satin-drift 1.6s ease-out 1 both; }
 @keyframes satin-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .demo-pill.is-on { animation: none; } }
 
