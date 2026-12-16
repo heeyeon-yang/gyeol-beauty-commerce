@@ -2,7 +2,7 @@
  {
   "id": "P1001",
   "name": "소프트 데일리 클렌저",
-  "brand": "olø",
+  "brand": "OLO",
   "category": "cleanser",
   "group": "skincare",
   "shape": "tube",
@@ -26,7 +26,7 @@
  {
   "id": "P1002",
   "name": "소프트 데일리 클렌저 대용량",
-  "brand": "olø",
+  "brand": "OLO",
   "category": "cleanser",
   "group": "skincare",
   "shape": "tube",
@@ -2120,7 +2120,7 @@
   "hex": "#f0645a",
   "tone": "warm",
   "season": "spring",
-  "brand": "ÉLAN VITAL",
+  "brand": "ELAN VITAL",
   "category": "lip",
   "group": "makeup",
   "shape": "lipstick",
