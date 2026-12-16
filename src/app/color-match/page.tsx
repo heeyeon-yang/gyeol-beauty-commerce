@@ -97,7 +97,7 @@ export default function ColorMatch() {
 
       {res && info && (
         <section id="result" className="mt-16 scroll-mt-28">
-          <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-[#f1eff8] via-[#f6f1ec] to-[#f3e3d6] text-ink p-8 md:p-14 grid md:grid-cols-[1fr_1.2fr] gap-10 items-center">
+          <div className="relative overflow-hidden rounded-lg bg-gradient-to-br from-[#f6f6f5] via-[#f7f7f6] to-[#efedea] text-ink p-8 md:p-14 grid md:grid-cols-[1fr_1.2fr] gap-10 items-center">
             
             <div className="relative">
               <p className="eyebrow font-display italic text-ink/60 text-[22px] text-[15px]">You are {info.en}.</p>

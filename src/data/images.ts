@@ -1,3 +1,8 @@
-// 상품 실사 이미지 목록. public/products/{파일명}에 넣고 여기에 상품 id → 파일명을 적으면 일러스트 대신 사진이 보여요.
-// 예: P1021: "serum-green.jpg"
-export const PRODUCT_IMAGES: Record<string, string> = {};
+// 상품 사진 등록: public/products/ 에 파일을 넣고 상품 ID 또는 상품명 → 파일명을 적는다.
+// 사진이 없는 상품은 일러스트로 나온다.
+export const PRODUCT_IMAGES: Record<string, string> = {
+  "세라마이드 장벽 크림": "soma-barrier-cream.jpg",
+  "세라마이드 장벽 크림 대용량": "soma-barrier-cream.jpg",
+  "워터밤 젤 크림": "alba-gel-cream.jpg",
+  "워터밤 젤 크림 대용량": "alba-gel-cream.jpg",
+};

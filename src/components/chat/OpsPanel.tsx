@@ -14,8 +14,8 @@ export default function OpsPanel() {
   const tm = msgs.filter((m) => m.ms != null).map((m) => m.ms!);
   const avg = tm.length ? tm.reduce((a, b) => a + b, 0) / tm.length : 0;
   return (
-    <aside className="relative bg-[#f1eff8] flex flex-col min-h-0 border-l border-line overflow-hidden">
-      <div className="absolute -right-40 -top-40 w-[420px] h-[420px] rounded-full bg-[#c9d0fb] blur-[100px] opacity-70 pointer-events-none" />
+    <aside className="relative bg-[#f6f6f5] flex flex-col min-h-0 border-l border-line overflow-hidden">
+      <div className="absolute -right-40 -top-40 w-[420px] h-[420px] rounded-full bg-[#e6e3ee] blur-[100px] opacity-70 pointer-events-none" />
       <div className="relative px-7 pt-7 pb-6 border-b border-ink/10">
         <p className="label text-sub">Routing ops</p>
         <p className="mt-2 text-[13px] text-sub leading-[1.6]">질문마다 가장 싼 경로로 보내요.<br />코드 → Haiku → Sonnet</p>
@@ -34,7 +34,7 @@ export default function OpsPanel() {
             return (
               <div key={k} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
                 <span className="text-[13px] font-semibold">{n}</span>
-                <div className={`w-full rounded-sm transition-all duration-500 ${k === "cache" ? "bg-emerald-400" : k === "small" ? "bg-[#b9c4f7]" : "bg-[#4b57c9]"}`} style={{ height: `${Math.max(h, 3)}%` }} />
+                <div className={`w-full rounded-sm transition-all duration-500 ${k === "cache" ? "bg-emerald-400" : k === "small" ? "bg-[#cfccd9]" : "bg-[#111111]"}`} style={{ height: `${Math.max(h, 3)}%` }} />
                 <span className="text-[11px] text-sub whitespace-nowrap">{ROUTE[k].label}</span>
               </div>
             );
@@ -46,7 +46,7 @@ export default function OpsPanel() {
         {rs.length === 0 && <p className="text-[13px] text-sub">왼쪽에서 질문해 보세요.</p>}
         <ol className="space-y-3">
           {rs.slice().reverse().map((r, i) => (
-            <li key={i} className="text-[12px] leading-[1.6] border-l-2 pl-3" style={{ borderColor: r.route === "cache" ? "#34d399" : r.route === "small" ? "#b9c4f7" : "#4b57c9" }}>
+            <li key={i} className="text-[12px] leading-[1.6] border-l-2 pl-3" style={{ borderColor: r.route === "cache" ? "#34d399" : r.route === "small" ? "#cfccd9" : "#111111" }}>
               <p className="flex justify-between gap-2"><b className="font-semibold">{r.intent}</b><span className="text-sub">{fmt(r.cost)}</span></p>
               <p className="text-sub">{r.reason}</p>
             </li>
@@ -62,7 +62,7 @@ function Stat({ k, v, dim, accent }: { k: string; v: string; dim?: boolean; acce
   return (
     <div>
       <p className="text-[12px] text-sub">{k}</p>
-      <p className={`mt-1 text-[24px] font-bold tracking-[-0.03em] ${dim ? "text-sub line-through decoration-1" : accent ? "text-[#4b57c9]" : ""}`}>{v}</p>
+      <p className={`mt-1 text-[24px] font-bold tracking-[-0.03em] ${dim ? "text-sub line-through decoration-1" : accent ? "text-[#111111]" : ""}`}>{v}</p>
     </div>
   );
 }

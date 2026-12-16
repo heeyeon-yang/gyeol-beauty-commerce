@@ -11,7 +11,7 @@ import { products, bestSellers, newArrivals, CATEGORIES, SKIN_KO } from "@/lib/d
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const SKINS = [
-  { id: "dry", note: "세안 후 당기고 각질이 올라와요", g: "from-[#f3e3d6] to-[#f8f2ec]" },
+  { id: "dry", note: "세안 후 당기고 각질이 올라와요", g: "from-[#efedea] to-[#f8f2ec]" },
   { id: "oily", note: "오후만 되면 T존이 번들거려요", g: "from-[#e3ece6] to-[#f3f6f2]" },
   { id: "combination", note: "T존은 번들, 볼은 건조해요", g: "from-[#e6e8f7] to-[#f4f4fb]" },
   { id: "sensitive", note: "쉽게 붉어지고 따가워요", g: "from-[#f5e1e1] to-[#faf2f1]" },
@@ -34,7 +34,7 @@ export default function Home() {
     <>
       {/* Hero: 인물 사진 + 마우스 따라 움직이는 빛 */}
       <section className="px-3 md:px-5 pt-3">
-        <div ref={hero} onMouseMove={move} className="group relative overflow-hidden rounded-lg bg-[#c3cdd0] min-h-[600px] md:min-h-[calc(100vh-130px)] max-h-[860px]">
+        <div ref={hero} onMouseMove={move} className="group relative overflow-hidden bg-[#c3cdd0] min-h-[600px] md:min-h-[calc(100vh-130px)] max-h-[860px]">
           <img src={`${BASE}/hero/face.jpg`} alt="" className="kenburns absolute inset-y-0 right-0 h-full w-full md:w-[72%] object-cover object-[60%_30%] [mask-image:linear-gradient(90deg,transparent,#000_28%)]" /> {/* eslint-disable-line @next/next/no-img-element */}
           <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
             style={{ background: "radial-gradient(420px circle at var(--mx,70%) var(--my,40%), rgba(255,255,255,.28), transparent 60%)" }} />
@@ -43,11 +43,11 @@ export default function Home() {
             <p className="label text-ink/60 fade">Winter 2026 · Skin Edit</p>
             <div className="max-w-[520px]">
               <p className="rise font-display italic text-[28px] md:text-[34px] text-ink/80" style={{ animationDelay: "150ms" }}>Read your skin.</p>
-              <h1 className="rise mt-3 font-bold text-[40px] md:text-[64px] leading-[1.18] tracking-[-0.045em]" style={{ animationDelay: "300ms" }}>피부의 결을 읽고,<br />맞는 것만 고르다.</h1>
+              <h1 className="rise mt-3 font-semibold text-[38px] md:text-[56px] leading-[1.2] tracking-[-0.04em]" style={{ animationDelay: "300ms" }}>피부의 결을 읽고,<br />맞는 것만 고르다.</h1>
               <p className="rise mt-6 text-[16px] md:text-[17px] text-ink/70 leading-[1.75]" style={{ animationDelay: "450ms" }}>1분 피부 진단과 셀카 퍼스널 컬러로<br className="hidden md:block" />나에게 맞는 제품만 골라드려요.</p>
               <div className="rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: "600ms" }}>
-                <Link href="/skin-test/" className="h-[52px] px-7 rounded-md bg-ink text-white font-medium flex items-center gap-2 hover:gap-3 transition-all">피부 진단 시작 <ArrowRight size={17} /></Link>
-                <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="h-[52px] px-7 rounded-md bg-white/60 backdrop-blur font-medium hover:bg-white transition">AI에게 톤 물어보기</button>
+                <Link href="/skin-test/" className="h-[50px] px-7 bg-ink text-white text-[14px] font-medium flex items-center gap-2 hover:gap-3 transition-all">피부 진단 시작 <ArrowRight size={17} /></Link>
+                <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="h-[50px] px-7 border border-ink text-[14px] font-medium hover:bg-ink hover:text-white transition">AI에게 톤 물어보기</button>
               </div>
             </div>
             <div className="fade flex gap-8 text-[13px] text-ink/60" style={{ animationDelay: "900ms" }}>
@@ -84,7 +84,7 @@ export default function Home() {
       {/* AI: 질문이 어디로 가는지 보여주는 아크 그래픽 */}
       <section className="mt-28 relative overflow-hidden">
         <div className="absolute inset-0 grain pointer-events-none" />
-        <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[520px] rounded-full bg-[#c9d0fb] blur-[140px] opacity-60" />
+        <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[520px] rounded-full bg-[#e6e3ee] blur-[140px] opacity-60" />
         <div className="relative mx-auto max-w-[1280px] px-4 md:px-8">
           <Reveal className="text-center max-w-[640px] mx-auto">
             <p className="label text-sub">gyeol AI Advisor</p>
@@ -124,20 +124,29 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* 에디토리얼 밴드: 사진 확대 컷 */}
-      <Reveal as="section" className="px-3 md:px-5 mt-28">
-        <div className="relative overflow-hidden rounded-lg grid md:grid-cols-2 bg-[#e9e4dd]">
-          <div className="relative min-h-[360px] md:min-h-[520px] overflow-hidden">
-            <img src={`${BASE}/hero/face.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-[55%_78%] scale-[1.6] origin-[55%_78%] hover:scale-[1.7] transition-transform duration-[1.6s]" /> {/* eslint-disable-line @next/next/no-img-element */}
-          </div>
-          <div className="p-8 md:p-16 flex flex-col justify-center">
-            <p className="font-display italic text-[24px] text-ink/60">Less, but right.</p>
-            <p className="mt-4 font-bold text-[30px] md:text-[42px] leading-[1.3] tracking-[-0.04em]">많이 바르는 것보다<br />맞게 바르는 것.</p>
-            <p className="mt-6 text-[16px] text-ink/70 leading-[1.8] max-w-md">gyeol은 피부 타입, 고민, 톤을 기준으로 제품을 골라요. 진단 결과는 쇼핑하는 내내 상품마다 나에게 맞는지로 보여드려요.</p>
-            <Link href="/skin-test/" className="mt-9 w-fit text-[15px] font-medium border-b border-ink pb-1 hover:gap-3 flex items-center gap-2 transition-all">내 피부 알아보기 <ArrowRight size={16} /></Link>
-          </div>
+      {/* 에디토리얼 그리드: 사진·텍스트 교차 */}
+      <section className="mt-28 grid md:grid-cols-2">
+        <div className="grid grid-cols-2">
+          <Reveal className="aspect-square overflow-hidden"><Photo src="lineup.jpg" /></Reveal>
+          <Reveal delay={100} className="aspect-square p-6 md:p-10 flex flex-col justify-center">
+            <p className="text-[17px] font-semibold">맞는 것만, 고른다</p>
+            <span className="tag mt-4 w-fit">피부 타입 진단</span>
+            <p className="mt-6 text-[13px] text-sub leading-[1.8]">7개 질문으로 피부 타입과 고민을 찾아요. 진단 결과는 쇼핑하는 내내 상품마다 나에게 맞는지로 보여드려요.</p>
+            <Link href="/skin-test/" className="mt-6 text-[13px] underline underline-offset-4 w-fit">진단 시작</Link>
+          </Reveal>
+          <Reveal delay={100} className="aspect-square p-6 md:p-10 flex flex-col justify-end">
+            <p className="text-[17px] font-semibold">나의 톤을 읽는다</p>
+            <span className="tag mt-4 w-fit">퍼스널 컬러</span>
+            <p className="mt-6 text-[13px] text-sub leading-[1.8]">셀카 한 장으로 웜·쿨 톤을 읽고 립, 블러셔, 쿠션 컬러를 골라요. 사진은 기기 밖으로 나가지 않아요.</p>
+            <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="mt-6 text-[13px] underline underline-offset-4 w-fit">AI에게 묻기</button>
+          </Reveal>
+          <Reveal className="aspect-square overflow-hidden"><Photo src="lip-swatch.jpg" /></Reveal>
         </div>
-      </Reveal>
+        <Reveal delay={150} className="relative min-h-[520px] overflow-hidden">
+          <Photo src="brush.jpg" />
+          <p className="absolute left-8 bottom-8 text-[12px] text-ink/70 tracking-[.18em] uppercase">Less, but right.</p>
+        </Reveal>
+      </section>
 
       {/* By skin */}
       <Reveal as="section" className="mx-auto max-w-[1280px] px-4 md:px-8 mt-28">
@@ -165,4 +174,8 @@ export default function Home() {
       </Reveal>
     </>
   );
+}
+
+function Photo({ src }: { src: string }) {
+  return <img src={`${BASE}/hero/${src}`} alt="" loading="lazy" className="w-full h-full object-cover hover:scale-[1.04] transition-transform duration-[1.6s] ease-out" />; // eslint-disable-line @next/next/no-img-element
 }
