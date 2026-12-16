@@ -68,7 +68,7 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 .glass-btn:hover { background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(220,234,244,.55)); transform: translateY(-2px); }
 .bubble { position: absolute; border-radius: 9999px; background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.25) 22%, rgba(200,225,240,.12) 60%, rgba(255,255,255,.35) 100%); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(3px); box-shadow: inset -4px -6px 14px rgba(150,190,215,.25), 0 8px 24px rgba(80,110,140,.10); }
 /* 리퀴드 글래스: 굴절(지원 브라우저) + 블러 + 가장자리 반사광 */
-.liquid { isolation: isolate; border-radius: 9999px; color: #111; background: transparent;
+.liquid { isolation: isolate; border-radius: 9999px; color: #fff; background: transparent;
   backdrop-filter: blur(3px) saturate(1.05); -webkit-backdrop-filter: blur(3px) saturate(1.05);
   box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.9), inset -1px -1px 0 rgba(255,255,255,.4), inset 0 0 14px rgba(255,255,255,.35), 0 8px 24px rgba(40,50,60,.08);
   transition: box-shadow .8s, translate .8s, background .8s; }
@@ -98,11 +98,11 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 @keyframes satin-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .demo-pill.is-on { animation: none; } }
 
-/* 흰 글씨 유리 버튼: 아주 옅게 어둡게 깔아 흰 글씨가 읽히게 */
-.liquid.on-dark { background: linear-gradient(135deg, rgba(70,90,112,.22), rgba(70,90,112,.10)); }
-.liquid.on-dark:hover { background: linear-gradient(135deg, rgba(70,90,112,.24), rgba(70,90,112,.10)); }
 /* 버튼 옆 포인트 점 */
 @keyframes dot { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.7); opacity: .6; } }
-.dot { width: 9px; height: 9px; border-radius: 9999px; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.9); animation: dot 4s ease-in-out infinite; pointer-events: none; }
+.dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 9999px; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.9); animation: dot 4s ease-in-out infinite; pointer-events: none; }
+/* 얼굴 위 버튼: 움직임 없이 호버만 확실하게 */
+.face-btn { transition: transform .45s cubic-bezier(.2,.8,.2,1), background .45s, box-shadow .45s; }
+.face-btn:hover { transform: scale(1.07); translate: 0; background: rgba(255,255,255,.32); box-shadow: inset 1.5px 1.5px 0 #fff, inset -1px -1px 0 rgba(255,255,255,.7), inset 0 0 24px rgba(255,255,255,.6), 0 16px 36px rgba(40,50,60,.22); }
 /* 빈 곳에 떠 있는 연한 흰 블러 원 */
 .soft-orb { border-radius: 9999px; background: radial-gradient(circle at 40% 38%, rgba(255,255,255,.85), rgba(255,255,255,.35) 45%, rgba(255,255,255,0) 72%); filter: blur(1.5px); pointer-events: none; }
