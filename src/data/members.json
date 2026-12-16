@@ -1,8 +1,8 @@
 [
  {
   "id": "M001",
-  "name": "Emma Johnson",
-  "state": "IL",
+  "name": "정서연",
+  "state": "대구",
   "tier": "VIP",
   "skinType": "oily",
   "concerns": [
@@ -15,9 +15,9 @@
  },
  {
   "id": "M002",
-  "name": "Olivia Smith",
-  "state": "FL",
-  "tier": "Gold",
+  "name": "최지우",
+  "state": "제주",
+  "tier": "골드",
   "skinType": "sensitive",
   "concerns": [
    "anti-aging",
@@ -29,9 +29,9 @@
  },
  {
   "id": "M003",
-  "name": "Ava Brown",
-  "state": "IL",
-  "tier": "Silver",
+  "name": "조하윤",
+  "state": "대구",
+  "tier": "그린",
   "skinType": "dry",
   "concerns": [
    "anti-aging",
@@ -43,9 +43,9 @@
  },
  {
   "id": "M004",
-  "name": "Sophia Chen",
-  "state": "TX",
-  "tier": "Gold",
+  "name": "장민서",
+  "state": "인천",
+  "tier": "골드",
   "skinType": "dry",
   "concerns": [
    "redness",
@@ -57,9 +57,9 @@
  },
  {
   "id": "M005",
-  "name": "Mia Wilson",
-  "state": "CA",
-  "tier": "Bronze",
+  "name": "한수아",
+  "state": "서울",
+  "tier": "웰컴",
   "skinType": "sensitive",
   "concerns": [
    "hydration",
@@ -71,9 +71,9 @@
  },
  {
   "id": "M006",
-  "name": "Chloe Chen",
-  "state": "FL",
-  "tier": "Gold",
+  "name": "장지민",
+  "state": "제주",
+  "tier": "골드",
   "skinType": "normal",
   "concerns": [
    "redness",
@@ -85,8 +85,8 @@
  },
  {
   "id": "M007",
-  "name": "Grace Choi",
-  "state": "IL",
+  "name": "오예린",
+  "state": "대구",
   "tier": "VIP",
   "skinType": "sensitive",
   "concerns": [
@@ -99,9 +99,9 @@
  },
  {
   "id": "M008",
-  "name": "Lily Johnson",
-  "state": "IL",
-  "tier": "Silver",
+  "name": "정채원",
+  "state": "대구",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "brightening",
@@ -113,9 +113,9 @@
  },
  {
   "id": "M009",
-  "name": "Hannah Brown",
-  "state": "WA",
-  "tier": "Silver",
+  "name": "조다은",
+  "state": "부산",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "acne",
@@ -127,9 +127,9 @@
  },
  {
   "id": "M010",
-  "name": "Zoe Park",
-  "state": "CA",
-  "tier": "Bronze",
+  "name": "이유나",
+  "state": "서울",
+  "tier": "웰컴",
   "skinType": "dry",
   "concerns": [
    "pores",
@@ -141,9 +141,9 @@
  },
  {
   "id": "M011",
-  "name": "Ella Wilson",
-  "state": "WA",
-  "tier": "Bronze",
+  "name": "한소율",
+  "state": "부산",
+  "tier": "웰컴",
   "skinType": "normal",
   "concerns": [
    "redness",
@@ -155,9 +155,9 @@
  },
  {
   "id": "M012",
-  "name": "Nora Johnson",
-  "state": "GA",
-  "tier": "Bronze",
+  "name": "정하은",
+  "state": "대전",
+  "tier": "웰컴",
   "skinType": "normal",
   "concerns": [
    "anti-aging",
@@ -169,9 +169,9 @@
  },
  {
   "id": "M013",
-  "name": "Ruby Johnson",
-  "state": "FL",
-  "tier": "Silver",
+  "name": "정윤서",
+  "state": "제주",
+  "tier": "그린",
   "skinType": "oily",
   "concerns": [
    "hydration",
@@ -183,9 +183,9 @@
  },
  {
   "id": "M014",
-  "name": "Jade Garcia",
-  "state": "WA",
-  "tier": "Silver",
+  "name": "강가은",
+  "state": "부산",
+  "tier": "그린",
   "skinType": "sensitive",
   "concerns": [
    "brightening",
@@ -197,8 +197,8 @@
  },
  {
   "id": "M015",
-  "name": "Ivy Nguyen",
-  "state": "IL",
+  "name": "윤지아",
+  "state": "대구",
   "tier": "VIP",
   "skinType": "combination",
   "concerns": [
@@ -211,8 +211,8 @@
  },
  {
   "id": "M016",
-  "name": "Luna Choi",
-  "state": "WA",
+  "name": "오나연",
+  "state": "부산",
   "tier": "VIP",
   "skinType": "normal",
   "concerns": [
@@ -225,8 +225,8 @@
  },
  {
   "id": "M017",
-  "name": "Aria Park",
-  "state": "IL",
+  "name": "이서아",
+  "state": "대구",
   "tier": "VIP",
   "skinType": "combination",
   "concerns": [
@@ -239,9 +239,9 @@
  },
  {
   "id": "M018",
-  "name": "Maya Smith",
-  "state": "TX",
-  "tier": "Gold",
+  "name": "최예나",
+  "state": "인천",
+  "tier": "골드",
   "skinType": "combination",
   "concerns": [
    "redness",
@@ -253,9 +253,9 @@
  },
  {
   "id": "M019",
-  "name": "Leah Park",
-  "state": "NY",
-  "tier": "Silver",
+  "name": "이수빈",
+  "state": "경기",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "redness",
@@ -267,9 +267,9 @@
  },
  {
   "id": "M020",
-  "name": "Sarah Lee",
-  "state": "GA",
-  "tier": "Silver",
+  "name": "박다인",
+  "state": "대전",
+  "tier": "그린",
   "skinType": "oily",
   "concerns": [
    "dullness",
@@ -281,9 +281,9 @@
  },
  {
   "id": "M021",
-  "name": "Noah Chen",
-  "state": "NY",
-  "tier": "Gold",
+  "name": "장도윤",
+  "state": "경기",
+  "tier": "골드",
   "skinType": "sensitive",
   "concerns": [
    "dullness",
@@ -295,9 +295,9 @@
  },
  {
   "id": "M022",
-  "name": "Liam Garcia",
-  "state": "GA",
-  "tier": "Silver",
+  "name": "강민준",
+  "state": "대전",
+  "tier": "그린",
   "skinType": "sensitive",
   "concerns": [
    "brightening",
@@ -309,9 +309,9 @@
  },
  {
   "id": "M023",
-  "name": "Ethan Wilson",
-  "state": "FL",
-  "tier": "Silver",
+  "name": "한서준",
+  "state": "제주",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "anti-aging",
@@ -323,9 +323,9 @@
  },
  {
   "id": "M024",
-  "name": "Lucas Wilson",
-  "state": "GA",
-  "tier": "Bronze",
+  "name": "한지호",
+  "state": "대전",
+  "tier": "웰컴",
   "skinType": "sensitive",
   "concerns": [
    "pores",
@@ -337,8 +337,8 @@
  },
  {
   "id": "M025",
-  "name": "Ryan Lopez",
-  "state": "TX",
+  "name": "임현우",
+  "state": "인천",
   "tier": "VIP",
   "skinType": "dry",
   "concerns": [
@@ -351,9 +351,9 @@
  },
  {
   "id": "M026",
-  "name": "Daniel Brown",
-  "state": "IL",
-  "tier": "Silver",
+  "name": "조준서",
+  "state": "대구",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "anti-aging",
@@ -365,9 +365,9 @@
  },
  {
   "id": "M027",
-  "name": "Jin Chen",
-  "state": "WA",
-  "tier": "Silver",
+  "name": "장태윤",
+  "state": "부산",
+  "tier": "그린",
   "skinType": "combination",
   "concerns": [
    "hydration",
@@ -379,8 +379,8 @@
  },
  {
   "id": "M028",
-  "name": "Min Kim",
-  "state": "IL",
+  "name": "김시우",
+  "state": "대구",
   "tier": "VIP",
   "skinType": "dry",
   "concerns": [
@@ -393,9 +393,9 @@
  },
  {
   "id": "M029",
-  "name": "Yuna Garcia",
-  "state": "TX",
-  "tier": "Silver",
+  "name": "강은호",
+  "state": "인천",
+  "tier": "그린",
   "skinType": "combination",
   "concerns": [
    "redness",
@@ -407,8 +407,8 @@
  },
  {
   "id": "M030",
-  "name": "Sora Kim",
-  "state": "IL",
+  "name": "김하람",
+  "state": "대구",
   "tier": "VIP",
   "skinType": "sensitive",
   "concerns": [
@@ -421,9 +421,9 @@
  },
  {
   "id": "M031",
-  "name": "Emma Nguyen",
-  "state": "WA",
-  "tier": "Bronze",
+  "name": "윤서연",
+  "state": "부산",
+  "tier": "웰컴",
   "skinType": "oily",
   "concerns": [
    "dullness",
@@ -435,9 +435,9 @@
  },
  {
   "id": "M032",
-  "name": "Olivia Johnson",
-  "state": "NY",
-  "tier": "Gold",
+  "name": "정지우",
+  "state": "경기",
+  "tier": "골드",
   "skinType": "oily",
   "concerns": [
    "brightening",
@@ -449,8 +449,8 @@
  },
  {
   "id": "M033",
-  "name": "Ava Lopez",
-  "state": "CA",
+  "name": "임하윤",
+  "state": "서울",
   "tier": "VIP",
   "skinType": "combination",
   "concerns": [
@@ -463,9 +463,9 @@
  },
  {
   "id": "M034",
-  "name": "Sophia Park",
-  "state": "CA",
-  "tier": "Bronze",
+  "name": "이민서",
+  "state": "서울",
+  "tier": "웰컴",
   "skinType": "dry",
   "concerns": [
    "acne",
@@ -477,9 +477,9 @@
  },
  {
   "id": "M035",
-  "name": "Mia Nguyen",
-  "state": "IL",
-  "tier": "Bronze",
+  "name": "윤수아",
+  "state": "대구",
+  "tier": "웰컴",
   "skinType": "normal",
   "concerns": [
    "hydration",
@@ -491,9 +491,9 @@
  },
  {
   "id": "M036",
-  "name": "Chloe Garcia",
-  "state": "FL",
-  "tier": "Silver",
+  "name": "강지민",
+  "state": "제주",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "pores",
@@ -505,9 +505,9 @@
  },
  {
   "id": "M037",
-  "name": "Grace Nguyen",
-  "state": "TX",
-  "tier": "Silver",
+  "name": "윤예린",
+  "state": "인천",
+  "tier": "그린",
   "skinType": "combination",
   "concerns": [
    "pores",
@@ -519,9 +519,9 @@
  },
  {
   "id": "M038",
-  "name": "Lily Lopez",
-  "state": "WA",
-  "tier": "Silver",
+  "name": "임채원",
+  "state": "부산",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "hydration",
@@ -533,9 +533,9 @@
  },
  {
   "id": "M039",
-  "name": "Hannah Kim",
-  "state": "IL",
-  "tier": "Silver",
+  "name": "김다은",
+  "state": "대구",
+  "tier": "그린",
   "skinType": "normal",
   "concerns": [
    "hydration",
@@ -547,9 +547,9 @@
  },
  {
   "id": "M040",
-  "name": "Zoe Choi",
-  "state": "IL",
-  "tier": "Bronze",
+  "name": "오유나",
+  "state": "대구",
+  "tier": "웰컴",
   "skinType": "combination",
   "concerns": [
    "pores",

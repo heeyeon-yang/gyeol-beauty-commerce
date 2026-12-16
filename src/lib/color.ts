@@ -29,9 +29,9 @@ export function analyze(pixels: Uint8ClampedArray): ToneResult {
   return { tone, season, depth, hex, ...lab, hue };
 }
 
-export const SEASON_INFO: Record<Season, { title: string; desc: string; palette: string[] }> = {
-  spring: { title: "Warm Spring", desc: "Bright, clear and warm. Coral, peach and apricot make your skin glow.", palette: ["#f0645a", "#f4907a", "#f5a07a", "#ffd08a", "#9fd3a8"] },
-  summer: { title: "Cool Summer", desc: "Soft and cool. Rose, lavender and powdery pink keep you looking fresh.", palette: ["#d9718b", "#f3a6b8", "#b27a8e", "#a9c1e8", "#c7b8e6"] },
-  autumn: { title: "Warm Autumn", desc: "Deep and earthy. Brick, cinnamon and gold add richness.", palette: ["#a6453c", "#b8735e", "#c9694a", "#c9945a", "#7c8a4a"] },
-  winter: { title: "Cool Winter", desc: "Vivid and high-contrast. Berry, fuchsia and true red suit you best.", palette: ["#9c2a4f", "#d1307a", "#c4162e", "#6e4a5c", "#2d3a8c"] },
+export const SEASON_INFO: Record<Season, { title: string; en: string; desc: string; palette: string[] }> = {
+  spring: { title: "봄 웜톤", en: "Warm Spring", desc: "밝고 맑은 웜톤이에요. 코랄, 피치, 애프리콧 컬러가 얼굴을 환하게 살려줘요.", palette: ["#f0645a", "#f4907a", "#f5a07a", "#ffd08a", "#9fd3a8"] },
+  summer: { title: "여름 쿨톤", en: "Cool Summer", desc: "부드럽고 시원한 쿨톤이에요. 로즈, 라벤더, 파우더 핑크가 맑아 보이게 해줘요.", palette: ["#d9718b", "#f3a6b8", "#b27a8e", "#a9c1e8", "#c7b8e6"] },
+  autumn: { title: "가을 웜톤", en: "Warm Autumn", desc: "깊고 차분한 웜톤이에요. 브릭, 시나몬, 골드 컬러가 분위기를 더해줘요.", palette: ["#a6453c", "#b8735e", "#c9694a", "#c9945a", "#7c8a4a"] },
+  winter: { title: "겨울 쿨톤", en: "Cool Winter", desc: "선명하고 대비가 강한 쿨톤이에요. 베리, 푸시아, 클래식 레드가 가장 잘 어울려요.", palette: ["#9c2a4f", "#d1307a", "#c4162e", "#6e4a5c", "#2d3a8c"] },
 };

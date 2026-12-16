@@ -1,9 +1,9 @@
 // 캐시 경로로 바로 답하는 FAQ (모델 호출 없음)
 export const FAQ = [
-  { id: "shipping-fee", keys: ["shipping fee", "shipping cost", "free shipping", "how much is shipping", "배송비"], q: "How much is shipping?", a: "Orders over $50 ship free anywhere in the US. Under $50, it's a flat $5.99." },
-  { id: "shipping-time", keys: ["how long", "delivery time", "shipping time", "when will", "배송 기간", "얼마나 걸"], q: "How long does delivery take?", a: "Most US orders arrive 4–7 business days after they ship. Express (2–3 days) is available at checkout." },
-  { id: "return", keys: ["return policy", "refund policy", "can i return", "반품", "환불"], q: "What's your return policy?", a: "Unopened items can be returned within 30 days of delivery. Go to My Orders → Request return, and we'll email a prepaid label." },
-  { id: "payment", keys: ["payment", "paypal", "apple pay", "credit card", "결제"], q: "Which payment methods do you accept?", a: "Visa, Mastercard, AmEx, PayPal, Apple Pay and Afterpay." },
-  { id: "authentic", keys: ["authentic", "genuine", "fake", "정품"], q: "Are your products authentic?", a: "Yes. Every item ships directly from the brand's official warehouse in Korea or our US fulfillment center." },
-  { id: "points", keys: ["points", "reward", "membership", "포인트", "등급"], q: "How do points work?", a: "You earn 3–7% back in points depending on your tier. 100 points = $1 off at checkout." },
+  { id: "shipping-fee", keys: ["배송비", "무료배송", "무료 배송", "shipping"], q: "배송비가 얼마예요?", a: "3만 원 이상 구매하시면 무료 배송이에요. 그 미만은 배송비 3,000원이 붙어요." },
+  { id: "shipping-time", keys: ["배송 기간", "언제 와", "언제 도착", "며칠", "얼마나 걸"], q: "배송은 얼마나 걸려요?", a: "평일 오후 2시 전 주문은 당일 출고되고, 보통 1~2일 안에 도착해요. 제주·도서산간은 하루 이틀 더 걸릴 수 있어요." },
+  { id: "return", keys: ["반품", "환불", "교환 규정", "반품 규정"], q: "반품·환불은 어떻게 해요?", a: "미개봉 상품은 받은 날로부터 30일 안에 반품할 수 있어요. 마이페이지 > 주문 내역에서 신청하면 회수 기사님이 방문해요." },
+  { id: "payment", keys: ["결제", "카드", "네이버페이", "카카오페이", "무통장"], q: "결제 수단은 뭐가 있어요?", a: "신용·체크카드, 네이버페이, 카카오페이, 토스페이, 무통장 입금을 지원해요." },
+  { id: "authentic", keys: ["정품", "가품"], q: "정품인가요?", a: "네, 모든 상품은 브랜드 공식 물류센터에서 바로 출고되는 정품이에요." },
+  { id: "points", keys: ["포인트", "적립", "등급", "멤버십"], q: "포인트는 어떻게 쌓여요?", a: "등급에 따라 결제 금액의 1~5%가 포인트로 쌓이고, 1포인트 = 1원으로 바로 쓸 수 있어요." },
 ];

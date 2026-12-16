@@ -6,47 +6,47 @@ const pick = (a) => a[Math.floor(rnd() * a.length)];
 const int = (a, b) => a + Math.floor(rnd() * (b - a + 1));
 const pickN = (a, n) => [...a].sort(() => rnd() - 0.5).slice(0, n);
 
-const BRANDS = ["Haneul", "Dalbit Lab", "Mulgyeol", "Soop & Co", "Bom Skin", "Gaeul Studio", "Yeoreum", "Pure Ri"];
+const BRANDS = ["하늘결", "달빛랩", "물결", "숲앤코", "봄스킨", "가을스튜디오", "여름", "퓨어리"];
 const SKIN = ["dry", "oily", "combination", "sensitive", "normal"];
 const CONCERNS = ["hydration", "acne", "redness", "brightening", "pores", "anti-aging", "dullness"];
 
 const SKINCARE = [
-  { cat: "cleanser", shape: "tube", names: ["Rice Water Foam Cleanser", "Low pH Gel Cleanser", "Mugwort Cleansing Balm", "Green Tea Cleansing Oil", "Amino Bubble Cleanser"], price: [12, 24] },
-  { cat: "toner", shape: "bottle", names: ["Cica Calming Toner", "Birch Sap Essence Toner", "Heartleaf Clear Toner", "Rice Bran Milky Toner", "AHA BHA Daily Toner"], price: [16, 28] },
-  { cat: "serum", shape: "dropper", names: ["Green Tea Hydro Serum", "Vitamin C Glow Serum", "Niacinamide 10 Serum", "Peptide Firming Ampoule", "Propolis Honey Ampoule", "Centella Repair Serum"], price: [22, 42] },
-  { cat: "moisturizer", shape: "jar", names: ["Snail Repair Cream", "Ceramide Barrier Cream", "Water Bomb Gel Cream", "Ginseng Night Cream", "Oat Soothing Cream"], price: [20, 48] },
-  { cat: "sunscreen", shape: "tube", names: ["Daily Mild Sun Cream SPF50+", "Aqua Sun Gel SPF50+", "Tone-up Sun Base SPF50+", "Mineral Sun Milk SPF50+"], price: [15, 26] },
-  { cat: "mask", shape: "sachet", names: ["Tea Tree Sheet Mask", "Collagen Overnight Mask", "Clay Pore Mask", "Honey Glow Sleeping Mask"], price: [3, 28] },
+  { cat: "cleanser", shape: "tube", names: ["라이스 워터 폼 클렌저", "약산성 젤 클렌저", "쑥 클렌징 밤", "그린티 클렌징 오일", "아미노 버블 클렌저"], price: [12000, 24000] },
+  { cat: "toner", shape: "bottle", names: ["시카 카밍 토너", "자작나무 수액 에센스 토너", "어성초 클리어 토너", "미강 밀키 토너", "AHA BHA 데일리 토너"], price: [16000, 28000] },
+  { cat: "serum", shape: "dropper", names: ["그린티 하이드로 세럼", "비타민C 글로우 세럼", "나이아신아마이드 10 세럼", "펩타이드 탄력 앰플", "프로폴리스 허니 앰플", "센텔라 리페어 세럼"], price: [22000, 42000] },
+  { cat: "moisturizer", shape: "jar", names: ["달팽이 리페어 크림", "세라마이드 장벽 크림", "워터밤 젤 크림", "인삼 나이트 크림", "오트 진정 크림"], price: [20000, 48000] },
+  { cat: "sunscreen", shape: "tube", names: ["데일리 마일드 선크림 SPF50+", "아쿠아 선젤 SPF50+", "톤업 선베이스 SPF50+", "미네랄 선밀크 SPF50+"], price: [15000, 26000] },
+  { cat: "mask", shape: "sachet", names: ["티트리 시트 마스크", "콜라겐 오버나이트 마스크", "클레이 모공 마스크", "허니 글로우 슬리핑 마스크"], price: [3000, 28000] },
 ];
 // 이름 키워드로 용기 색을 정해서 같은 라인은 같은 색으로 보이게
-const COLOR_BY = [[/green tea|cica|mugwort|heartleaf|tea tree|centella|oat/i, "#7fb48f"], [/rice|birch|mineral/i, "#d8c3a2"], [/vitamin c|aha|apricot/i, "#f0a45d"],
-  [/snail|collagen|rose/i, "#e79aa6"], [/honey|propolis|ginseng/i, "#e9bb5a"], [/water|aqua|hydro|gel/i, "#7fb0e3"], [/peptide|ceramide|niacinamide/i, "#b49ddf"], [/clay|amino|daily|tone-up/i, "#a9b8c9"]];
+const COLOR_BY = [[/그린티|시카|쑥|어성초|티트리|센텔라|오트/, "#8fc4a6"], [/라이스|미강|자작나무|미네랄/, "#d9cdb8"], [/비타민|AHA/, "#f2b27a"],
+  [/달팽이|콜라겐/, "#e8a9b6"], [/허니|프로폴리스|인삼/, "#e6c27a"], [/워터|아쿠아|하이드로|젤/, "#86bfe6"], [/펩타이드|세라마이드|나이아신/, "#a9b4e8"], [/클레이|아미노|데일리|톤업/, "#b4c3d2"]];
 const colorFor = (n) => (COLOR_BY.find(([re]) => re.test(n)) || [0, "#c9b8a8"])[1];
 
 // 색조: 톤(웜/쿨/뉴트럴), 시즌
 const SHADES = {
   lip: [
-    ["Coral Crush", "#f0645a", "warm", "spring"], ["Peach Fizz", "#f4907a", "warm", "spring"], ["Brick Rose", "#a6453c", "warm", "autumn"],
-    ["Cinnamon Nude", "#b8735e", "warm", "autumn"], ["Rose Petal", "#d9718b", "cool", "summer"], ["Berry Jam", "#9c2a4f", "cool", "winter"],
-    ["Fuchsia Pop", "#d1307a", "cool", "winter"], ["Mauve Mist", "#b27a8e", "cool", "summer"], ["Classic Red", "#c4162e", "neutral", "winter"], ["Milk Tea", "#c48e7c", "neutral", "autumn"],
+    ["코랄 크러시", "#f0645a", "warm", "spring"], ["피치 피즈", "#f4907a", "warm", "spring"], ["브릭 로즈", "#a6453c", "warm", "autumn"],
+    ["시나몬 누드", "#b8735e", "warm", "autumn"], ["로즈 페탈", "#d9718b", "cool", "summer"], ["베리 잼", "#9c2a4f", "cool", "winter"],
+    ["푸시아 팝", "#d1307a", "cool", "winter"], ["모브 미스트", "#b27a8e", "cool", "summer"], ["클래식 레드", "#c4162e", "neutral", "winter"], ["밀크티", "#c48e7c", "neutral", "autumn"],
   ],
   cheek: [
-    ["Apricot", "#f5a07a", "warm", "spring"], ["Terracotta", "#c9694a", "warm", "autumn"], ["Baby Pink", "#f3a6b8", "cool", "summer"],
-    ["Plum Flush", "#b4587a", "cool", "winter"], ["Soft Peach", "#f2b195", "neutral", "spring"],
+    ["애프리콧", "#f5a07a", "warm", "spring"], ["테라코타", "#c9694a", "warm", "autumn"], ["베이비 핑크", "#f3a6b8", "cool", "summer"],
+    ["플럼 플러시", "#b4587a", "cool", "winter"], ["소프트 피치", "#f2b195", "neutral", "spring"],
   ],
   base: [
-    ["17 Porcelain", "#f3d9c6", "cool", "summer"], ["19 Light Ivory", "#efd2b8", "neutral", "summer"], ["21 Natural Beige", "#e8c4a2", "neutral", "spring"],
-    ["21W Warm Ivory", "#ebc59c", "warm", "spring"], ["23 Sand", "#d9ae86", "warm", "autumn"], ["25 Honey", "#c89a70", "warm", "autumn"], ["13C Snow", "#f6e0d6", "cool", "winter"],
+    ["17 포슬린", "#f3d9c6", "cool", "summer"], ["19 라이트 아이보리", "#efd2b8", "neutral", "summer"], ["21 내추럴 베이지", "#e8c4a2", "neutral", "spring"],
+    ["21W 웜 아이보리", "#ebc59c", "warm", "spring"], ["23 샌드", "#d9ae86", "warm", "autumn"], ["25 허니", "#c89a70", "warm", "autumn"], ["13C 스노우", "#f6e0d6", "cool", "winter"],
   ],
   eye: [
-    ["Golden Hour", "#c9945a", "warm", "autumn"], ["Peach Sunset", "#e7a17a", "warm", "spring"], ["Rosy Taupe", "#a8838a", "cool", "summer"], ["Smoky Plum", "#6e4a5c", "cool", "winter"],
+    ["골든 아워", "#c9945a", "warm", "autumn"], ["피치 선셋", "#e7a17a", "warm", "spring"], ["로지 토프", "#a8838a", "cool", "summer"], ["스모키 플럼", "#6e4a5c", "cool", "winter"],
   ],
 };
 const MAKEUP = [
-  { cat: "lip", shape: "lipstick", lines: ["Velvet Lip Tint", "Glass Glow Tint", "Matte Lip Crayon", "Water Lip Gloss"], price: [11, 22] },
-  { cat: "cheek", shape: "compact", lines: ["Cloud Blush", "Cream Cheek Balm"], price: [13, 20] },
-  { cat: "base", shape: "cushion", lines: ["Cover Cushion SPF50+", "Skin Fit Foundation"], price: [24, 38] },
-  { cat: "eye", shape: "palette", lines: ["Mood Eye Palette"], price: [26, 34] },
+  { cat: "lip", shape: "lipstick", lines: ["벨벳 립 틴트", "글래스 글로우 틴트", "매트 립 크레용", "워터 립 글로스"], price: [11000, 22000] },
+  { cat: "cheek", shape: "compact", lines: ["클라우드 블러셔", "크림 치크 밤"], price: [13000, 20000] },
+  { cat: "base", shape: "cushion", lines: ["커버 쿠션 SPF50+", "스킨핏 파운데이션"], price: [24000, 38000] },
+  { cat: "eye", shape: "palette", lines: ["무드 아이 팔레트"], price: [26000, 34000] },
 ];
 
 const products = [];
@@ -55,12 +55,12 @@ for (const g of SKINCARE) {
   for (const n of g.names) {
     for (let v = 0; v < 2; v++) {
       const brand = pick(BRANDS);
-      const size = g.cat === "mask" ? (v ? "5 sheets" : "1 sheet") : `${pick([30, 50, 100, 150, 200])}ml`;
+      const size = g.cat === "mask" ? (v ? "5매" : "1매") : `${pick([30, 50, 100, 150, 200])}ml`;
       const skinTypes = pickN(SKIN, int(2, 4));
-      const p = Math.round((g.price[0] + rnd() * (g.price[1] - g.price[0])) * (v ? 1.6 : 1)) - 0.01;
+      const p = (g.price[0] + rnd() * (g.price[1] - g.price[0])) * (v ? 1.6 : 1);
       products.push({
-        id: `P${++id}`, name: v ? `${n} Jumbo` : n, brand, category: g.cat, group: "skincare", shape: g.shape,
-        color: colorFor(n), price: +p.toFixed(2), salePercent: rnd() < 0.35 ? pick([10, 15, 20, 30]) : 0,
+        id: `P${++id}`, name: v ? `${n} 대용량` : n, brand, category: g.cat, group: "skincare", shape: g.shape,
+        color: colorFor(n), price: Math.round(p / 100) * 100, salePercent: rnd() < 0.35 ? pick([10, 15, 20, 30]) : 0,
         rating: +(4 + rnd() * 0.95).toFixed(1), reviews: int(40, 9800), stock: rnd() < 0.08 ? 0 : int(3, 500), size,
         skinTypes, concerns: pickN(CONCERNS, int(1, 3)),
         isNew: rnd() < 0.15, tags: [],
@@ -75,7 +75,7 @@ for (const g of MAKEUP) {
       if (rnd() < 0.25) continue;
       products.push({
         id: `P${++id}`, name: `${line} #${shade}`, line, shade, hex, tone, season, brand, category: g.cat, group: "makeup", shape: g.shape,
-        color: hex, price: +(g.price[0] + rnd() * (g.price[1] - g.price[0])).toFixed(0) - 0.01,
+        color: hex, price: Math.round((g.price[0] + rnd() * (g.price[1] - g.price[0])) / 100) * 100,
         salePercent: rnd() < 0.3 ? pick([10, 20, 25]) : 0, rating: +(4 + rnd() * 0.95).toFixed(1), reviews: int(20, 12000),
         stock: rnd() < 0.08 ? 0 : int(3, 400), size: g.cat === "lip" ? "4g" : g.cat === "base" ? "15g" : "6g",
         skinTypes: SKIN, concerns: [], isNew: rnd() < 0.2, tags: [],
@@ -86,17 +86,17 @@ for (const g of MAKEUP) {
 // 랭킹 태그
 [...products].sort((a, b) => b.reviews - a.reviews).slice(0, 12).forEach((p) => p.tags.push("best"));
 
-const FIRST = ["Emma", "Olivia", "Ava", "Sophia", "Mia", "Chloe", "Grace", "Lily", "Hannah", "Zoe", "Ella", "Nora", "Ruby", "Jade", "Ivy", "Luna", "Aria", "Maya", "Leah", "Sarah", "Noah", "Liam", "Ethan", "Lucas", "Ryan", "Daniel", "Jin", "Min", "Yuna", "Sora"];
-const LAST = ["Kim", "Park", "Lee", "Smith", "Johnson", "Garcia", "Brown", "Nguyen", "Chen", "Lopez", "Wilson", "Choi"];
-const STATES = ["CA", "NY", "TX", "WA", "IL", "NJ", "GA", "FL"];
-const STATUS = ["Delivered", "Delivered", "Delivered", "Shipped", "Preparing", "Return requested"];
+const FIRST = ["서연", "지우", "하윤", "민서", "수아", "지민", "예린", "채원", "다은", "유나", "소율", "하은", "윤서", "가은", "지아", "나연", "서아", "예나", "수빈", "다인", "도윤", "민준", "서준", "지호", "현우", "준서", "태윤", "시우", "은호", "하람"];
+const LAST = ["김", "이", "박", "최", "정", "강", "조", "윤", "장", "임", "한", "오"];
+const STATES = ["서울", "경기", "인천", "부산", "대구", "광주", "대전", "제주"];
+const STATUS = ["배송 완료", "배송 완료", "배송 완료", "배송 중", "상품 준비 중", "반품 접수"];
 const members = [];
 const orders = [];
 let oid = 1040;
 for (let i = 0; i < 40; i++) {
   const m = {
-    id: `M${String(i + 1).padStart(3, "0")}`, name: `${FIRST[i % FIRST.length]} ${pick(LAST)}`,
-    state: pick(STATES), tier: pick(["Bronze", "Silver", "Silver", "Gold", "VIP"]),
+    id: `M${String(i + 1).padStart(3, "0")}`, name: `${pick(LAST)}${FIRST[i % FIRST.length]}`,
+    state: pick(STATES), tier: pick(["웰컴", "그린", "그린", "골드", "VIP"]),
     skinType: pick(SKIN), concerns: pickN(CONCERNS, 2), tone: pick(["warm", "cool", "neutral"]), points: int(0, 4200),
     joined: `202${int(4, 6)}-${String(int(1, 12)).padStart(2, "0")}-${String(int(1, 28)).padStart(2, "0")}`,
   };
@@ -107,8 +107,8 @@ for (let i = 0; i < 40; i++) {
     orders.push({
       id: `GK-${++oid}`, memberId: m.id, status, items,
       orderedAt: `2026-${pick(["10", "11", "12"])}-${String(int(1, 15)).padStart(2, "0")}`,
-      carrier: status === "Preparing" ? null : pick(["UPS", "USPS", "FedEx"]),
-      eta: status === "Delivered" ? null : `2026-12-${int(18, 24)}`,
+      carrier: status === "상품 준비 중" ? null : pick(["CJ대한통운", "롯데택배", "한진택배"]),
+      eta: status === "배송 완료" ? null : `2026-12-${int(18, 24)}`,
     });
   }
 }
