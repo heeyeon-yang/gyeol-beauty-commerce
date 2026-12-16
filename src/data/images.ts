@@ -20,7 +20,11 @@ export const HAS_PHOTO = (id: string) => id in PRODUCT_IMAGES;
 export const PRODUCT_HOVER: Record<string, string> = {
   ...ids(["P1035", "P1036"], "soma-cream-texture.jpg"),
   ...ids(["P1043", "P1044"], "soma-sun-texture.jpg"),
-  ...ids(["P1037", "P1038"], "soma-sun-texture.jpg"),
+  ...ids(["P1037", "P1038"], "alba-texture.jpg"),
+  ...ids(["P1021", "P1022"], "verde-texture.jpg"),
+  ...ids(["P1001", "P1002"], "olo-texture.jpg"),
+  ...ids(["P1102", "P1103", "P1104", "P1105", "P1106", "P1107", "P1108"], "aura-texture.jpg"),
+  ...ids(["P1065", "P1085"], "lip-tint-texture.jpg"),
   ...ids(["P1096", "P1097", "P1098", "P1099", "P1100", "P1101"], "plan-cushion-texture.jpg"),
   ...ids(["P1091", "P1092", "P1093", "P1094", "P1095"], "jade-blush-texture.jpg"),
 };
