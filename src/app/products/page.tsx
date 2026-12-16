@@ -39,8 +39,8 @@ function List() {
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 md:px-8 pt-12">
-      <p className="eyebrow text-cobalt text-[20px]">Shop</p>
-      <h1 className="mt-1 font-serif text-[36px] md:text-[44px]">{title}</h1>
+      <p className="eyebrow text-cobalt text-[15px]">Shop</p>
+      <h1 className="mt-1 font-bold tracking-[-0.03em] text-[36px] md:text-[44px]">{title}</h1>
       {c === "cart" && <p className="mt-2 text-sub">{list.length}개 상품 · 합계 <b className="text-ink">{won(total)}</b> · 결제는 데모 범위에 없어요</p>}
       {c !== "cart" && (
         <>

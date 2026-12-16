@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Star, Plus } from "lucide-react";
-import ProductArt from "./ProductArt";
+import ProductArt from "./ProductImage";
 import { useStore } from "./Store";
 import { salePrice, won, SKIN_KO, type Product } from "@/lib/data";
 

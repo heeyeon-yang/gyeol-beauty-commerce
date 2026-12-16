@@ -14,6 +14,7 @@ const NAV = [
   { href: "/products/?c=sale", label: "특가" },
   { href: "/skin-test/", label: "피부 진단", ai: true },
   { href: "/color-match/", label: "퍼스널 컬러", ai: true },
+  { href: "/ai/", label: "AI 상담", ai: true },
 ];
 
 export default function Header() {
