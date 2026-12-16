@@ -24,8 +24,8 @@ export default function Header() {
   const router = useRouter();
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   return (
-    <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-line">
-      <div className="bg-night text-white/80 text-[12px] text-center py-2 px-4 tracking-wide">3만 원 이상 무료배송 · 첫 구매 15% 할인 쿠폰</div>
+    <header className="sticky top-0 z-40 bg-ivory/85 backdrop-blur-xl border-b border-line">
+      <div className="bg-[#e9e4dd] text-ink/70 text-[12px] text-center py-2 px-4 tracking-wide">3만 원 이상 무료배송 · 첫 구매 15% 할인 쿠폰</div>
       <div className="mx-auto max-w-[1280px] px-4 md:px-8 h-[68px] flex items-center gap-6">
         <button className="md:hidden p-2 -ml-2" onClick={() => setOpen(!open)} aria-label="메뉴">{open ? <X size={22} /> : <Menu size={22} />}</button>
         <Link href="/" className="font-display text-[34px] leading-none tracking-tight italic">gyeol</Link>

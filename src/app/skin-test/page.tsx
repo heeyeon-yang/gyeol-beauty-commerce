@@ -40,7 +40,7 @@ export default function SkinTest() {
         </div>
       ) : (
         <>
-          <section className="relative overflow-hidden rounded-[32px] p-8 md:p-14 grid md:grid-cols-[1.3fr_1fr] gap-8 items-center bg-gradient-to-br from-white via-ice to-mist">
+          <section className="relative overflow-hidden rounded-lg p-8 md:p-14 grid md:grid-cols-[1.3fr_1fr] gap-8 items-center bg-gradient-to-br from-white via-ice to-mist">
             <Orbit className="absolute -right-40 -top-20 w-[900px] text-cobalt/25" />
             <GlassOrb className="absolute right-[6%] bottom-[8%] w-40 h-40 float" hue={info.hue} />
             <div>

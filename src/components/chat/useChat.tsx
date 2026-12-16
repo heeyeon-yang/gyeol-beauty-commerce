@@ -9,7 +9,7 @@ import { products, getProduct, SKIN_KO, TONE_KO, CONCERN_KO, type Product, type 
 
 export type Option = { label: string; value: string };
 export type Msg = {
-  id: number; from: "me" | "bot"; text: string; tag?: string; image?: string;
+  id: number; from: "me" | "bot"; text: string; tag?: string; image?: string; ms?: number; at?: number;
   r?: ChatReply; products?: Product[]; reasons?: Record<string, string>;
   options?: Option[]; follow?: string[];
   card?: { kind: "skin"; type: string; concern: string } | { kind: "tone"; res: ToneResult };
@@ -50,7 +50,8 @@ export function reasonFor(p: Product, ctx: { skin?: string; tone?: string; conce
   return bits.join(" · ");
 }
 
-type Ctx = { msgs: Msg[]; busy: boolean; ops: boolean; setOps: (v: boolean) => void; send: (t: string) => void; choose: (o: Option) => void; upload: (f: File, mode: "photo" | "barcode") => void; reset: () => void };
+export type Pending = { route?: "cache" | "small" | "large"; real: boolean } | null;
+type Ctx = { msgs: Msg[]; busy: boolean; pending: Pending; ops: boolean; setOps: (v: boolean) => void; send: (t: string) => void; choose: (o: Option) => void; upload: (f: File, mode: "photo" | "barcode") => void; reset: () => void };
 const C = createContext<Ctx>(null as unknown as Ctx);
 export const useChat = () => useContext(C);
 
@@ -58,10 +59,11 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const { member, chatSeed, clearSeed, setProfile } = useStore();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<Pending>(null);
   const [ops, setOps] = useState(true);
   const flow = useRef<Flow>(null);
   const nid = useRef(1);
-  const push = (m: Omit<Msg, "id">) => setMsgs((l) => [...l, { ...m, id: nid.current++ }]);
+  const push = (m: Omit<Msg, "id">) => setMsgs((l) => [...l, { at: Date.now(), ...m, id: nid.current++ }]);
   const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
   const ctx = () => ({ skin: member?.skinType, tone: member?.tone });
 
@@ -102,8 +104,12 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     setBusy(true);
+    // 응답 시간: 질문을 보낸 순간부터 답이 화면에 뜨기 직전까지 실제로 잰다.
+    // API 연결 시엔 Lambda + Bedrock 왕복 시간이 그대로 찍히고, 데모 모드에선 경로별 가상 지연이 들어간다.
+    const t0 = performance.now();
     let r: ChatReply;
     if (API) {
+      setPending({ real: true });
       try {
         const spent = msgs.reduce((a, m) => a + (m.r?.cost ?? 0), 0);
         const j = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: t, memberId: member?.id, sessionSpent: spent }) }).then((x) => x.json());
@@ -111,11 +117,14 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       } catch { r = { ...answer(t, member), reason: "API 연결 실패 → 브라우저 데모 라우터로 응답" }; }
     } else {
       r = answer(t, member);
-      await wait(r.route === "cache" ? 300 : r.route === "small" ? 800 : 1500);
+      setPending({ route: r.route, real: false });
+      await wait(r.route === "cache" ? 350 : r.route === "small" ? 1100 : 2300);
     }
+    const ms = Math.round(performance.now() - t0);
+    setPending(null);
     const tag = TAG[r.intent] ?? "안내";
     const c = { ...ctx(), skin: SKIN_IN.find(([re]) => re.test(t))?.[1] ?? member?.skinType, concern: undefined as string | undefined };
-    push({ from: "bot", tag, text: r.text, r, products: r.products, reasons: Object.fromEntries((r.products ?? []).map((p) => [p.id, reasonFor(p, c)])), follow: FOLLOW[tag] });
+    push({ from: "bot", tag, text: r.text, r, ms, products: r.products, reasons: Object.fromEntries((r.products ?? []).map((p) => [p.id, reasonFor(p, c)])), follow: FOLLOW[tag] });
     setBusy(false);
   }
 
@@ -170,5 +179,5 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     im.src = url;
   }
 
-  return <C.Provider value={{ msgs, busy, ops, setOps, send, choose, upload, reset: () => { setMsgs([]); flow.current = null; } }}>{children}</C.Provider>;
+  return <C.Provider value={{ msgs, busy, pending, ops, setOps, send, choose, upload, reset: () => { setMsgs([]); flow.current = null; } }}>{children}</C.Provider>;
 }
