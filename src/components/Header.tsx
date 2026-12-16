@@ -31,11 +31,14 @@ export default function Header() {
         <Link href="/" className="font-display text-[34px] leading-none tracking-tight italic">gyeol</Link>
         <nav className="hidden md:block ml-10 lg:ml-16">
           <ul className="flex items-center gap-6 text-[15px] font-medium">
-            {NAV.map((n) => (
-              <li key={n.label}>{n.ai
-                ? <Link href={n.href} className="ai-pill flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[14px]"><Sparkle className="w-2.5 h-2.5 text-[#5f8fb0]" />{n.label}</Link>
-                : <Link href={n.href} className="py-2 hover:opacity-60 transition">{n.label}</Link>}</li>
+            {NAV.filter((n) => !n.ai).map((n) => (
+              <li key={n.label}><Link href={n.href} className="py-2 hover:opacity-60 transition">{n.label}</Link></li>
             ))}
+            <li className="flex items-center gap-1.5 ml-2">
+              {NAV.filter((n) => n.ai).map((n) => (
+                <Link key={n.label} href={n.href} className="ai-pill flex items-center gap-1.5 h-8 px-3 rounded-full text-[13.5px]"><Sparkle className="w-2.5 h-2.5 text-[#7d9fb8]" />{n.label}</Link>
+              ))}
+            </li>
           </ul>
         </nav>
         <form onSubmit={(e) => { e.preventDefault(); const q = new FormData(e.currentTarget).get("q"); router.push(`/products/?q=${encodeURIComponent(String(q ?? ""))}`); }}
