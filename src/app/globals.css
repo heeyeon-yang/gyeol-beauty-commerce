@@ -1,37 +1,33 @@
 @import "tailwindcss";
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
-@import "@fontsource/gowun-batang/korean-400.css";
-@import "@fontsource/gowun-batang/korean-700.css";
-@import "@fontsource/gowun-batang/latin-400.css";
 @import "@fontsource/cormorant-garamond/latin-400.css";
 @import "@fontsource/cormorant-garamond/latin-400-italic.css";
 @import "@fontsource/cormorant-garamond/latin-500.css";
 
 @theme {
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Gowun Batang", "Cormorant Garamond", serif;
-  --font-display: "Cormorant Garamond", "Gowun Batang", serif;
+    --font-display: "Cormorant Garamond", serif;
   --color-ink: #0f1420;
   --color-sub: #6b7480;
   --color-line: #e3e8ee;
   --color-ice: #f3f7fa;
   --color-mist: #e6eff5;
   --color-aqua: #9fd4e6;
-  --color-cobalt: #2343d6;
-  --color-cobalt-dark: #1a33a8;
+  --color-cobalt: #1e56ff;
+  --color-cobalt-dark: #1443d6;
   --color-night: #0b0d14;
   /* 예전 이름 호환 */
-  --color-rose: #2343d6;
+  --color-rose: #1e56ff;
   --color-cream: #f3f7fa;
   --color-blush: #eef4f8;
   --color-sage: #e8f3ef;
 }
 
 html { scroll-behavior: smooth; }
-body { @apply bg-white text-ink antialiased; font-family: var(--font-sans); word-break: keep-all; }
+body { @apply bg-white text-ink antialiased; font-family: var(--font-sans); word-break: keep-all; line-height: 1.6; letter-spacing: -0.01em; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
-.eyebrow { font-family: var(--font-display); font-style: italic; letter-spacing: .02em; }
+.eyebrow { font-weight: 600; letter-spacing: -.01em; }
 .label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
 .glass { background: rgba(255,255,255,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.7); }
 @keyframes drift { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(-2%,1.5%,0) rotate(-2deg); } }

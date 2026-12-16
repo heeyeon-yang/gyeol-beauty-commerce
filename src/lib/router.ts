@@ -1,7 +1,7 @@
 // 상담 질문 → 유형 분류 → 캐시 / 소형 / 대형 경로 선택.
 // 실제 배포 시 같은 로직이 Lambda에서 돌고, 소형·대형 경로만 Bedrock을 호출한다.
 import { FAQ } from "@/data/faq";
-import { products, orders, getProduct, salePrice, won, SKIN_KO, TONE_KO, type Member, type Product } from "@/lib/data";
+import { products, orders, getProduct, salePrice, won, SKIN_KO, TONE_KO, CONCERN_KO, type Member, type Product } from "@/lib/data";
 
 export type Route = "cache" | "small" | "large";
 export type ChatReply = {
@@ -36,6 +36,12 @@ export function answer(input: string, member: Member | null): ChatReply {
     }
   }
 
+  // 1-b) 클레임 후속 선택: 정해진 처리라 코드로
+  if (/교환으로|환불로|상담원/.test(t)) {
+    const kind = /교환/.test(t) ? "교환" : /환불/.test(t) ? "환불" : "상담원 연결";
+    return done("cache", "접수", "후속 선택 버튼 → 코드로 접수 처리", kind === "상담원 연결" ? "뷰티 어드바이저에게 연결해 드릴게요. 평균 대기 시간은 2분이에요." : `${kind} 접수가 완료됐어요. 회수 기사님이 1~2일 안에 방문할 예정이고, 진행 상황은 알림톡으로 보내드릴게요.`, 0, 0);
+  }
+
   // 2) 불만·트러블 → 고급
   if (UPSET.test(t)) {
     const last = member ? orders.filter((o) => o.memberId === member.id).at(-1) : undefined;
@@ -61,6 +67,15 @@ export function answer(input: string, member: Member | null): ChatReply {
       ? `${named.name}은 지금 재고 ${named.stock}개 있고, ${won(salePrice(named))}${named.salePercent ? `(${named.salePercent}% 할인 중)` : ""}이에요.`
       : `${named.name}은 지금 품절이에요. 재입고되면 알림 보내드릴까요?`;
     return done("small", "재고·가격", "상품명 + 재고/가격 키워드 → 단순 조회", txt, 300, 50, [named]);
+  }
+
+  // 4-b) 상품 검색 (카테고리 + 고민) → 저가
+  const CAT: [RegExp, string][] = [[/선크림|선케어|자외선/, "sunscreen"], [/세럼|앰플/, "serum"], [/토너|스킨/, "toner"], [/클렌|세안/, "cleanser"], [/마스크|팩/, "mask"], [/크림|보습/, "moisturizer"], [/립|틴트/, "lip"], [/블러셔|치크/, "cheek"], [/쿠션|파운데이션/, "base"], [/섀도|팔레트/, "eye"]];
+  const cat = CAT.find(([re]) => re.test(t))?.[1];
+  if (cat && !COMPLEX.test(t)) {
+    const concern = [["redness", /붉|진정/], ["hydration", /수분|건조|촉촉/], ["acne", /트러블|여드름/], ["pores", /모공/], ["brightening", /미백|톤업|칙칙/]].find(([, re]) => (re as RegExp).test(t))?.[0] as string | undefined;
+    const picks = products.filter((p) => p.category === cat && p.stock > 0 && (!concern || p.concerns.includes(concern))).sort((a, b) => b.reviews - a.reviews).slice(0, 3);
+    return done("small", "상품 검색", `카테고리${concern ? " + 고민" : ""} 검색 → 저가 모델이 요약`, picks.length ? `${concern ? `${CONCERN_KO[concern]} 고민에 맞는 ` : "인기 있는 "}제품 ${picks.length}개를 찾았어요. 리뷰가 많은 순서로 보여드릴게요.` : "조건에 맞는 재고가 지금은 없어요. 비슷한 제품으로 찾아볼까요?", 520, 70, picks);
   }
 
   // 5) 추천 → 고급

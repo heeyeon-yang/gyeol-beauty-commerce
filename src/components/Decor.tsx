@@ -7,7 +7,7 @@ export function Ribbon({ className = "" }: { className?: string }) {
           <stop offset="0" stopColor="#ffffff" stopOpacity=".95" />
           <stop offset=".35" stopColor="#bfe3f0" />
           <stop offset=".6" stopColor="#5fb4d6" />
-          <stop offset="1" stopColor="#2343d6" stopOpacity=".9" />
+          <stop offset="1" stopColor="#1e56ff" stopOpacity=".9" />
         </linearGradient>
         <linearGradient id="rb2" x1="1" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#e9f5fa" stopOpacity=".9" />
@@ -46,4 +46,16 @@ export function GlassOrb({ className = "", hue = "#7fc4de" }: { className?: stri
 
 export function Sparkle({ className = "" }: { className?: string }) {
   return <svg viewBox="0 0 24 24" className={className} aria-hidden><path d="M12 0 C12.6 7 17 11.4 24 12 C17 12.6 12.6 17 12 24 C11.4 17 7 12.6 0 12 C7 11.4 11.4 7 12 0Z" fill="currentColor" /></svg>;
+}
+
+// 데이터 시각화 느낌의 세로 막대 패턴 (에보플 레퍼런스)
+export function Bars({ className = "", count = 90, color = "#1e56ff" }: { className?: string; count?: number; color?: string }) {
+  return (
+    <svg viewBox={`0 0 ${count * 8} 120`} preserveAspectRatio="none" className={className} aria-hidden>
+      {Array.from({ length: count }).map((_, i) => {
+        const h = 30 + Math.abs(Math.sin(i * 0.37) * 50 + Math.sin(i * 0.11) * 30);
+        return <rect key={i} x={i * 8} y={120 - h} width="1.6" height={h} fill={color} opacity={0.25 + (i / count) * 0.6} />;
+      })}
+    </svg>
+  );
 }

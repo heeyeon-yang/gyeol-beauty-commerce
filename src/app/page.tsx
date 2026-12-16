@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import ProductArt from "@/components/ProductArt";
+import ProductArt from "@/components/ProductImage";
 import { useStore } from "@/components/Store";
 import { Ribbon, Orbit, GlassOrb, Sparkle } from "@/components/Decor";
 import { products, bestSellers, newArrivals, CATEGORIES, getProduct, SKIN_KO } from "@/lib/data";
@@ -41,8 +41,8 @@ export default function Home() {
           </div>
           <div className="relative mx-auto max-w-[1280px] px-6 md:px-10 pt-16 md:pt-24 grid md:grid-cols-[1.15fr_1fr] gap-10 items-end">
             <div>
-              <p className="eyebrow text-[22px] text-cobalt">Read your skin, find your gyeol.</p>
-              <h1 className="mt-4 font-serif text-[42px] md:text-[68px] leading-[1.12] tracking-[-0.02em]">피부의 결을 읽고,<br />맞는 것만 고르다.</h1>
+              <p className="eyebrow text-[15px] text-cobalt">Read your skin, find your gyeol.</p>
+              <h1 className="mt-4 font-bold tracking-[-0.03em] text-[42px] md:text-[68px] leading-[1.2] tracking-[-0.04em]">피부의 결을 읽고,<br />맞는 것만 고르다.</h1>
               <p className="mt-6 text-[17px] text-ink/70 max-w-md leading-relaxed">1분 피부 진단과 셀카 퍼스널 컬러로 나에게 맞는 제품만 골라드려요. 고민이 생기면 AI 뷰티 상담에 물어보세요.</p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/skin-test/" className="h-[52px] px-7 rounded-full bg-cobalt text-white font-semibold flex items-center gap-2 hover:bg-cobalt-dark shadow-lg shadow-cobalt/25">1분 피부 진단 <ArrowRight size={18} /></Link>
@@ -89,7 +89,7 @@ export default function Home() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="label text-white/50">AI Beauty Lab</p>
-                <h2 className="mt-4 font-serif text-[34px] md:text-[48px] leading-[1.2]">내 피부를 아는 가장 쉬운 방법</h2>
+                <h2 className="mt-4 font-bold tracking-[-0.03em] text-[34px] md:text-[48px] leading-[1.2]">내 피부를 아는 가장 쉬운 방법</h2>
               </div>
               <p className="max-w-sm text-white/60 text-[15px] leading-relaxed">답이 정해진 건 바로, 판단이 필요한 건 똑똑한 AI가. 질문마다 알맞은 방식으로 답해서 빠르고 합리적이에요.</p>
             </div>
@@ -116,7 +116,7 @@ export default function Home() {
       {/* Ranking */}
       <section className="mx-auto max-w-[1280px] px-4 md:px-8 mt-24">
         <div className="flex items-end justify-between gap-4 flex-wrap">
-          <div><p className="eyebrow text-cobalt text-[20px]">Weekly best</p><h2 className="mt-1 font-serif text-[32px] md:text-[40px]">이번 주 랭킹</h2></div>
+          <div><p className="eyebrow text-cobalt text-[15px]">Weekly best</p><h2 className="mt-1 font-bold tracking-[-0.03em] text-[32px] md:text-[40px]">이번 주 랭킹</h2></div>
           <Link href="/products/?c=best" className="text-sm text-sub hover:text-ink flex items-center gap-1">전체 보기 <ArrowRight size={15} /></Link>
         </div>
         <div className="mt-6 flex gap-2 overflow-x-auto no-scrollbar">
@@ -131,15 +131,15 @@ export default function Home() {
 
       {/* By skin */}
       <section className="mx-auto max-w-[1280px] px-4 md:px-8 mt-24">
-        <p className="eyebrow text-cobalt text-[20px]">Shop by skin</p>
-        <h2 className="mt-1 font-serif text-[32px] md:text-[40px]">피부 타입별 추천</h2>
+        <p className="eyebrow text-cobalt text-[15px]">Shop by skin</p>
+        <h2 className="mt-1 font-bold tracking-[-0.03em] text-[32px] md:text-[40px]">피부 타입별 추천</h2>
         {member && <p className="text-sub mt-2">{member.name}님은 {SKIN_KO[member.skinType]} 피부예요. 맞는 카드를 표시해 뒀어요.</p>}
         <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
           {SKINS.map((s) => (
             <Link key={s.id} href={`/products/?skin=${s.id}`}
               className={`relative overflow-hidden rounded-[24px] bg-ice p-6 min-h-52 flex flex-col justify-between hover:-translate-y-1 transition ${member?.skinType === s.id ? "ring-2 ring-cobalt" : ""}`}>
               <GlassOrb className="absolute -right-6 -top-6 w-32 h-32" hue={s.hue} />
-              <span className="relative font-serif text-[26px]">{SKIN_KO[s.id]}</span>
+              <span className="relative font-bold tracking-[-0.03em] text-[26px]">{SKIN_KO[s.id]}</span>
               <span className="relative text-[14px] text-sub leading-snug">{s.note}</span>
             </Link>
           ))}
@@ -152,8 +152,8 @@ export default function Home() {
           <Ribbon className="absolute inset-0 w-full h-full opacity-40 mix-blend-screen" />
           <GlassOrb className="absolute right-[10%] top-1/2 -translate-y-1/2 w-40 h-40 md:w-64 md:h-64 float" hue="#bfe3f0" />
           <div className="relative max-w-xl">
-            <p className="eyebrow text-[22px] text-white/80">Less, but right.</p>
-            <p className="mt-4 font-serif text-[30px] md:text-[44px] leading-[1.3]">많이 바르는 것보다<br />맞게 바르는 것.</p>
+            <p className="eyebrow text-[15px] text-white/80">Less, but right.</p>
+            <p className="mt-4 font-bold tracking-[-0.03em] text-[30px] md:text-[44px] leading-[1.3]">많이 바르는 것보다<br />맞게 바르는 것.</p>
             <p className="mt-6 text-white/75 leading-relaxed">gyeol은 피부 타입, 고민, 톤을 기준으로 상품을 골라요. 진단 결과는 쇼핑하는 내내 상품마다 &quot;나에게 맞는지&quot;로 보여드려요.</p>
           </div>
         </div>
@@ -161,8 +161,8 @@ export default function Home() {
 
       {/* New */}
       <section className="mx-auto max-w-[1280px] px-4 md:px-8 mt-24">
-        <p className="eyebrow text-cobalt text-[20px]">New in</p>
-        <h2 className="mt-1 font-serif text-[32px] md:text-[40px]">새로 들어왔어요</h2>
+        <p className="eyebrow text-cobalt text-[15px]">New in</p>
+        <h2 className="mt-1 font-bold tracking-[-0.03em] text-[32px] md:text-[40px]">새로 들어왔어요</h2>
         <div className="mt-8 flex gap-4 overflow-x-auto no-scrollbar snap-x">
           {newArrivals().map((p) => <div key={p.id} className="w-[46%] md:w-[19%] shrink-0 snap-start"><ProductCard p={p} /></div>)}
         </div>

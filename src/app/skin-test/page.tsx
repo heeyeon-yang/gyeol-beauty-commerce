@@ -4,27 +4,10 @@ import Link from "next/link";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { useStore } from "@/components/Store";
-import { products, CONCERN_KO } from "@/lib/data";
+import { CONCERN_KO } from "@/lib/data";
 import { GlassOrb, Orbit } from "@/components/Decor";
 
-// 점수 규칙 기반 진단: 모델 호출 없음 (비용 0)
-type S = { dry?: number; oily?: number; sens?: number; c?: string };
-const QS: { q: string; a: [string, S][] }[] = [
-  { q: "세안하고 한 시간쯤 지나면 피부가…", a: [["당기고 건조해요", { dry: 2 }], ["편안해요", {}], ["이마랑 코만 번들거려요", { oily: 1, dry: 0.5 }], ["전체적으로 번들거려요", { oily: 2 }]] },
-  { q: "오후가 되면 T존은…", a: [["보송하거나 각질이 일어요", { dry: 1.5 }], ["아침이랑 비슷해요", {}], ["살짝 번들거려요", { oily: 1 }], ["유분이 많이 올라와요", { oily: 2 }]] },
-  { q: "모공은 어떤 편인가요?", a: [["거의 안 보여요", { dry: 1 }], ["작은 편이에요", {}], ["코 주변만 보여요", { oily: 1 }], ["전체적으로 넓어요", { oily: 2, c: "pores" }]] },
-  { q: "새 제품을 쓰면 피부가…", a: [["별 반응 없어요", {}], ["가끔 가려워요", { sens: 1 }], ["붉어지거나 따가워요", { sens: 2, c: "redness" }]] },
-  { q: "트러블은 얼마나 자주 나요?", a: [["거의 없어요", {}], ["생리 전이나 스트레스 받을 때", { oily: 0.5, c: "acne" }], ["자주 나요", { oily: 1, c: "acne" }]] },
-  { q: "가장 신경 쓰이는 건?", a: [["칙칙함", { c: "brightening" }], ["건조함", { dry: 1, c: "hydration" }], ["잔주름·탄력", { c: "anti-aging" }], ["붉은기", { sens: 1, c: "redness" }]] },
-  { q: "주로 지내는 환경은?", a: [["건조한 실내·에어컨", { dry: 1 }], ["무난해요", {}], ["덥고 습해요", { oily: 1 }]] },
-];
-const INFO: Record<string, { title: string; en: string; desc: string; hue: string }> = {
-  dry: { title: "건성", en: "Dry", desc: "유분이 적어서 수분이 빨리 날아가요. 세라마이드, 리치한 크림이 잘 맞고 거품 많은 클렌저는 피하는 게 좋아요.", hue: "#f2c9a8" },
-  oily: { title: "지성", en: "Oily", desc: "유분이 많은 편이에요. 가벼운 젤 제형, 나이아신아마이드, 순한 BHA로 번들거림과 모공을 관리해요.", hue: "#9fd4c4" },
-  combination: { title: "복합성", en: "Combination", desc: "T존은 번들, 볼은 건조해요. 전체는 가볍게 바르고 건조한 부위만 보습을 한 겹 더해요.", hue: "#b7bdf0" },
-  sensitive: { title: "민감성", en: "Sensitive", desc: "피부 장벽이 쉽게 예민해져요. 단계는 짧게, 무향 제품 위주로, 시카·오트 성분을 추천해요.", hue: "#f0b3c2" },
-  normal: { title: "중성", en: "Normal", desc: "균형이 잘 잡힌 피부예요. 선크림을 꼭 챙기고, 가장 신경 쓰이는 고민 하나에 집중해요.", hue: "#9fd4e6" },
-};
+import { QS, INFO, scoreSkin, routineFor, type S } from "@/lib/skin";
 
 export default function SkinTest() {
   const { setProfile, ask } = useStore();
@@ -32,15 +15,8 @@ export default function SkinTest() {
   const [ans, setAns] = useState<S[]>([]);
   const done = step >= QS.length;
 
-  let type = "normal", concern = "hydration";
-  if (done) {
-    const t = ans.reduce<{ dry: number; oily: number; sens: number }>((a, s) => ({ dry: a.dry + (s.dry ?? 0), oily: a.oily + (s.oily ?? 0), sens: a.sens + (s.sens ?? 0) }), { dry: 0, oily: 0, sens: 0 });
-    type = t.sens >= 3 ? "sensitive" : t.oily >= 4 && t.dry >= 1.5 ? "combination" : t.oily >= 4 ? "oily" : t.dry >= 3 ? "dry" : t.oily >= 2 && t.dry >= 1 ? "combination" : "normal";
-    concern = ans.map((s) => s.c).filter(Boolean).at(-1) ?? "hydration";
-  }
-  const routine = ["cleanser", "toner", "serum", "moisturizer", "sunscreen"].map((c) =>
-    products.filter((p) => p.category === c && p.stock > 0 && p.skinTypes.includes(type)).sort((a, b) => (b.concerns.includes(concern) ? 1 : 0) - (a.concerns.includes(concern) ? 1 : 0) || b.rating - a.rating)[0]
-  ).filter(Boolean);
+  const { type, concern } = done ? scoreSkin(ans) : { type: "normal", concern: "hydration" };
+  const routine = routineFor(type, concern);
 
   const choose = (s: S) => {
     const n = [...ans.slice(0, step), s]; setAns(n); setStep(step + 1);
@@ -54,7 +30,7 @@ export default function SkinTest() {
         <div className="max-w-2xl mx-auto">
           <p className="label text-cobalt">Skin Test · {String(step + 1).padStart(2, "0")} / {String(QS.length).padStart(2, "0")}</p>
           <div className="mt-4 h-1 rounded-full bg-ice overflow-hidden"><div className="h-full bg-cobalt transition-all" style={{ width: `${(step / QS.length) * 100}%` }} /></div>
-          <h1 className="mt-12 font-serif text-[32px] md:text-[42px] leading-tight">{QS[step].q}</h1>
+          <h1 className="mt-12 font-bold tracking-[-0.03em] text-[32px] md:text-[42px] leading-tight">{QS[step].q}</h1>
           <div className="mt-8 grid gap-3">
             {QS[step].a.map(([label, s]) => (
               <button key={label} onClick={() => choose(s)} className="h-16 rounded-2xl border border-line text-left px-6 text-[17px] hover:border-cobalt hover:bg-ice transition">{label}</button>
@@ -68,8 +44,8 @@ export default function SkinTest() {
             <Orbit className="absolute -right-40 -top-20 w-[900px] text-cobalt/25" />
             <GlassOrb className="absolute right-[6%] bottom-[8%] w-40 h-40 float" hue={info.hue} />
             <div>
-              <p className="eyebrow text-cobalt text-[22px]">Your skin is {info.en}.</p>
-              <h1 className="mt-2 font-serif text-[56px] md:text-[80px] leading-none">{info.title}</h1>
+              <p className="eyebrow text-cobalt text-[15px]">Your skin is {info.en}.</p>
+              <h1 className="mt-2 font-bold tracking-[-0.03em] text-[56px] md:text-[80px] leading-none">{info.title}</h1>
               <p className="mt-5 text-[17px] leading-relaxed max-w-lg">{info.desc}</p>
               <p className="mt-4 text-sm">주요 고민 <b>#{CONCERN_KO[concern]}</b></p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -87,8 +63,8 @@ export default function SkinTest() {
             </div>
           </section>
           <section className="mt-14">
-            <p className="eyebrow text-cobalt text-[20px]">Your routine</p>
-            <h2 className="mt-1 font-serif text-[32px] md:text-[40px]">{routine.length}단계 맞춤 루틴</h2>
+            <p className="eyebrow text-cobalt text-[15px]">Your routine</p>
+            <h2 className="mt-1 font-bold tracking-[-0.03em] text-[32px] md:text-[40px]">{routine.length}단계 맞춤 루틴</h2>
             <p className="text-sub mt-2">{info.title} 피부 기준으로 고르고, #{CONCERN_KO[concern]} 고민에 맞는 제품을 앞에 뒀어요.</p>
             <div className="mt-6 grid grid-cols-2 md:grid-cols-5 gap-4">
               {routine.map((p, i) => <div key={p!.id}><p className="label text-cobalt mb-2">Step {String(i + 1).padStart(2, "0")}</p><ProductCard p={p!} /></div>)}

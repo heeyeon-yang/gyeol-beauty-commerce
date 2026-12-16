@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Star, Truck, RotateCcw, Check } from "lucide-react";
-import ProductArt from "@/components/ProductArt";
+import ProductArt from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import { Sparkle } from "@/components/Decor";
 import { useStore } from "@/components/Store";
@@ -27,7 +27,7 @@ export default function Detail({ id }: { id: string }) {
         <div className="rounded-[32px] overflow-hidden bg-ice"><ProductArt p={p} className="w-full aspect-square" fill /></div>
         <div className="md:pt-4">
           <p className="text-sub">{p.brand}</p>
-          <h1 className="mt-1 font-serif text-[30px] md:text-[38px] leading-tight">{p.name}</h1>
+          <h1 className="mt-1 font-bold tracking-[-0.03em] text-[30px] md:text-[38px] leading-tight">{p.name}</h1>
           <p className="mt-3 flex items-center gap-1 text-sm"><Star size={15} className="fill-ink" /><b>{p.rating}</b><span className="text-sub">· 리뷰 {p.reviews.toLocaleString()} · {p.size}</span></p>
           <p className="mt-6 flex items-baseline gap-2">
             {p.salePercent > 0 && <span className="text-cobalt text-2xl font-bold">{p.salePercent}%</span>}
@@ -73,7 +73,7 @@ export default function Detail({ id }: { id: string }) {
         </div>
       </div>
       <section className="mt-20">
-        <h2 className="font-serif text-[28px]">리뷰</h2>
+        <h2 className="font-bold tracking-[-0.03em] text-[28px]">리뷰</h2>
         <div className="mt-5 grid md:grid-cols-3 gap-4">
           {REVIEWS.map(([t, b], i) => (
             <div key={i} className="rounded-[22px] bg-ice p-6"><p className="flex gap-0.5">{[...Array(5 - (i === 2 ? 1 : 0))].map((_, k) => <Star key={k} size={14} className="fill-ink" />)}</p><p className="mt-3 font-semibold">{t}</p><p className="mt-1.5 text-sm text-sub leading-relaxed">{b}</p></div>
@@ -82,7 +82,7 @@ export default function Detail({ id }: { id: string }) {
         <p className="mt-2 text-xs text-sub">데모용 예시 리뷰예요</p>
       </section>
       {related.length > 0 && (
-        <section className="mt-20"><h2 className="font-serif text-[28px]">함께 보면 좋은 제품</h2>
+        <section className="mt-20"><h2 className="font-bold tracking-[-0.03em] text-[28px]">함께 보면 좋은 제품</h2>
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">{related.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>
       )}
     </div>
