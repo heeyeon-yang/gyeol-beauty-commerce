@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import ProductArt from "@/components/ProductImage";
 import Reveal from "@/components/Reveal";
 import Spot from "@/components/Spot";
 import { HAS_PHOTO } from "@/data/images";
@@ -32,29 +31,8 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: 인물 사진 + 커서 따라 움직이는 유리 렌즈 + 버블 */}
+      {/* Hero: 인물 사진 + 유리 버튼 */}
       <Hero ask={ask} member={member} />
-
-      {/* 브랜드 소개 */}
-      <Reveal as="section" className="mx-auto max-w-[760px] px-6 pt-24 pb-4 text-center">
-        <p className="font-display italic text-[22px] text-sub">gyeol, 결</p>
-        <p className="mt-5 text-[22px] md:text-[26px] font-medium leading-[1.7] tracking-[-0.02em]">피부마다 결이 달라요.<br />gyeol은 당신의 피부를 먼저 읽고, 꼭 맞는 제품만 골라드려요.</p>
-      </Reveal>
-
-      {/* Categories */}
-      <Reveal as="section" className="mx-auto max-w-[1280px] px-5 md:px-10 mt-20">
-        <div className="flex gap-6 md:gap-0 overflow-x-auto no-scrollbar md:justify-between">
-          {CATEGORIES.map((c) => {
-            const p = products.find((x) => x.category === c.id)!;
-            return (
-              <Link key={c.id} href={`/products/?c=${c.id}`} className="shrink-0 flex flex-col items-center gap-3 group">
-                <span className="h-[80px] w-[80px] rounded-full overflow-hidden bg-ice group-hover:-translate-y-1 transition duration-300"><ProductArt p={p} className="w-full h-full" fill /></span>
-                <span className="text-[13px] text-ink/80">{c.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </Reveal>
 
       {/* Ranking */}
       <Reveal as="section" className="mx-auto max-w-[1280px] px-5 md:px-10 mt-28">
@@ -138,71 +116,48 @@ function Img({ src, className = "", eager }: { src: string; className?: string; 
 const IDEAS = ["건성 피부 루틴 추천해줘", "웜톤 립 틴트 추천해줘", "내 퍼스널 컬러가 궁금해", "트러블 피부에 순한 토너 있어?", "쿠션 호수 골라줘"];
 
 function Hero({ ask, member }: { ask: (q: string) => void; member: ReturnType<typeof useStore>["member"] }) {
-  const ref = useRef<HTMLElement>(null);
-  const disp = useRef<SVGFEDisplacementMapElement>(null);
-  const energy = useRef(0), last = useRef({ x: 0, y: 0, t: 0 }), raf = useRef(0);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [idea, setIdea] = useState(0);
   useEffect(() => { const t = setInterval(() => setIdea((i) => (i + 1) % IDEAS.length), 2600); return () => clearInterval(t); }, []);
-
-  // 마우스가 빠르게 움직일수록 사진이 물결처럼 일렁이고, 멈추면 천천히 잦아든다
-  const tick = () => {
-    energy.current *= 0.94;
-    disp.current?.setAttribute("scale", String(energy.current.toFixed(2)));
-    if (energy.current > 0.2) raf.current = requestAnimationFrame(tick); else { disp.current?.setAttribute("scale", "0"); raf.current = 0; }
-  };
-  const move = (e: React.MouseEvent) => {
-    const el = ref.current; if (!el) return;
-    const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
-    const v = Math.hypot(x - last.current.x, y - last.current.y) / Math.max(16, now - last.current.t);
-    last.current = { x, y, t: now };
-    energy.current = Math.min(28, energy.current + v * 6);
-    if (!raf.current) raf.current = requestAnimationFrame(tick);
-    el.style.setProperty("--mx", `${x}px`); el.style.setProperty("--my", `${y}px`);
-    el.style.setProperty("--px", `${(x / r.width - 0.5) * 2}`); el.style.setProperty("--py", `${(y / r.height - 0.5) * 2}`);
-  };
-  // 버튼이 마우스 쪽으로 살짝 끌려온다
-  const par = (k: number) => ({ translate: `calc(var(--px,0) * ${k}px) calc(var(--py,0) * ${k}px)`, transition: "translate .9s cubic-bezier(.2,.8,.2,1)" });
+  const float = (d: number, delay = 0) => ({ ["--d" as string]: `${d}s`, animationDelay: `-${delay}s` });
 
   return (
-    <section ref={ref} onMouseMove={move} className="group relative h-[calc(100vh-101px)] min-h-[600px] max-h-[920px] overflow-hidden bg-[#e4e4e6]">
+    <section className="relative h-[calc(100vh-101px)] min-h-[600px] max-h-[900px] overflow-hidden bg-[#e3e3e5]">
       <svg className="absolute w-0 h-0" aria-hidden>
-        <filter id="water" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="7" result="n">
-            <animate attributeName="baseFrequency" dur="14s" values="0.006 0.011;0.008 0.015;0.006 0.011" repeatCount="indefinite" />
-          </feTurbulence>
-          <feDisplacementMap ref={disp} in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
         <filter id="liquid-glass" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="2" result="t" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="1" seed="2" result="t" />
           <feGaussianBlur in="t" stdDeviation="2" result="b" />
-          <feDisplacementMap in="SourceGraphic" in2="b" scale="34" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="b" scale="22" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
-      <div className="absolute -inset-[5%]" style={{ filter: "url(#water)" }}>
-        <img src={`${BASE}/hero/hero-wide.jpg`} alt="" className="kenburns absolute top-0 h-full w-[110%] max-w-none -left-[10%] object-cover object-[80%_30%]" /> {/* eslint-disable-line @next/next/no-img-element */}
+      <img src={`${BASE}/hero/hero-wide.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-[100%_20%]" /> {/* eslint-disable-line @next/next/no-img-element */}
+
+      <div className="rise absolute inset-x-0 top-[16%] text-center text-white [text-shadow:0_1px_18px_rgba(50,60,75,.4)] pointer-events-none">
+        <h1 className="font-display italic text-[52px] md:text-[76px] leading-none tracking-[-0.01em]">Read your skin.</h1>
+        <p className="mt-5 text-[16px] md:text-[18px] font-normal tracking-[-0.01em] [text-shadow:0_1px_10px_rgba(40,50,65,.55)]">피부를 먼저 읽고, 꼭 맞는 제품만 골라드려요.</p>
       </div>
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(600px circle at var(--mx,70%) var(--my,40%), rgba(255,255,255,.18), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(150,190,220,.18), transparent 70%)" }} />
 
-      <p className="rise absolute top-8 inset-x-0 text-center font-display italic text-[22px] md:text-[26px] text-white [text-shadow:0_1px_14px_rgba(60,80,100,.35)]">Read your skin.</p>
+      {/* 유리 오브젝트: 천천히 떠 있는 정도로만 */}
+      <span className="liquid bob absolute left-[34%] top-[58%] w-14 h-14" style={float(13, 2)} aria-hidden />
+      <span className="liquid bob absolute left-[47%] top-[70%] w-7 h-7" style={float(11, 5)} aria-hidden />
+      <span className="liquid bob absolute left-[7%] top-[36%] w-10 h-10" style={float(14, 8)} aria-hidden />
 
-      {/* 떠다니는 유리 버튼 */}
-      <Link href="/products/" className="liquid bob absolute left-[12%] top-[58%] h-12 px-6 inline-flex items-center gap-2 text-[14px] font-medium" style={{ ...par(10), ["--d" as string]: "10s" }}>상품 보기 <ArrowRight size={16} /></Link>
-      <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid bob absolute left-[30%] top-[74%] h-12 px-6 text-[14px] font-medium" style={{ ...par(16), ["--d" as string]: "12s", animationDelay: "-3s" }}>AI 퍼스널 컬러 진단</button>
-      <button onClick={() => ask(member ? `${SKIN_KO[member.skinType]} 피부 루틴 추천해줘` : "피부 진단 해볼래")} className="liquid bob absolute left-[54%] top-[82%] h-12 px-6 text-[14px] font-medium" style={{ ...par(12), ["--d" as string]: "11s", animationDelay: "-6s" }}>AI 상품 추천 받기</button>
+      <Link href="/products/" className="liquid bob absolute left-[10%] top-[70%] h-12 px-6 inline-flex items-center gap-2 text-[14px] font-medium" style={float(12)}>상품 보기 <ArrowRight size={16} /></Link>
+      <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid bob absolute left-[56%] top-[76%] h-12 px-6 text-[14px] font-medium" style={float(14, 4)}>AI 퍼스널 컬러 진단</button>
+      <button onClick={() => ask(member ? `${SKIN_KO[member.skinType]} 피부 루틴 추천해줘` : "피부 진단 해볼래")} className="liquid bob absolute left-[31%] top-[82%] h-12 px-6 text-[14px] font-medium" style={float(13, 7)}>AI 상품 추천 받기</button>
 
       {/* 원형 AI 버튼: 호버하면 펼쳐져서 물어볼 수 있다 */}
       <div onMouseEnter={() => setOpen(true)} onMouseLeave={() => { if (!q) setOpen(false); }}
-        className={`liquid absolute left-[18%] top-[26%] overflow-hidden ${open ? "w-[360px] h-[196px]" : "bob w-[104px] h-[104px]"}`}
-        style={{ ...par(-14), borderRadius: open ? 28 : 9999, transition: "width .55s cubic-bezier(.2,.8,.2,1), height .55s cubic-bezier(.2,.8,.2,1), border-radius .55s, translate .9s cubic-bezier(.2,.8,.2,1)", ["--d" as string]: "8s" }}>
+        className={`liquid absolute z-10 left-[20%] top-[48%] overflow-hidden ${open ? "w-[360px] h-[188px]" : "bob w-[104px] h-[104px]"}`}
+        style={{ ...float(15, 3), borderRadius: open ? 28 : 9999, transition: "width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s" }}>
         {!open && <span className="absolute inset-0 grid place-items-center text-center text-[13px] font-semibold leading-tight">Ask<br />gyeol AI</span>}
         {open && (
           <form onSubmit={(e) => { e.preventDefault(); ask(q || IDEAS[idea]); setQ(""); setOpen(false); }} className="fade absolute inset-0 p-5 flex flex-col">
             <p className="text-[12px] text-ink/60">이렇게 물어보세요</p>
             <button type="button" key={idea} onClick={() => ask(IDEAS[idea])} className="mt-1.5 text-left text-[17px] font-semibold" style={{ animation: "swap 2.6s ease both" }}>“{IDEAS[idea]}”</button>
-            <div className="mt-auto flex items-center gap-2 bg-white/55 rounded-full pl-4 pr-1.5 h-11 border border-white/80">
-              <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="피부 고민을 적어보세요" className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-ink/40" />
+            <div className="mt-auto flex items-center gap-2 rounded-full pl-4 pr-1.5 h-11 border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,.7)]">
+              <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="피부 고민을 적어보세요" className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-ink/45" />
               <button className="shrink-0 h-8 w-8 rounded-full bg-ink text-white grid place-items-center" aria-label="보내기"><ArrowRight size={15} /></button>
             </div>
           </form>
