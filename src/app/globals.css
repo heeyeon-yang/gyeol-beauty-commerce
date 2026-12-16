@@ -60,3 +60,10 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 .reveal.in { opacity: 1; transform: none; }
 .grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"); }
 .tag { display: inline-block; border: 1px solid currentColor; font-size: 11px; line-height: 1; padding: 4px 7px; font-weight: 600; }
+/* AI 메뉴: 하늘~실버 유리 */
+.ai-pill { background: linear-gradient(120deg, rgba(196,224,240,.75), rgba(232,236,242,.75) 55%, rgba(255,255,255,.7)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.9); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 10px rgba(110,150,180,.12); transition: box-shadow .3s, transform .3s; }
+.ai-pill:hover { box-shadow: inset 0 1px 0 #fff, 0 6px 20px rgba(110,150,180,.25); transform: translateY(-1px); }
+/* 유리 버튼 */
+.glass-btn { background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(220,234,244,.35)); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255,255,255,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 30px rgba(60,80,100,.10); transition: all .35s; }
+.glass-btn:hover { background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(220,234,244,.55)); transform: translateY(-2px); }
+.bubble { position: absolute; border-radius: 9999px; background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.25) 22%, rgba(200,225,240,.12) 60%, rgba(255,255,255,.35) 100%); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(3px); box-shadow: inset -4px -6px 14px rgba(150,190,215,.25), 0 8px 24px rgba(80,110,140,.10); }

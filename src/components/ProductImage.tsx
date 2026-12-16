@@ -6,7 +6,7 @@ import type { Product } from "@/lib/data";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function ProductImage({ p, className = "", fill }: { p: Product; className?: string; fill?: boolean }) {
-  const file = PRODUCT_IMAGES[p.id] ?? (p.line ? undefined : PRODUCT_IMAGES[p.name]);
+  const file = PRODUCT_IMAGES[p.id];
   if (file) return <img src={`${BASE}/products/${file}`} alt={p.name} loading="lazy" className={`object-cover ${className}`} />; // eslint-disable-line @next/next/no-img-element
   return <ProductArt p={p} className={className} fill={fill} />;
 }

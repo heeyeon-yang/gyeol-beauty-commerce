@@ -112,6 +112,25 @@ for (let i = 0; i < 40; i++) {
     });
   }
 }
+
+// 사진이 있는 상품은 사진 속 제품에 맞춰 이름·브랜드·가격을 바꾼다
+const OVERRIDES = {
+  P1001: { brand: "olø", name: "소프트 데일리 클렌저", price: 24000, size: "150mL" },
+  P1002: { brand: "olø", name: "소프트 데일리 클렌저 대용량", price: 32000, size: "300mL" },
+  P1021: { brand: "VERDE", name: "보태니컬 마이크로 세럼", price: 52000, size: "30mL" },
+  P1022: { brand: "VERDE", name: "보태니컬 마이크로 세럼 대용량", price: 68000, size: "50mL" },
+  P1035: { brand: "SOMA", name: "딥 배리어 워터 크림", price: 42000, size: "50mL" },
+  P1036: { brand: "SOMA", name: "딥 배리어 워터 크림 대용량", price: 56000, size: "80mL" },
+  P1037: { brand: "ALBA", name: "하이드레이팅 젤 크림", price: 38000, size: "60mL" },
+  P1038: { brand: "ALBA", name: "하이드레이팅 젤 크림 대용량", price: 52000, size: "100mL" },
+  P1079: { brand: "ÉLAN VITAL", name: "립 글로우 오일", price: 26000, size: "6mL", line: undefined, shade: undefined },
+};
+for (const p of products) {
+  const o = OVERRIDES[p.id];
+  if (o) for (const [k, v] of Object.entries(o)) { if (v === undefined) delete p[k]; else p[k] = v; }
+  if (p.line === "커버 쿠션 SPF50+") { p.brand = "ÉLAN VITAL"; p.line = "글로우 쿠션"; p.name = p.name.replace("커버 쿠션 SPF50+", "글로우 쿠션"); p.price = 36000; p.size = "15g"; }
+  if (p.line === "스킨핏 파운데이션") { p.brand = "AURA"; p.line = "리퀴드 스킨 컨실러"; p.name = p.name.replace("스킨핏 파운데이션", "리퀴드 스킨 컨실러"); p.price = 29000; p.size = "10mL"; }
+}
 const out = (f, d) => writeFileSync(new URL(`../src/data/${f}`, import.meta.url), JSON.stringify(d, null, 1));
 out("products.json", products);
 out("members.json", members);

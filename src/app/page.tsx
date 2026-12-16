@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import ProductArt from "@/components/ProductImage";
 import Reveal from "@/components/Reveal";
+import Spot from "@/components/Spot";
+import { HAS_PHOTO } from "@/data/images";
 import { useStore } from "@/components/Store";
-import { products, bestSellers, newArrivals, CATEGORIES, SKIN_KO } from "@/lib/data";
+import { products, CATEGORIES, SKIN_KO } from "@/lib/data";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const SKINS = [
@@ -17,27 +19,21 @@ const SKINS = [
 ];
 
 // 사진 위에 띄우는 글래스 버튼
-const glass = "h-12 px-5 inline-flex items-center gap-2 text-[14px] font-medium text-ink bg-white/40 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgba(0,0,0,.06)] hover:bg-white/70 transition";
+const glass = "glass-btn h-12 px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-medium text-ink";
 
 export default function Home() {
   const { ask, member } = useStore();
   const [tab, setTab] = useState("all");
-  const best = (tab === "all" ? bestSellers() : products.filter((p) => p.category === tab)).sort((a, b) => b.reviews - a.reviews).slice(0, 8);
+  // 사진 있는 상품을 먼저 보여준다 (대용량·호수 중복은 한 개만)
+  const pool = tab === "all" ? products.filter((p) => HAS_PHOTO(p.id) || p.tags.includes("best")) : products.filter((p) => p.category === tab);
+  const seen = new Set<string>();
+  const best = pool.sort((a, b) => Number(HAS_PHOTO(b.id)) - Number(HAS_PHOTO(a.id)) || b.reviews - a.reviews)
+    .filter((p) => { const k = (p.line ?? p.name.replace(" 대용량", "")) + p.brand; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
 
   return (
     <>
-      {/* Hero: 사진 한 장 + 글래스 버튼 */}
-      <section className="relative h-[calc(100vh-101px)] min-h-[560px] max-h-[900px] overflow-hidden bg-[#c3cdd0]">
-        <Img src="face.jpg" className="kenburns object-[62%_30%]" eager />
-        <div className="absolute left-0 right-0 bottom-0 mx-auto max-w-[1280px] px-5 md:px-10 pb-10 md:pb-14">
-          <p className="rise font-display italic text-[22px] md:text-[26px] text-ink/70">Read your skin.</p>
-          <div className="rise mt-5 flex flex-wrap gap-2.5" style={{ animationDelay: "200ms" }}>
-            <Link href="/products/" className={glass}>상품 보기 <ArrowRight size={16} /></Link>
-            <button onClick={() => ask("퍼스널 컬러 찾아줘")} className={glass}>AI 퍼스널 컬러 진단</button>
-            <button onClick={() => ask(member ? `${SKIN_KO[member.skinType]} 피부 루틴 추천해줘` : "피부 진단 해볼래")} className={glass}>AI 상품 추천 받기</button>
-          </div>
-        </div>
-      </section>
+      {/* Hero: 인물 사진 + 커서 따라 움직이는 유리 렌즈 + 버블 */}
+      <Hero ask={ask} member={member} />
 
       {/* Categories */}
       <Reveal as="section" className="mx-auto max-w-[1280px] px-5 md:px-10 mt-20">
@@ -54,26 +50,15 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* 제품 배너 1: 사진 | 파우더 블루 텍스트 */}
-      <Reveal as="section" className="mt-24 grid md:grid-cols-2 bg-[#a9c9d6]">
-        <div className="aspect-square md:aspect-auto md:min-h-[560px] relative overflow-hidden bg-[#e5eae3]"><Img src="../products/verde-serum.jpg" className="hover:scale-[1.03] transition-transform duration-[1.6s]" /></div>
-        <div className="flex flex-col items-center justify-center text-center px-8 py-16">
-          <p className="text-[13px] font-semibold tracking-[.08em]">그린티 라인</p>
-          <h2 className="mt-3 text-[28px] md:text-[34px] font-semibold tracking-[-0.02em]">하이드로 세럼</h2>
-          <p className="mt-5 max-w-[420px] text-[14px] text-ink/70 leading-[1.9]">녹차 추출물과 히알루론산이 들어간 가벼운 세럼이에요. 끈적임 없이 스며들어 지성·복합성 피부에 잘 맞아요.</p>
-          <Link href="/products/P1021/" className="mt-8 text-[14px] font-medium border-b border-ink pb-1">자세히 보기</Link>
-        </div>
-      </Reveal>
-
       {/* Ranking */}
       <Reveal as="section" className="mx-auto max-w-[1280px] px-5 md:px-10 mt-28">
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div><p className="font-display italic text-[20px] text-sub">Weekly best</p><h2 className="mt-1 font-semibold tracking-[-0.02em] text-[28px] md:text-[32px]">이번 주 랭킹</h2></div>
           <Link href="/products/?c=best" className="text-[13px] text-sub hover:text-ink flex items-center gap-1">전체 보기 <ArrowRight size={14} /></Link>
         </div>
-        <div className="mt-8 flex gap-7 overflow-x-auto no-scrollbar border-b border-line">
+        <div className="mt-9 flex gap-9 overflow-x-auto no-scrollbar border-b border-line">
           {[{ id: "all", label: "전체" }, ...CATEGORIES].map((c) => (
-            <button key={c.id} onClick={() => setTab(c.id)} className={`shrink-0 pb-3.5 text-[14px] border-b -mb-px transition ${tab === c.id ? "border-ink text-ink font-semibold" : "border-transparent text-sub hover:text-ink"}`}>{c.label}</button>
+            <button key={c.id} onClick={() => setTab(c.id)} className={`shrink-0 pb-4 text-[17px] border-b-2 -mb-px transition ${tab === c.id ? "border-ink text-ink font-semibold" : "border-transparent text-sub hover:text-ink"}`}>{c.label}</button>
           ))}
         </div>
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-14">
@@ -99,26 +84,27 @@ export default function Home() {
           </Reveal>
           <Reveal className="aspect-square overflow-hidden relative"><Img src="swatch-peach.jpg" className="hover:scale-[1.04] transition-transform duration-[1.6s]" /></Reveal>
         </div>
-        <Reveal delay={150} className="relative min-h-[560px] overflow-hidden bg-[#e3e3e5]">
-          <Img src="face-side.jpg" className="object-[50%_35%]" />
-          <div className="absolute left-6 bottom-6 md:left-10 md:bottom-10">
+        <Reveal delay={150} className="relative min-h-[560px] overflow-hidden bg-white">
+          <Img src="face-front.jpg" className="object-[50%_45%]" />
+          <Spot className="!absolute inset-0" size={520} strength={0.3}><span /></Spot>
+          <div className="absolute z-[2] left-6 bottom-6 md:left-10 md:bottom-10">
             <button onClick={() => ask("건성 피부 루틴 추천해줘")} className={glass}>AI 루틴 추천 받기 <ArrowUpRight size={16} /></button>
           </div>
         </Reveal>
       </section>
 
       {/* 제품 배너 2: 텍스트 | 사진 */}
-      <Reveal as="section" className="mt-32 grid md:grid-cols-2 bg-[#ece6dd]">
+      <Reveal as="section" className="mt-32 grid md:grid-cols-2 bg-[#ece7e0]">
         <div className="order-2 md:order-1 flex flex-col items-center justify-center text-center px-8 py-16">
-          <p className="text-[13px] font-semibold tracking-[.08em]">베이스</p>
-          <h2 className="mt-3 text-[28px] md:text-[34px] font-semibold tracking-[-0.02em]">스킨핏 파운데이션</h2>
-          <p className="mt-5 max-w-[420px] text-[14px] text-ink/70 leading-[1.9]">얇게 밀착되는 리퀴드 파운데이션이에요. 7가지 호수 중 내 피부톤에 맞는 걸 AI가 골라드려요.</p>
+          <p className="font-display text-[18px] tracking-[.12em]">ÉLAN VITAL</p>
+          <h2 className="mt-3 text-[28px] md:text-[34px] font-semibold tracking-[-0.02em]">글로우 쿠션 & 립 글로우 오일</h2>
+          <p className="mt-5 max-w-[420px] text-[14px] text-ink/70 leading-[1.9]">물광 쿠션과 투명한 립 오일. 6가지 호수 중 내 피부톤에 맞는 걸 AI가 골라드려요.</p>
           <div className="mt-8 flex gap-6">
-            <Link href="/products/P1104/" className="text-[14px] font-medium border-b border-ink pb-1">자세히 보기</Link>
-            <button onClick={() => ask("웜톤인데 파운데이션 호수 추천해줘")} className="text-[14px] font-medium border-b border-ink pb-1">AI 호수 추천</button>
+            <Link href="/products/P1098/" className="text-[14px] font-medium border-b border-ink pb-1">자세히 보기</Link>
+            <button onClick={() => ask("웜톤인데 쿠션 호수 추천해줘")} className="text-[14px] font-medium border-b border-ink pb-1">AI 호수 추천</button>
           </div>
         </div>
-        <div className="order-1 md:order-2 aspect-square md:aspect-auto md:min-h-[560px] relative overflow-hidden"><Img src="../products/aura-foundation.jpg" className="hover:scale-[1.03] transition-transform duration-[1.6s]" /></div>
+        <div className="order-1 md:order-2 aspect-square md:aspect-auto md:min-h-[560px] relative overflow-hidden"><Img src="../products/elan-vital.jpg" className="hover:scale-[1.03] transition-transform duration-[1.6s]" /></div>
       </Reveal>
 
       {/* By skin */}
@@ -127,7 +113,7 @@ export default function Home() {
         <h2 className="mt-1 font-semibold tracking-[-0.02em] text-[28px] md:text-[32px]">피부 타입별 추천</h2>
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 border-t border-l border-line">
           {SKINS.map((s) => (
-            <Link key={s.id} href={`/products/?skin=${s.id}`} className="group border-r border-b border-line p-7 min-h-48 flex flex-col justify-between hover:bg-ice transition">
+            <Link key={s.id} href={`/products/?skin=${s.id}`} className="group relative overflow-hidden border-r border-b border-line p-7 min-h-48 flex flex-col justify-between hover:bg-[#eef4f8] transition">
               <span className="flex justify-between items-start"><span className="font-semibold text-[20px]">{SKIN_KO[s.id]}</span>{member?.skinType === s.id && <span className="tag">내 피부</span>}</span>
               <span className="text-[13px] text-sub leading-[1.7] flex items-end justify-between gap-3">{s.note}<ArrowRight size={16} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition text-ink" /></span>
             </Link>
@@ -135,27 +121,46 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* 인물 클로즈업 */}
-      <Reveal as="section" className="mt-32 relative h-[70vh] min-h-[480px] overflow-hidden bg-white">
-        <Img src="face-front.jpg" className="object-[50%_40%]" />
-        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1280px] px-5 md:px-10 pb-10 flex flex-wrap gap-2.5">
-          <button onClick={() => ask("퍼스널 컬러 찾아줘")} className={glass}>AI 퍼스널 컬러 진단</button>
-          <Link href="/products/?g=makeup" className={glass}>메이크업 보기 <ArrowRight size={16} /></Link>
-        </div>
-      </Reveal>
-
-      {/* New */}
-      <Reveal as="section" className="mx-auto max-w-[1280px] px-5 md:px-10 mt-28">
-        <p className="font-display italic text-[20px] text-sub">New in</p>
-        <h2 className="mt-1 font-semibold tracking-[-0.02em] text-[28px] md:text-[32px]">새로 들어왔어요</h2>
-        <div className="mt-10 flex gap-5 overflow-x-auto no-scrollbar snap-x">
-          {newArrivals().map((p) => <div key={p.id} className="w-[46%] md:w-[19%] shrink-0 snap-start"><ProductCard p={p} /></div>)}
-        </div>
-      </Reveal>
     </>
   );
 }
 
 function Img({ src, className = "", eager }: { src: string; className?: string; eager?: boolean }) {
   return <img src={`${BASE}/hero/${src}`} alt="" loading={eager ? "eager" : "lazy"} className={`absolute inset-0 w-full h-full object-cover ${className}`} />; // eslint-disable-line @next/next/no-img-element
+}
+
+function Hero({ ask, member }: { ask: (q: string) => void; member: ReturnType<typeof useStore>["member"] }) {
+  const ref = useRef<HTMLElement>(null);
+  const lens = useRef<HTMLDivElement>(null);
+  const move = (e: React.MouseEvent) => {
+    const el = ref.current, l = lens.current; if (!el || !l) return;
+    const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    l.style.transform = `translate(${x - 110}px, ${y - 110}px)`;
+    el.style.setProperty("--mx", `${x}px`); el.style.setProperty("--my", `${y}px`);
+    el.style.setProperty("--px", `${(x / r.width - 0.5) * 2}`); el.style.setProperty("--py", `${(y / r.height - 0.5) * 2}`);
+  };
+  return (
+    <section ref={ref} onMouseMove={move} className="group relative h-[calc(100vh-101px)] min-h-[600px] max-h-[920px] overflow-hidden bg-[#e4e4e6] cursor-none">
+      <Img src="hero-wide.jpg" className="kenburns object-[78%_30%]" eager />
+      {/* 커서 빛 */}
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(520px circle at var(--mx,70%) var(--my,40%), rgba(255,255,255,.35), transparent 60%)" }} />
+      {/* 버블 (마우스 반대 방향으로 살짝 움직임) */}
+      {[[14, 22, 54, 0.6], [30, 70, 26, 1], [56, 16, 18, 1.4], [70, 62, 40, 0.8], [86, 30, 14, 1.6], [44, 84, 12, 1.2]].map(([l, t, d, k], i) => (
+        <span key={i} className="bubble float pointer-events-none" style={{ left: `${l}%`, top: `${t}%`, width: d, height: d, animationDelay: `${i * 0.7}s`, translate: `calc(var(--px,0) * ${-12 * k}px) calc(var(--py,0) * ${-12 * k}px)`, transition: "translate .6s cubic-bezier(.2,.7,.2,1)" }} />
+      ))}
+      {/* 유리 렌즈 */}
+      <div ref={lens} className="pointer-events-none absolute left-0 top-0 h-[220px] w-[220px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 will-change-transform"
+        style={{ backdropFilter: "blur(10px) saturate(1.3) brightness(1.06)", WebkitBackdropFilter: "blur(10px) saturate(1.3) brightness(1.06)", background: "radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), rgba(210,230,242,.12) 45%, rgba(255,255,255,.22) 100%)", border: "1px solid rgba(255,255,255,.7)", boxShadow: "inset 0 0 30px rgba(255,255,255,.45), 0 20px 50px rgba(60,90,120,.12)" }} />
+      {/* 가운데 문구 */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <h1 className="rise font-display italic font-normal text-[64px] md:text-[120px] leading-none tracking-[-0.02em] text-ink/85 text-center">Read your skin.</h1>
+      </div>
+      {/* 버튼: 피부 위 */}
+      <div className="absolute z-[2] inset-x-0 bottom-[9%] flex flex-wrap justify-center gap-3 px-4 cursor-auto">
+        <Link href="/products/" className={`rise ${glass}`} style={{ animationDelay: "300ms" }}>상품 보기 <ArrowRight size={16} /></Link>
+        <button onClick={() => ask("퍼스널 컬러 찾아줘")} className={`rise ${glass}`} style={{ animationDelay: "420ms" }}>AI 퍼스널 컬러 진단</button>
+        <button onClick={() => ask(member ? `${SKIN_KO[member.skinType]} 피부 루틴 추천해줘` : "피부 진단 해볼래")} className={`rise ${glass}`} style={{ animationDelay: "540ms" }}>AI 상품 추천 받기</button>
+      </div>
+    </section>
+  );
 }

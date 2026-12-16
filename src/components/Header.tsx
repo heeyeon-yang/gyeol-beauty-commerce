@@ -29,11 +29,12 @@ export default function Header() {
       <div className="mx-auto max-w-[1280px] px-4 md:px-8 h-[68px] flex items-center gap-6">
         <button className="md:hidden p-2 -ml-2" onClick={() => setOpen(!open)} aria-label="메뉴">{open ? <X size={22} /> : <Menu size={22} />}</button>
         <Link href="/" className="font-display text-[34px] leading-none tracking-tight italic">gyeol</Link>
-        <nav className="hidden md:block">
-          <ul className="flex items-center gap-7 text-[15px] font-medium">
+        <nav className="hidden md:block ml-10 lg:ml-16">
+          <ul className="flex items-center gap-6 text-[15px] font-medium">
             {NAV.map((n) => (
-              <li key={n.label}><Link href={n.href} className="flex items-center gap-1 py-2 hover:text-cobalt">
-                {n.ai && <Sparkle className="w-2.5 h-2.5 text-cobalt" />}{n.label}</Link></li>
+              <li key={n.label}>{n.ai
+                ? <Link href={n.href} className="ai-pill flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[14px]"><Sparkle className="w-2.5 h-2.5 text-[#5f8fb0]" />{n.label}</Link>
+                : <Link href={n.href} className="py-2 hover:opacity-60 transition">{n.label}</Link>}</li>
             ))}
           </ul>
         </nav>
