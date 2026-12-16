@@ -1,4 +1,4 @@
-# soom — 글로벌 K-뷰티몰 + 비용 효율 AI 상담
+# gyeol — 글로벌 K-뷰티몰 + 비용 효율 AI 상담
 
 팀 프로젝트 "B. 서비스) 비용 효율 AI 상담 챗봇" 데모. 모든 상품·회원·주문은 더미 데이터.
 
@@ -21,15 +21,15 @@
 
 ## 로컬에서 보기 (VS Code)
 ```bash
-git clone https://github.com/heeyeon-yang/soom-beauty-mall.git
-cd soom-beauty-mall
+git clone https://github.com/heeyeon-yang/gyeol-beauty-commerce.git
+cd gyeol-beauty-commerce
 npm install
 npm run dev          # http://localhost:3000 , 저장하면 화면 바로 반영
 ```
 Node.js 20 이상 필요.
 
 ## 배포
-- GitHub Pages: main에 푸시하면 `.github/workflows/pages.yml`이 자동 배포 (https://heeyeon-yang.github.io/soom-beauty-mall/)
+- GitHub Pages: main에 푸시하면 `.github/workflows/pages.yml`이 자동 배포 (https://heeyeon-yang.github.io/gyeol-beauty-commerce/)
 - AWS: `npm run build` → `out/`을 S3 + CloudFront에 업로드 (basePath 없이)
 
 ## 기타 명령

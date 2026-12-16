@@ -54,8 +54,8 @@ export default function ChatWidget() {
       {chatOpen && (
         <section className="fixed z-50 bottom-24 right-3 sm:right-5 w-[calc(100vw-24px)] sm:w-[400px] h-[min(640px,calc(100vh-130px))] bg-white rounded-3xl shadow-2xl border border-line flex flex-col overflow-hidden">
           <div className="px-5 py-4 bg-blush flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-rose text-white grid place-items-center font-black">s.</div>
-            <div className="flex-1"><p className="font-bold">soom Beauty Chat</p><p className="text-xs text-sub">{member ? `Hi ${member.name.split(" ")[0]} · ${member.skinType} skin` : "Ask about orders, products & routines"}</p></div>
+            <div className="h-10 w-10 rounded-full bg-rose text-white grid place-items-center font-black">g.</div>
+            <div className="flex-1"><p className="font-bold">gyeol Beauty Chat</p><p className="text-xs text-sub">{member ? `Hi ${member.name.split(" ")[0]} · ${member.skinType} skin` : "Ask about orders, products & routines"}</p></div>
             <button onClick={() => setOps(!ops)} title="Show AI routing" className={`h-9 px-3 rounded-full text-xs font-semibold flex items-center gap-1 border ${ops ? "bg-ink text-white border-ink" : "border-line bg-white"}`}><Settings2 size={14} />Ops</button>
           </div>
           {ops && used.length > 0 && (
@@ -65,7 +65,7 @@ export default function ChatWidget() {
             </div>
           )}
           <div ref={box} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-            <Bot text={`Hi${member ? ` ${member.name.split(" ")[0]}` : ""}! I'm your soom beauty assistant. I can track orders, check stock, and build a routine or find shades that suit you.`} />
+            <Bot text={`Hi${member ? ` ${member.name.split(" ")[0]}` : ""}! I'm your gyeol beauty assistant. I can track orders, check stock, and build a routine or find shades that suit you.`} />
             {msgs.map((m, i) => m.from === "me"
               ? <div key={i} className="flex justify-end"><p className="max-w-[80%] bg-ink text-white rounded-2xl rounded-br-md px-4 py-2.5 text-[14px]">{m.text}</p></div>
               : <Bot key={i} text={m.text} r={m.r} ops={ops} />)}

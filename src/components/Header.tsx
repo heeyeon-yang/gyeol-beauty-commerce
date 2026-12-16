@@ -26,7 +26,7 @@ export default function Header() {
       <div className="bg-ink text-white text-[13px] text-center py-2 px-4">Free US shipping on orders over $50 · New members get 15% off</div>
       <div className="mx-auto max-w-[1240px] px-4 md:px-6 h-16 flex items-center gap-4">
         <button className="md:hidden p-2 -ml-2" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X size={22} /> : <Menu size={22} />}</button>
-        <Link href="/" className="text-[26px] font-black tracking-[-0.04em]">soom<span className="text-rose">.</span></Link>
+        <Link href="/" className="text-[26px] font-black tracking-[-0.04em]">gyeol<span className="text-rose">.</span></Link>
         <form onSubmit={(e) => { e.preventDefault(); const q = new FormData(e.currentTarget).get("q"); router.push(`/products/?q=${encodeURIComponent(String(q ?? ""))}`); }} className="hidden md:flex flex-1 max-w-md mx-6 items-center rounded-full bg-cream px-4 h-11">
           <Search size={18} className="text-sub" />
           <input name="q" placeholder="Search serum, lip tint, sunscreen…" className="flex-1 bg-transparent outline-none px-3 text-[15px]" />
