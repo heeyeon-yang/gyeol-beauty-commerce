@@ -8,10 +8,9 @@ import { Sparkle } from "./Decor";
 import { members, SKIN_KO } from "@/lib/data";
 
 const NAV = [
-  { href: "/products/?c=best", label: "랭킹" },
+  { href: "/products/?c=best", label: "베스트" },
   { href: "/products/?g=skincare", label: "스킨케어" },
   { href: "/products/?g=makeup", label: "메이크업" },
-  { href: "/products/?c=sale", label: "특가" },
   { href: "/skin-test/", label: "피부 진단", ai: true },
   { href: "/color-match/", label: "퍼스널 컬러", ai: true },
   { href: "/ai/", label: "AI 상담", ai: true },
