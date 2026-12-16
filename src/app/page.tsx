@@ -25,7 +25,7 @@ export default function Home() {
   const tabs = [{ id: "all", label: "전체" }, ...CATEGORIES.filter((c) => ready.some((p) => p.category === c.id))];
   const seen = new Set<string>();
   const best = ready.filter((p) => tab === "all" || p.category === tab).sort((a, b) => b.reviews - a.reviews)
-    .filter((p) => { const k = (p.line ?? p.name.replace(" 대용량", "")) + p.brand; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
+    .filter((p) => { const k = (p.line ?? p.name.replace(" 대용량", "")) + p.brand; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
 
   return (
     <>
@@ -67,9 +67,9 @@ export default function Home() {
         <Reveal delay={150} className="relative min-h-[560px] overflow-hidden bg-white">
           <Img src="face-front.jpg" className="object-[50%_45%]" />
           <Spot className="!absolute inset-0" size={520} strength={0.3}><span /></Spot>
-          <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid face-btn absolute z-[2] right-[5%] top-[42%] h-14 px-8 inline-flex items-center gap-2.5 text-[15px] font-semibold text-white"><span className="dot" aria-hidden />AI 퍼스널 컬러 진단</button>
-          <button onClick={() => ask("피부 진단 해볼래")} className="liquid face-btn absolute z-[2] left-[6%] top-[58%] h-14 px-8 inline-flex items-center gap-2.5 text-[15px] font-semibold text-white"><span className="dot" aria-hidden />AI 피부 진단</button>
-          <button onClick={() => ask("건성 피부 루틴 추천해줘")} className="liquid face-btn absolute z-[2] right-[10%] bottom-[12%] h-14 px-8 inline-flex items-center gap-2.5 text-[15px] font-semibold text-white"><span className="dot" aria-hidden />AI 루틴 추천 받기</button>
+          <div className="absolute z-[2] right-[5%] top-[42%] flex items-center gap-4"><span className="dot" aria-hidden /><button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid face-btn h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white">AI 퍼스널 컬러 진단</button></div>
+          <div className="absolute z-[2] left-[6%] top-[58%] flex items-center gap-4"><button onClick={() => ask("피부 진단 해볼래")} className="liquid face-btn h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white">AI 피부 진단</button><span className="dot" aria-hidden /></div>
+          <div className="absolute z-[2] right-[10%] bottom-[12%] flex items-center gap-4"><span className="dot" aria-hidden /><button onClick={() => ask("건성 피부 루틴 추천해줘")} className="liquid face-btn h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white">AI 루틴 추천 받기</button></div>
         </Reveal>
       </section>
 
@@ -127,9 +127,9 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" />
         </filter>
         <filter id="liquid-glass" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="1" seed="2" result="t" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.0045" numOctaves="1" seed="2" result="t" />
           <feGaussianBlur in="t" stdDeviation="2" result="b" />
-          <feDisplacementMap in="SourceGraphic" in2="b" scale="22" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="b" scale="30" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
       <div className="absolute -inset-[1.5%]" style={{ filter: "url(#ripple)" }}>
@@ -140,18 +140,16 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
 
       <div className="rise absolute inset-x-0 top-[15%] text-center text-white pointer-events-none">
         <h1 className="font-display italic text-[44px] md:text-[60px] leading-none">Read your skin.</h1>
-        <p className="mt-6 text-[16px] md:text-[18px] font-normal leading-[1.5] tracking-[-0.01em]">피부마다 저마다의 결이 있습니다.<br />gyeol과 함께, 내 피부에 꼭 맞는 제품을 만나보세요.</p>
+        <p className="mt-6 text-[16px] md:text-[18px] font-normal leading-[1.5] tracking-[-0.01em]">피부마다 저마다의 결이 있습니다.<br />결(gyeol)과 함께, 내 피부에 꼭 맞는 제품을 만나보세요.</p>
       </div>
 
-      {/* 빈 곳에 천천히 떠 있는 유리 원 */}
-      <span className="soft-orb bob absolute left-[7%] top-[24%] w-16 h-16" style={{ ["--d" as string]: "22s" }} aria-hidden />
-      <span className="soft-orb bob absolute left-[33%] top-[48%] w-8 h-8" style={{ ["--d" as string]: "19s", animationDelay: "-6s" }} aria-hidden />
-      <span className="soft-orb bob absolute left-[60%] top-[56%] w-12 h-12" style={{ ["--d" as string]: "24s", animationDelay: "-11s" }} aria-hidden />
-      <span className="soft-orb bob absolute left-[88%] top-[16%] w-10 h-10" style={{ ["--d" as string]: "21s", animationDelay: "-3s" }} aria-hidden />
-      <span className="soft-orb bob absolute left-[20%] top-[78%] w-6 h-6" style={{ ["--d" as string]: "18s", animationDelay: "-9s" }} aria-hidden />
+      {/* 버튼 바깥, 안쪽으로 찍은 작은 점 */}
+      <span className="bob absolute left-[calc(5%+240px)] bottom-[calc(52%+34px)]" style={{ ["--d" as string]: "21s" }} aria-hidden><span className="dot" /></span>
+      <span className="bob absolute left-[calc(64%+250px)] bottom-[calc(73%+64px)]" style={{ ["--d" as string]: "23s", animationDelay: "-7s" }} aria-hidden><span className="dot" /></span>
+      <span className="bob absolute left-[calc(9%+212px)] bottom-[calc(10%+40px)]" style={{ ["--d" as string]: "19s", animationDelay: "-12s" }} aria-hidden><span className="dot" /></span>
 
       {/* 알약 버튼: 호버하면 위로 펼쳐져서 고르거나 물어볼 수 있다 */}
-      <Bubble pos="left-[13%] bottom-[44%]" cw={220} label="AI 뷰티 상담" w={360} h={190} d={20}>
+      <Bubble pos="left-[5%] bottom-[52%]" cw={220} label="AI 뷰티 상담" w={360} h={190} d={20}>
         <form onSubmit={(e) => { e.preventDefault(); ask(q || IDEAS[idea]); setQ(""); }} className="h-full flex flex-col">
           <p className="text-[13px] text-ink/60">피부 고민을 편하게 물어보세요</p>
           <button type="button" key={idea} onClick={() => ask(IDEAS[idea])} className="mt-1.5 text-left text-[18px] font-semibold" style={{ animation: "swap 4.5s ease both" }}>“{IDEAS[idea]}”</button>
@@ -161,7 +159,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           </div>
         </form>
       </Bubble>
-      <Bubble pos="left-[41%] bottom-[34%]" cw={230} label="피부 타입 테스트" w={340} h={180} d={23} delay={4}>
+      <Bubble pos="left-[64%] bottom-[73%]" cw={230} label="피부 타입 테스트" w={340} h={180} d={23} delay={4}>
         <p className="font-display italic text-[24px] leading-none">What&apos;s your skin type?</p>
         <p className="mt-2 text-[14px] text-ink/70">피부 타입을 고르면 맞는 루틴을 알려 드립니다.</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -169,7 +167,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           <button onClick={() => ask("피부 진단 해볼래")} className={chip}>잘 모르겠어요</button>
         </div>
       </Bubble>
-      <Bubble pos="left-[22%] bottom-[16%]" cw={190} label="내 톤 찾기" w={320} h={170} d={21} delay={8}>
+      <Bubble pos="left-[9%] bottom-[10%]" cw={190} label="내 톤 찾기" w={320} h={170} d={21} delay={8}>
         <p className="font-display italic text-[24px] leading-none">Warm or cool?</p>
         <p className="mt-2 text-[14px] text-ink/70">톤에 어울리는 립과 블러셔를 찾아 드립니다.</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -178,7 +176,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           <button onClick={() => ask("퍼스널 컬러 찾아줘")} className={chip}>셀카로 진단</button>
         </div>
       </Bubble>
-      <Bubble pos="left-[66%] bottom-[22%]" cw={220} label="쿠션 호수 찾기" w={310} h={170} d={24} delay={2}>
+      <Bubble pos="left-[47%] bottom-[7%]" cw={220} label="쿠션 호수 찾기" w={310} h={170} d={24} delay={2}>
         <p className="font-display italic text-[24px] leading-none">Find your shade.</p>
         <p className="mt-2 text-[14px] text-ink/70">지금 쓰는 호수를 고르면 맞는 쿠션을 골라 드립니다.</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -186,7 +184,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
         </div>
       </Bubble>
 
-      <Link href="/products/" className="liquid bob absolute left-[45%] bottom-[8%] h-[56px] px-9 inline-flex items-center gap-2 text-[15px] font-semibold text-white" style={{ ["--d" as string]: "19s" }}><span className="dot" aria-hidden />상품 보기 <ArrowRight size={16} /></Link>
+      <Link href="/products/" className="liquid bob absolute left-[38%] bottom-[30%] h-[56px] px-9 inline-flex items-center gap-2 text-[15px] font-semibold text-white" style={{ ["--d" as string]: "19s" }}>상품 보기 <ArrowRight size={16} /></Link>
     </section>
   );
 }
@@ -199,7 +197,7 @@ function Bubble({ pos, cw, label, w, h, d, delay = 0, children }: { pos: string;
       className={`liquid bob absolute ${pos} ${open ? "z-20" : "invite z-10 cursor-pointer"}`}
       style={{ width: open ? w : cw, height: open ? h : 56, borderRadius: 28, ...(open ? { background: "rgba(255,255,255,.42)", backdropFilter: "blur(16px) saturate(1.2)", WebkitBackdropFilter: "blur(16px) saturate(1.2)" } : {}), ["--d" as string]: `${d}s`, animationDelay: `-${delay}s`,
         transition: "width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s, background .4s, translate .4s" }}>
-      {!open && <span className="absolute inset-0 flex items-center justify-center gap-2.5 text-[15px] font-semibold text-white whitespace-nowrap"><span className="dot" aria-hidden />{label}</span>}
+      {!open && <span className="absolute inset-0 flex items-center justify-center text-[15px] font-semibold text-white whitespace-nowrap">{label}</span>}
       {open && <div className="absolute inset-0 p-5 overflow-hidden text-ink" style={{ animation: "fade .45s ease .28s both" }}>{children}</div>}
     </div>
   );
