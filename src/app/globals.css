@@ -71,12 +71,12 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 .liquid { isolation: isolate; border-radius: 9999px; color: #111; background: transparent;
   backdrop-filter: blur(3px) saturate(1.05); -webkit-backdrop-filter: blur(3px) saturate(1.05);
   box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,.9), inset -1px -1px 0 rgba(255,255,255,.4), inset 0 0 14px rgba(255,255,255,.35), 0 8px 24px rgba(40,50,60,.08);
-  transition: box-shadow .5s, translate .4s, background .4s; }
+  transition: box-shadow .8s, translate .8s, background .8s; }
 @supports (backdrop-filter: url(#x)) { .liquid { backdrop-filter: url(#liquid-glass) blur(2px) saturate(1.05); } }
 .liquid::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
   background: radial-gradient(70% 50% at 30% 0%, rgba(255,255,255,.35), transparent 65%); }
-.liquid:hover { translate: 0 -3px; background: rgba(255,255,255,.22); box-shadow: inset 1.5px 1.5px 0 #fff, inset -1px -1px 0 rgba(255,255,255,.6), inset 0 0 20px rgba(255,255,255,.5), 0 10px 28px rgba(40,50,60,.12); }
-@keyframes bob { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-5px,0); } }
+.liquid:hover { translate: 0 -2px; background: rgba(255,255,255,.18); box-shadow: inset 1.5px 1.5px 0 #fff, inset -1px -1px 0 rgba(255,255,255,.6), inset 0 0 20px rgba(255,255,255,.5), 0 10px 28px rgba(40,50,60,.12); }
+@keyframes bob { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-7px,0); } }
 .bob { animation: bob var(--d, 12s) ease-in-out infinite; }
 @keyframes swap { 0% { opacity: 0; transform: translateY(6px); } 12%,88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
 
@@ -87,5 +87,13 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
   animation: logo-in 1.4s cubic-bezier(.2,.7,.2,1) both, logo-sheen 7s ease-in-out 1.6s infinite; }
 
 /* 호버해 보고 싶게: 바깥으로 번지는 얇은 링 */
-@keyframes invite { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.1, 1.5); opacity: 0; } }
-.invite::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgba(255,255,255,.95); animation: invite 3.4s cubic-bezier(.2,.7,.3,1) infinite; pointer-events: none; }
+@keyframes invite { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.06, 1.3); opacity: 0; } }
+.invite::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.7); animation: invite 6s cubic-bezier(.25,.6,.3,1) infinite; pointer-events: none; }
+
+/* 시연 정보 토글: 우리만 쓰는 버튼이라 하늘색으로 눈에 띄게, 켜지면 새틴처럼 천천히 흐른다 */
+.demo-pill { border-radius: 99px; border: 1px solid #9ccbe8; color: #2f6f96; background: #f2f8fc; transition: background .3s, color .3s; }
+.demo-pill:hover { background: #e6f2fa; }
+.demo-pill.is-on { background: linear-gradient(115deg, #a9d6f0 0%, #d3ecfa 20%, #a9d6f0 40%, #a2d1ee 55%, #dcf0fb 72%, #a9d6f0 100%) 0% 50% / 300% 100%;
+  border-color: #8fc4e6; color: #0d2a3d; animation: satin-drift 7s ease-in-out infinite alternate; }
+@keyframes satin-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .demo-pill.is-on { animation: none; } }

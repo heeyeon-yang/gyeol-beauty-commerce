@@ -115,8 +115,8 @@ for (let i = 0; i < 40; i++) {
 
 // 사진이 있는 상품은 사진 속 제품에 맞춰 이름·브랜드·가격을 바꾼다
 const OVERRIDES = {
-  P1001: { brand: "olø", name: "소프트 데일리 클렌저", price: 24000, size: "150mL" },
-  P1002: { brand: "olø", name: "소프트 데일리 클렌저 대용량", price: 32000, size: "300mL" },
+  P1001: { brand: "OLO", name: "소프트 데일리 클렌저", price: 24000, size: "150mL" },
+  P1002: { brand: "OLO", name: "소프트 데일리 클렌저 대용량", price: 32000, size: "300mL" },
   P1021: { brand: "VERDE", name: "보태니컬 마이크로 세럼", price: 52000, size: "30mL" },
   P1022: { brand: "VERDE", name: "보태니컬 마이크로 세럼 대용량", price: 68000, size: "50mL" },
   P1035: { brand: "SOMA", name: "딥 배리어 워터 크림", price: 42000, size: "50mL" },
@@ -125,7 +125,7 @@ const OVERRIDES = {
   P1038: { brand: "ALBA", name: "하이드레이팅 젤 크림 대용량", price: 52000, size: "100mL" },
   P1043: { brand: "SOMA", name: "마일드 데일리 선크림 SPF50+", price: 28000, size: "50mL" },
   P1044: { brand: "SOMA", name: "마일드 데일리 선크림 SPF50+ 대용량", price: 36000, size: "80mL" },
-  P1079: { brand: "ÉLAN VITAL", name: "립 글로우 오일", price: 26000, size: "6mL", line: undefined, shade: undefined },
+  P1079: { brand: "ELAN VITAL", name: "립 글로우 오일", price: 26000, size: "6mL", line: undefined, shade: undefined },
 };
 for (const p of products) {
   const o = OVERRIDES[p.id];
