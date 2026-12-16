@@ -106,3 +106,5 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 .face-btn:hover { transform: scale(1.07); translate: 0; background: rgba(255,255,255,.32); box-shadow: inset 1.5px 1.5px 0 #fff, inset -1px -1px 0 rgba(255,255,255,.7), inset 0 0 24px rgba(255,255,255,.6), 0 16px 36px rgba(40,50,60,.22); }
 /* 빈 곳에 떠 있는 연한 흰 블러 원 */
 .soft-orb { border-radius: 9999px; background: radial-gradient(circle at 40% 38%, rgba(255,255,255,.85), rgba(255,255,255,.35) 45%, rgba(255,255,255,0) 72%); filter: blur(1.5px); pointer-events: none; }
+/* 자유 배치 점 */
+.pt { position: absolute; width: 10px; height: 10px; display: grid; place-items: center; z-index: 3; pointer-events: none; }
