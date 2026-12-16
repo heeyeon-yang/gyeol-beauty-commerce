@@ -66,13 +66,9 @@ export default function Home() {
         </div>
         <Reveal delay={150} className="relative min-h-[560px] overflow-hidden bg-white">
           <HoverRipple className="absolute -inset-[1%]" base={0} hover={12}><Img src="face-front.jpg" className="object-[50%_45%]" /></HoverRipple>
-          <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid face-btn absolute z-[2] right-[5%] top-[42%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white">AI 퍼스널 컬러 진단</button>
-          <button onClick={() => ask("피부 진단 해볼래")} className="liquid face-btn absolute z-[2] left-[6%] top-[58%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white">AI 피부 진단</button>
-          <button onClick={() => ask("건성 피부 루틴 추천해줘")} className="liquid face-btn absolute z-[2] right-[10%] bottom-[12%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white">AI 루틴 추천 받기</button>
-          <span className="pt left-[30%] top-[5%]" aria-hidden><span className="dot" /></span>
-          <span className="pt left-[6%] top-[34%]" aria-hidden><span className="dot" /></span>
-          <span className="pt right-[7%] top-[10%]" aria-hidden><span className="dot" /></span>
-          <span className="pt left-[14%] bottom-[12%]" aria-hidden><span className="dot" /></span>
+          <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid face-btn float absolute z-[2] right-[5%] top-[42%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white" style={{ ["--d" as string]: "8s", animationDelay: "-0s" }}>AI 퍼스널 컬러 진단</button>
+          <button onClick={() => ask("피부 진단 해볼래")} className="liquid face-btn float absolute z-[2] left-[6%] top-[58%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white" style={{ ["--d" as string]: "9s", animationDelay: "-3s" }}>AI 피부 진단</button>
+          <button onClick={() => ask("건성 피부 루틴 추천해줘")} className="liquid face-btn float absolute z-[2] right-[10%] bottom-[12%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white" style={{ ["--d" as string]: "7.5s", animationDelay: "-5s" }}>AI 루틴 추천 받기</button>
         </Reveal>
       </section>
 
@@ -140,12 +136,17 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
         <p className="mt-6 text-[16px] md:text-[18px] font-normal leading-[1.5] tracking-[-0.01em]">피부마다 저마다의 결이 있습니다.<br />결(gyeol)과 함께, 내 피부에 꼭 맞는 제품을 만나보세요.</p>
       </div>
 
-      {/* 자유롭게 찍은 작은 점 (호버하면 옅은 물결) */}
-      <span className="bob absolute left-[9%] top-[22%]" style={{ ["--d" as string]: "21s", animationDelay: "-0s" }}><span className="pt" aria-hidden><span className="dot" /></span></span>
-      <span className="bob absolute left-[36%] top-[58%]" style={{ ["--d" as string]: "23s", animationDelay: "-7s" }}><span className="pt" aria-hidden><span className="dot" /></span></span>
-      <span className="bob absolute left-[60%] top-[48%]" style={{ ["--d" as string]: "19s", animationDelay: "-12s" }}><span className="pt" aria-hidden><span className="dot" /></span></span>
-      <span className="bob absolute left-[8%] top-[72%]" style={{ ["--d" as string]: "22s", animationDelay: "-4s" }}><span className="pt" aria-hidden><span className="dot" /></span></span>
-      <span className="bob absolute left-[66%] top-[88%]" style={{ ["--d" as string]: "24s", animationDelay: "-9s" }}><span className="pt" aria-hidden><span className="dot" /></span></span>
+      {/* 작은 점: 10자리에서 천천히 나타났다 사라짐 */}
+      <span className="tw" style={{ left: "9%", top: "22%", ["--t" as string]: "18s", animationDelay: "-4s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "36%", top: "58%", ["--t" as string]: "20s", animationDelay: "-1s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "60%", top: "48%", ["--t" as string]: "14s", animationDelay: "-17s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "8%", top: "72%", ["--t" as string]: "14s", animationDelay: "-11s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "66%", top: "88%", ["--t" as string]: "14s", animationDelay: "-16s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "24%", top: "34%", ["--t" as string]: "16s", animationDelay: "-1s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "50%", top: "70%", ["--t" as string]: "14s", animationDelay: "-13s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "31%", top: "90%", ["--t" as string]: "20s", animationDelay: "-2s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "46%", top: "14%", ["--t" as string]: "16s", animationDelay: "-2s" }} aria-hidden><span className="dot" /></span>
+      <span className="tw" style={{ left: "16%", top: "52%", ["--t" as string]: "20s", animationDelay: "-1s" }} aria-hidden><span className="dot" /></span>
 
       {/* 알약 버튼: 호버하면 위로 펼쳐져서 고르거나 물어볼 수 있다 */}
       <Bubble pos="left-[15%] bottom-[52%]" cw={220} label="AI 뷰티 상담" w={360} h={190} d={20}>
@@ -158,7 +159,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           </div>
         </form>
       </Bubble>
-      <Bubble pos="left-[74%] bottom-[34%]" cw={230} label="피부 타입 테스트" w={340} h={180} d={23} delay={4}>
+      <Bubble pos="left-[59%] bottom-[34%]" cw={230} label="피부 타입 테스트" w={340} h={180} d={23} delay={4}>
         <p className="font-display italic text-[24px] leading-none">What&apos;s your skin type?</p>
         <p className="mt-2 text-[14px] text-ink/70">피부 타입을 고르면 맞는 루틴을 알려 드립니다.</p>
         <div className="mt-4 flex flex-wrap gap-2">
