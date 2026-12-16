@@ -7,6 +7,8 @@ export type Route = "cache" | "small" | "large";
 export type ChatReply = {
   route: Route; intent: string; reason: string; text: string;
   products?: Product[]; tokensIn: number; tokensOut: number; cost: number; baseline: number;
+  // 백엔드(server/) 응답에만 있는 값
+  model?: string; mode?: string; steps?: { stage: string; model?: string; note: string; cost: number }[];
 };
 
 // 감 잡기용 가정 단가 (USD / 1M tokens). 실제 모델 확정 후 교체.
@@ -14,7 +16,7 @@ export const RATES = { small: { in: 0.06, out: 0.24, label: "Small model" }, lar
 const cost = (r: Route, i: number, o: number) => (r === "cache" ? 0 : (i * RATES[r].in + o * RATES[r].out) / 1e6);
 const baseline = (i: number, o: number) => (Math.max(i, 400) * RATES.large.in + Math.max(o, 90) * RATES.large.out) / 1e6;
 
-const COMPLEX = /recommend|suggest|routine|which (one|is better)|compare|vs\.?|best for|match|shade|tone|추천|루틴|비교|어울|색조/;
+const COMPLEX = /recommend|suggest|routine|which (one|is better)|compare|vs\.?|best for|match|shade|\btone\b|undertone|추천|루틴|비교|어울|색조/;
 const UPSET = /angry|upset|terrible|disappoint|broken|damaged|wrong item|missing|rash|irritat|breakout|화나|실망|파손|트러블|잘못/;
 const SKIN_WORDS: [RegExp, string][] = [[/sensitive|민감/, "sensitive"], [/dry|건성|건조/, "dry"], [/oily|지성|기름/, "oily"], [/combination|복합/, "combination"]];
 
@@ -66,7 +68,7 @@ export function answer(input: string, member: Member | null): ChatReply {
   if (COMPLEX.test(t)) {
     const skin = SKIN_WORDS.filter(([re]) => re.test(t)).map((x) => x[1]);
     const skins = skin.length ? skin : member ? [member.skinType] : [];
-    const wantsMakeup = /lip|tint|blush|cheek|cushion|foundation|shade|tone|eye|makeup|립|블러셔|쿠션|색조/.test(t);
+    const wantsMakeup = /lip|tint|blush|cheek|cushion|foundation|shade|\btone\b|\beye|makeup|립|블러셔|쿠션|색조/.test(t);
     if (wantsMakeup) {
       const tone = /warm|웜/.test(t) ? "warm" : /cool|쿨/.test(t) ? "cool" : member?.tone ?? "neutral";
       const cat = /lip|tint|립/.test(t) ? "lip" : /blush|cheek|블러셔/.test(t) ? "cheek" : /cushion|foundation|쿠션|base/.test(t) ? "base" : /eye/.test(t) ? "eye" : null;
