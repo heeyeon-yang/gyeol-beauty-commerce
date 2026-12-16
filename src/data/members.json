@@ -1,0 +1,562 @@
+[
+ {
+  "id": "M001",
+  "name": "Emma Johnson",
+  "state": "IL",
+  "tier": "VIP",
+  "skinType": "oily",
+  "concerns": [
+   "brightening",
+   "acne"
+  ],
+  "tone": "neutral",
+  "points": 1897,
+  "joined": "2024-01-13"
+ },
+ {
+  "id": "M002",
+  "name": "Olivia Smith",
+  "state": "FL",
+  "tier": "Gold",
+  "skinType": "sensitive",
+  "concerns": [
+   "anti-aging",
+   "pores"
+  ],
+  "tone": "neutral",
+  "points": 3085,
+  "joined": "2026-12-08"
+ },
+ {
+  "id": "M003",
+  "name": "Ava Brown",
+  "state": "IL",
+  "tier": "Silver",
+  "skinType": "dry",
+  "concerns": [
+   "anti-aging",
+   "redness"
+  ],
+  "tone": "warm",
+  "points": 576,
+  "joined": "2024-01-18"
+ },
+ {
+  "id": "M004",
+  "name": "Sophia Chen",
+  "state": "TX",
+  "tier": "Gold",
+  "skinType": "dry",
+  "concerns": [
+   "redness",
+   "anti-aging"
+  ],
+  "tone": "warm",
+  "points": 718,
+  "joined": "2026-04-14"
+ },
+ {
+  "id": "M005",
+  "name": "Mia Wilson",
+  "state": "CA",
+  "tier": "Bronze",
+  "skinType": "sensitive",
+  "concerns": [
+   "hydration",
+   "redness"
+  ],
+  "tone": "warm",
+  "points": 717,
+  "joined": "2025-08-01"
+ },
+ {
+  "id": "M006",
+  "name": "Chloe Chen",
+  "state": "FL",
+  "tier": "Gold",
+  "skinType": "normal",
+  "concerns": [
+   "redness",
+   "dullness"
+  ],
+  "tone": "cool",
+  "points": 1513,
+  "joined": "2024-05-18"
+ },
+ {
+  "id": "M007",
+  "name": "Grace Choi",
+  "state": "IL",
+  "tier": "VIP",
+  "skinType": "sensitive",
+  "concerns": [
+   "hydration",
+   "acne"
+  ],
+  "tone": "neutral",
+  "points": 3708,
+  "joined": "2026-06-21"
+ },
+ {
+  "id": "M008",
+  "name": "Lily Johnson",
+  "state": "IL",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "brightening",
+   "dullness"
+  ],
+  "tone": "cool",
+  "points": 1721,
+  "joined": "2026-03-27"
+ },
+ {
+  "id": "M009",
+  "name": "Hannah Brown",
+  "state": "WA",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "acne",
+   "dullness"
+  ],
+  "tone": "neutral",
+  "points": 3629,
+  "joined": "2025-11-14"
+ },
+ {
+  "id": "M010",
+  "name": "Zoe Park",
+  "state": "CA",
+  "tier": "Bronze",
+  "skinType": "dry",
+  "concerns": [
+   "pores",
+   "brightening"
+  ],
+  "tone": "neutral",
+  "points": 882,
+  "joined": "2025-03-25"
+ },
+ {
+  "id": "M011",
+  "name": "Ella Wilson",
+  "state": "WA",
+  "tier": "Bronze",
+  "skinType": "normal",
+  "concerns": [
+   "redness",
+   "anti-aging"
+  ],
+  "tone": "warm",
+  "points": 1793,
+  "joined": "2024-02-02"
+ },
+ {
+  "id": "M012",
+  "name": "Nora Johnson",
+  "state": "GA",
+  "tier": "Bronze",
+  "skinType": "normal",
+  "concerns": [
+   "anti-aging",
+   "dullness"
+  ],
+  "tone": "neutral",
+  "points": 415,
+  "joined": "2026-02-23"
+ },
+ {
+  "id": "M013",
+  "name": "Ruby Johnson",
+  "state": "FL",
+  "tier": "Silver",
+  "skinType": "oily",
+  "concerns": [
+   "hydration",
+   "brightening"
+  ],
+  "tone": "neutral",
+  "points": 2635,
+  "joined": "2026-07-10"
+ },
+ {
+  "id": "M014",
+  "name": "Jade Garcia",
+  "state": "WA",
+  "tier": "Silver",
+  "skinType": "sensitive",
+  "concerns": [
+   "brightening",
+   "redness"
+  ],
+  "tone": "cool",
+  "points": 2356,
+  "joined": "2025-06-19"
+ },
+ {
+  "id": "M015",
+  "name": "Ivy Nguyen",
+  "state": "IL",
+  "tier": "VIP",
+  "skinType": "combination",
+  "concerns": [
+   "brightening",
+   "pores"
+  ],
+  "tone": "cool",
+  "points": 1330,
+  "joined": "2026-01-26"
+ },
+ {
+  "id": "M016",
+  "name": "Luna Choi",
+  "state": "WA",
+  "tier": "VIP",
+  "skinType": "normal",
+  "concerns": [
+   "brightening",
+   "acne"
+  ],
+  "tone": "neutral",
+  "points": 3742,
+  "joined": "2025-07-07"
+ },
+ {
+  "id": "M017",
+  "name": "Aria Park",
+  "state": "IL",
+  "tier": "VIP",
+  "skinType": "combination",
+  "concerns": [
+   "brightening",
+   "hydration"
+  ],
+  "tone": "neutral",
+  "points": 189,
+  "joined": "2025-04-18"
+ },
+ {
+  "id": "M018",
+  "name": "Maya Smith",
+  "state": "TX",
+  "tier": "Gold",
+  "skinType": "combination",
+  "concerns": [
+   "redness",
+   "dullness"
+  ],
+  "tone": "neutral",
+  "points": 2687,
+  "joined": "2026-02-16"
+ },
+ {
+  "id": "M019",
+  "name": "Leah Park",
+  "state": "NY",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "redness",
+   "acne"
+  ],
+  "tone": "warm",
+  "points": 1755,
+  "joined": "2025-06-20"
+ },
+ {
+  "id": "M020",
+  "name": "Sarah Lee",
+  "state": "GA",
+  "tier": "Silver",
+  "skinType": "oily",
+  "concerns": [
+   "dullness",
+   "redness"
+  ],
+  "tone": "neutral",
+  "points": 2038,
+  "joined": "2025-09-05"
+ },
+ {
+  "id": "M021",
+  "name": "Noah Chen",
+  "state": "NY",
+  "tier": "Gold",
+  "skinType": "sensitive",
+  "concerns": [
+   "dullness",
+   "acne"
+  ],
+  "tone": "cool",
+  "points": 2759,
+  "joined": "2026-08-16"
+ },
+ {
+  "id": "M022",
+  "name": "Liam Garcia",
+  "state": "GA",
+  "tier": "Silver",
+  "skinType": "sensitive",
+  "concerns": [
+   "brightening",
+   "pores"
+  ],
+  "tone": "neutral",
+  "points": 1360,
+  "joined": "2026-04-18"
+ },
+ {
+  "id": "M023",
+  "name": "Ethan Wilson",
+  "state": "FL",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "anti-aging",
+   "brightening"
+  ],
+  "tone": "warm",
+  "points": 1460,
+  "joined": "2024-06-08"
+ },
+ {
+  "id": "M024",
+  "name": "Lucas Wilson",
+  "state": "GA",
+  "tier": "Bronze",
+  "skinType": "sensitive",
+  "concerns": [
+   "pores",
+   "redness"
+  ],
+  "tone": "warm",
+  "points": 60,
+  "joined": "2024-09-03"
+ },
+ {
+  "id": "M025",
+  "name": "Ryan Lopez",
+  "state": "TX",
+  "tier": "VIP",
+  "skinType": "dry",
+  "concerns": [
+   "anti-aging",
+   "redness"
+  ],
+  "tone": "warm",
+  "points": 126,
+  "joined": "2026-03-26"
+ },
+ {
+  "id": "M026",
+  "name": "Daniel Brown",
+  "state": "IL",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "anti-aging",
+   "brightening"
+  ],
+  "tone": "warm",
+  "points": 3248,
+  "joined": "2026-10-26"
+ },
+ {
+  "id": "M027",
+  "name": "Jin Chen",
+  "state": "WA",
+  "tier": "Silver",
+  "skinType": "combination",
+  "concerns": [
+   "hydration",
+   "pores"
+  ],
+  "tone": "cool",
+  "points": 2366,
+  "joined": "2025-12-05"
+ },
+ {
+  "id": "M028",
+  "name": "Min Kim",
+  "state": "IL",
+  "tier": "VIP",
+  "skinType": "dry",
+  "concerns": [
+   "acne",
+   "hydration"
+  ],
+  "tone": "cool",
+  "points": 2747,
+  "joined": "2026-09-02"
+ },
+ {
+  "id": "M029",
+  "name": "Yuna Garcia",
+  "state": "TX",
+  "tier": "Silver",
+  "skinType": "combination",
+  "concerns": [
+   "redness",
+   "brightening"
+  ],
+  "tone": "warm",
+  "points": 3022,
+  "joined": "2025-06-17"
+ },
+ {
+  "id": "M030",
+  "name": "Sora Kim",
+  "state": "IL",
+  "tier": "VIP",
+  "skinType": "sensitive",
+  "concerns": [
+   "brightening",
+   "acne"
+  ],
+  "tone": "cool",
+  "points": 3359,
+  "joined": "2024-12-20"
+ },
+ {
+  "id": "M031",
+  "name": "Emma Nguyen",
+  "state": "WA",
+  "tier": "Bronze",
+  "skinType": "oily",
+  "concerns": [
+   "dullness",
+   "hydration"
+  ],
+  "tone": "warm",
+  "points": 631,
+  "joined": "2024-09-05"
+ },
+ {
+  "id": "M032",
+  "name": "Olivia Johnson",
+  "state": "NY",
+  "tier": "Gold",
+  "skinType": "oily",
+  "concerns": [
+   "brightening",
+   "dullness"
+  ],
+  "tone": "cool",
+  "points": 1747,
+  "joined": "2025-10-17"
+ },
+ {
+  "id": "M033",
+  "name": "Ava Lopez",
+  "state": "CA",
+  "tier": "VIP",
+  "skinType": "combination",
+  "concerns": [
+   "dullness",
+   "hydration"
+  ],
+  "tone": "cool",
+  "points": 1374,
+  "joined": "2026-11-22"
+ },
+ {
+  "id": "M034",
+  "name": "Sophia Park",
+  "state": "CA",
+  "tier": "Bronze",
+  "skinType": "dry",
+  "concerns": [
+   "acne",
+   "dullness"
+  ],
+  "tone": "cool",
+  "points": 217,
+  "joined": "2025-09-13"
+ },
+ {
+  "id": "M035",
+  "name": "Mia Nguyen",
+  "state": "IL",
+  "tier": "Bronze",
+  "skinType": "normal",
+  "concerns": [
+   "hydration",
+   "pores"
+  ],
+  "tone": "warm",
+  "points": 1295,
+  "joined": "2024-11-27"
+ },
+ {
+  "id": "M036",
+  "name": "Chloe Garcia",
+  "state": "FL",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "pores",
+   "brightening"
+  ],
+  "tone": "warm",
+  "points": 1666,
+  "joined": "2024-09-13"
+ },
+ {
+  "id": "M037",
+  "name": "Grace Nguyen",
+  "state": "TX",
+  "tier": "Silver",
+  "skinType": "combination",
+  "concerns": [
+   "pores",
+   "redness"
+  ],
+  "tone": "cool",
+  "points": 57,
+  "joined": "2025-09-04"
+ },
+ {
+  "id": "M038",
+  "name": "Lily Lopez",
+  "state": "WA",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "hydration",
+   "acne"
+  ],
+  "tone": "cool",
+  "points": 3607,
+  "joined": "2024-05-22"
+ },
+ {
+  "id": "M039",
+  "name": "Hannah Kim",
+  "state": "IL",
+  "tier": "Silver",
+  "skinType": "normal",
+  "concerns": [
+   "hydration",
+   "acne"
+  ],
+  "tone": "cool",
+  "points": 277,
+  "joined": "2025-03-25"
+ },
+ {
+  "id": "M040",
+  "name": "Zoe Choi",
+  "state": "IL",
+  "tier": "Bronze",
+  "skinType": "combination",
+  "concerns": [
+   "pores",
+   "brightening"
+  ],
+  "tone": "warm",
+  "points": 467,
+  "joined": "2025-09-05"
+ }
+]

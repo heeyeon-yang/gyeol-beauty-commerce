@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
+  --color-ink: #1c1917;
+  --color-sub: #78716c;
+  --color-line: #ece7e3;
+  --color-blush: #fff5f2;
+  --color-rose: #e14b6a;
+  --color-rose-dark: #c23656;
+  --color-sage: #e3ece4;
+  --color-cream: #faf7f2;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink antialiased; font-family: var(--font-sans); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
