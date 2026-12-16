@@ -129,16 +129,13 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
       </svg>
       <img src={`${BASE}/hero/hero-wide.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-[100%_20%]" /> {/* eslint-disable-line @next/next/no-img-element */}
 
-      <div className="rise absolute left-[7%] top-[14%] text-white pointer-events-none">
-        <h1 className="font-display italic text-[48px] md:text-[64px] leading-none">Read your skin.</h1>
-        <p className="mt-5 text-[17px] md:text-[19px] font-medium tracking-[-0.01em]">내 피부를 먼저 읽고, 딱 맞는 제품만 골라드려요!</p>
+      <div className="rise absolute left-0 w-full md:w-[56%] top-[13%] text-center text-white pointer-events-none">
+        <h1 className="font-display italic text-[56px] md:text-[84px] leading-none">Read your skin.</h1>
+        <p className="mt-6 text-[17px] md:text-[20px] font-medium tracking-[-0.01em]">내 피부를 먼저 읽고, 딱 맞는 제품만 골라드려요!</p>
       </div>
 
-      {/* 결 일러스트: 피부결처럼 흐르는 가는 선 */}
-      <Grain />
-
       {/* 알약 버튼: 호버하면 위로 펼쳐져서 고르거나 물어볼 수 있다 */}
-      <Bubble pos="left-[7%] bottom-[37%]" cw={170} label="AI 뷰티 상담" w={360} h={190} d={14}>
+      <Bubble pos="left-[6%] bottom-[38%]" cw={230} label="AI 뷰티 상담" w={360} h={190} d={14}>
         <form onSubmit={(e) => { e.preventDefault(); ask(q || IDEAS[idea]); setQ(""); }} className="h-full flex flex-col">
           <p className="text-[13px] text-ink/60">AI에게 편하게 물어보세요</p>
           <button type="button" key={idea} onClick={() => ask(IDEAS[idea])} className="mt-1.5 text-left text-[18px] font-semibold" style={{ animation: "swap 4.5s ease both" }}>“{IDEAS[idea]}”</button>
@@ -148,7 +145,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           </div>
         </form>
       </Bubble>
-      <Bubble pos="left-[21%] bottom-[28%]" cw={178} label="피부 타입 테스트" w={340} h={180} d={16} delay={4}>
+      <Bubble pos="left-[31%] bottom-[46%]" cw={240} label="피부 타입 테스트" w={340} h={180} d={16} delay={4}>
         <p className="font-display italic text-[24px] leading-none">What&apos;s your skin type?</p>
         <p className="mt-2 text-[14px] text-ink/70">당신의 피부 타입을 골라보세요! 맞춤 루틴을 짜드려요.</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -156,7 +153,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           <button onClick={() => ask("피부 진단 해볼래")} className={chip}>잘 모르겠어요</button>
         </div>
       </Bubble>
-      <Bubble pos="left-[9%] bottom-[19%]" cw={140} label="내 톤 찾기" w={320} h={170} d={15} delay={8}>
+      <Bubble pos="left-[15%] bottom-[18%]" cw={200} label="내 톤 찾기" w={320} h={170} d={15} delay={8}>
         <p className="font-display italic text-[24px] leading-none">Warm or cool?</p>
         <p className="mt-2 text-[14px] text-ink/70">내 톤에 어울리는 립·블러셔를 찾아보세요!</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -165,7 +162,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           <button onClick={() => ask("퍼스널 컬러 찾아줘")} className={chip}>셀카로 진단</button>
         </div>
       </Bubble>
-      <Bubble pos="left-[24%] bottom-[11%]" cw={168} label="쿠션 호수 찾기" w={310} h={170} d={13} delay={2}>
+      <Bubble pos="left-[38%] bottom-[24%]" cw={230} label="쿠션 호수 찾기" w={310} h={170} d={13} delay={2}>
         <p className="font-display italic text-[24px] leading-none">Find your shade.</p>
         <p className="mt-2 text-[14px] text-ink/70">지금 쓰는 호수를 고르면 딱 맞게 골라드려요!</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -173,7 +170,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
         </div>
       </Bubble>
 
-      <Link href="/products/" className="liquid bob absolute left-[7%] bottom-[9%] h-[52px] px-7 inline-flex items-center gap-2 text-[15px] font-medium" style={{ ["--d" as string]: "12s" }}>상품 보기 <ArrowRight size={16} /></Link>
+      <Link href="/products/" className="liquid bob absolute left-[54%] bottom-[9%] h-[56px] px-9 inline-flex items-center gap-2 text-[15px] font-medium" style={{ ["--d" as string]: "12s" }}>상품 보기 <ArrowRight size={16} /></Link>
     </section>
   );
 }
@@ -184,7 +181,7 @@ function Bubble({ pos, cw, label, w, h, d, delay = 0, children }: { pos: string;
   return (
     <div onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
       className={`liquid bob absolute ${pos} ${open ? "z-20" : "invite z-10 cursor-pointer"}`}
-      style={{ width: open ? w : cw, height: open ? h : 52, borderRadius: 26, ...(open ? { background: "rgba(255,255,255,.42)", backdropFilter: "blur(16px) saturate(1.2)", WebkitBackdropFilter: "blur(16px) saturate(1.2)" } : {}), ["--d" as string]: `${d}s`, animationDelay: `-${delay}s`,
+      style={{ width: open ? w : cw, height: open ? h : 56, borderRadius: 28, ...(open ? { background: "rgba(255,255,255,.42)", backdropFilter: "blur(16px) saturate(1.2)", WebkitBackdropFilter: "blur(16px) saturate(1.2)" } : {}), ["--d" as string]: `${d}s`, animationDelay: `-${delay}s`,
         transition: "width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s, background .4s, translate .4s" }}>
       {!open && <span className="absolute inset-0 grid place-items-center text-[15px] font-medium whitespace-nowrap">{label}</span>}
       {open && <div className="absolute inset-0 p-5 overflow-hidden" style={{ animation: "fade .45s ease .28s both" }}>{children}</div>}
@@ -192,15 +189,3 @@ function Bubble({ pos, cw, label, w, h, d, delay = 0, children }: { pos: string;
   );
 }
 
-// 피부결처럼 흐르는 가는 선. 아주 천천히 흐른다
-function Grain() {
-  const lines = Array.from({ length: 14 }, (_, i) => {
-    const y = 120 + i * 46, a = 34 + (i % 4) * 9, k = i * 0.37;
-    return `M -40 ${y} C 180 ${y - a}, 320 ${y + a * Math.cos(k)}, 520 ${y - a * 0.4} S 860 ${y + a * 0.8}, 1000 ${y - 10}`;
-  });
-  return (
-    <svg viewBox="0 0 960 900" preserveAspectRatio="xMinYMid slice" className="absolute inset-y-0 left-0 w-[66%] h-full pointer-events-none" style={{ maskImage: "linear-gradient(90deg, transparent, #000 18%, #000 62%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, #000 18%, #000 62%, transparent)" }} aria-hidden>
-      {lines.map((d, i) => <path key={i} d={d} fill="none" stroke="#fff" strokeOpacity={0.16 + (i % 3) * 0.08} strokeWidth={i % 5 === 0 ? 1.4 : 0.8} className="grain" style={{ animationDelay: `-${i * 1.3}s` }} />)}
-    </svg>
-  );
-}
