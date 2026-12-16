@@ -15,7 +15,7 @@ import type { ChatReply, Route } from "@/lib/router";
 export const ROUTE: Record<Route, { label: string; icon: typeof Zap; dot: string; cls: string }> = {
   cache: { label: "코드·캐시", icon: Zap, dot: "bg-emerald-500", cls: "text-emerald-700 bg-emerald-50" },
   small: { label: "저가 · Haiku", icon: Cpu, dot: "bg-sky-500", cls: "text-sky-700 bg-sky-50" },
-  large: { label: "고급 · Sonnet", icon: Brain, dot: "bg-[#4b57c9]", cls: "text-[#4b57c9] bg-[#eef0fd]" },
+  large: { label: "고급 · Sonnet", icon: Brain, dot: "bg-[#111111]", cls: "text-[#111111] bg-[#efeef2]" },
 };
 export const fmt = (n: number) => (n === 0 ? "0원" : `${(n * 1400).toFixed(n * 1400 < 1 ? 2 : 1)}원`); // USD → 원 (환율 1,400 가정)
 const bold = (s: string) => s.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <b key={i} className="font-semibold">{x}</b> : x));
@@ -47,7 +47,7 @@ export default function ChatCore({ big = false }: { big?: boolean }) {
             <div className={`mt-8 grid gap-2 ${big ? "grid-cols-2" : "grid-cols-1"}`}>
               {SUGGEST.map(([tag, q]) => (
                 <button key={q} onClick={() => send(q)} style={{ animationDelay: `${120 + SUGGEST.findIndex((x) => x[1] === q) * 50}ms` }} className="rise group flex items-center gap-3 text-left border border-line rounded-lg px-4 py-3.5 hover:border-ink/30 hover:bg-white hover:-translate-y-0.5 transition-all">
-                  <span className="text-[11px] font-semibold text-cobalt bg-[#f3ebe5] rounded px-1.5 py-0.5 shrink-0">{tag}</span>
+                  <span className="text-[11px] font-semibold text-cobalt bg-[#f1f1f0] rounded px-1.5 py-0.5 shrink-0">{tag}</span>
                   <span className="text-[14px] flex-1">{q}</span>
                   <ChevronRight size={16} className="text-sub group-hover:text-ink group-hover:translate-x-0.5 transition" />
                 </button>
@@ -84,7 +84,7 @@ function Me({ m }: { m: Msg }) {
   return (
     <div className="rise flex flex-col items-end gap-2">
       {m.image && <img src={m.image} alt="" className="w-40 rounded-lg border border-line" />} {/* eslint-disable-line @next/next/no-img-element */}
-      <p className="max-w-[80%] bg-[#ece6df] text-ink rounded-xl rounded-br-sm px-4 py-3 text-[14px] leading-[1.6]">{m.text}</p>
+      <p className="max-w-[80%] bg-[#f1f1f0] text-ink rounded-xl rounded-br-sm px-4 py-3 text-[14px] leading-[1.6]">{m.text}</p>
     </div>
   );
 }
@@ -94,7 +94,7 @@ function Bot({ m, ops, last, onChoose, onSend }: { m: Msg; ops: boolean; last: b
     <div className="rise max-w-[94%]">
       <div className="flex items-center gap-2 mb-2">
         <Orb className="h-6 w-6" />
-        {m.tag && <span className="text-[11px] font-semibold text-cobalt bg-[#f3ebe5] rounded px-1.5 py-0.5">{m.tag}</span>}
+        {m.tag && <span className="text-[11px] font-semibold text-cobalt bg-[#f1f1f0] rounded px-1.5 py-0.5">{m.tag}</span>}
       </div>
       <p className="text-[15px] leading-[1.75] whitespace-pre-line"><Typed text={m.text} fresh={!!m.at && Date.now() - m.at < 800} /></p>
 
@@ -117,7 +117,7 @@ function Bot({ m, ops, last, onChoose, onSend }: { m: Msg; ops: boolean; last: b
 
       {last && m.follow && (
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {m.follow.map((q, i) => <button key={q} onClick={() => onSend(q)} style={{ animationDelay: `${400 + i * 70}ms` }} className="rise text-[13px] bg-white border border-line rounded-full px-3.5 py-1.5 hover:border-[#8d9cf5] hover:text-[#4b57c9] transition-colors">{q}</button>)}
+          {m.follow.map((q, i) => <button key={q} onClick={() => onSend(q)} style={{ animationDelay: `${400 + i * 70}ms` }} className="rise text-[13px] bg-white border border-line rounded-full px-3.5 py-1.5 hover:border-[#b8b4c8] hover:text-[#111111] transition-colors">{q}</button>)}
         </div>
       )}
 
@@ -137,7 +137,7 @@ function Row({ p, n, why }: { p: Product; n: number; why?: string }) {
         <p className="text-[14px] mt-0.5">{p.salePercent > 0 && <span className="text-cobalt font-semibold mr-1">{p.salePercent}%</span>}<b>{won(salePrice(p))}</b></p>
         {why && <p className="text-[12px] text-sub mt-1 leading-[1.5] line-clamp-2">{why}</p>}
       </Link>
-      <button onClick={() => setLike(!like)} aria-label="찜" className="self-start p-1"><Heart size={18} className={`transition-transform ${like ? "fill-[#e0566b] text-[#e0566b] scale-110" : "text-sub"}`} /></button>
+      <button onClick={() => setLike(!like)} aria-label="찜" className="self-start p-1"><Heart size={18} className={`transition-transform ${like ? "fill-[#111111] text-[#111111] scale-110" : "text-sub"}`} /></button>
     </div>
   );
 }
@@ -146,7 +146,7 @@ function SkinCard({ type, concern }: { type: string; concern: string }) {
   const i = INFO[type];
   return (
     <div className="mt-4 rounded-lg overflow-hidden border border-line">
-      <div className="px-5 py-5 relative bg-gradient-to-br from-[#efe8ff] via-[#f6f1ec] to-[#f3e3d6]">
+      <div className="px-5 py-5 relative bg-gradient-to-br from-[#f1eff4] via-[#f7f7f6] to-[#efedea]">
         <p className="label text-sub">Skin type</p>
         <p className="mt-2 text-[26px] font-bold tracking-[-0.03em]">{i.title} <span className="font-display italic font-normal text-ink/50 text-[22px]">{i.en}</span></p>
         <p className="mt-1 text-[13px] text-ink/60">주요 고민 #{CONCERN_KO[concern]}</p>
@@ -186,7 +186,7 @@ function Meta({ r, ms }: { r: ChatReply; ms?: number }) {
 
 
 export function Orb({ className = "" }: { className?: string }) {
-  return <span className={`relative inline-block rounded-full shrink-0 ${className}`} style={{ background: "radial-gradient(circle at 30% 28%, #fff 0 10%, transparent 40%), conic-gradient(from 200deg, #8d9cf5, #f0c9b4, #c9d0fb, #8d9cf5)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,.6)" }} />;
+  return <span className={`relative inline-block rounded-full shrink-0 ${className}`} style={{ background: "radial-gradient(circle at 30% 28%, #fff 0 10%, transparent 40%), conic-gradient(from 200deg, #b8b4c8, #f3ece6, #e6e3ee, #b8b4c8)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,.6)" }} />;
 }
 
 // 답변이 한 글자씩 써지는 효과 (새 메시지만)
@@ -198,7 +198,7 @@ function Typed({ text, fresh }: { text: string; fresh: boolean }) {
     return () => clearTimeout(t);
   }, [n, text]);
   const shown = text.slice(0, n);
-  return <>{bold(shown)}{n < text.length && <span className="inline-block w-[2px] h-[1em] align-[-2px] bg-[#8d9cf5] ml-0.5 animate-pulse" />}</>;
+  return <>{bold(shown)}{n < text.length && <span className="inline-block w-[2px] h-[1em] align-[-2px] bg-[#b8b4c8] ml-0.5 animate-pulse" />}</>;
 }
 
 // 처리 단계가 차례로 켜지는 로딩 표시
@@ -212,7 +212,7 @@ function Thinking({ route }: { route?: Pending extends null ? never : NonNullabl
       <div className="space-y-1.5 pt-0.5">
         {steps.map((s, i) => (
           <p key={s} className={`text-[13px] flex items-center gap-2 transition-opacity duration-300 ${i <= step ? "opacity-100" : "opacity-0"}`}>
-            <span className={`h-1.5 w-1.5 rounded-full ${i < step ? "bg-[#8d9cf5]" : "bg-sub/40"}`} />
+            <span className={`h-1.5 w-1.5 rounded-full ${i < step ? "bg-[#b8b4c8]" : "bg-sub/40"}`} />
             <span className={i === step ? "shimmer-text font-medium" : "text-sub"}>{s}</span>
           </p>
         ))}

@@ -27,24 +27,24 @@ export default function RouteArcs({ onAsk }: { onAsk: (q: string) => void }) {
     <div onMouseLeave={() => setHold(false)}>
       <svg viewBox="0 0 1200 420" className="w-full h-auto" aria-hidden>
         <defs>
-          <radialGradient id="glow" cx="50%" cy="60%" r="50%"><stop offset="0" stopColor="#8d9cf5" stopOpacity=".55" /><stop offset="1" stopColor="#8d9cf5" stopOpacity="0" /></radialGradient>
+          <radialGradient id="glow" cx="50%" cy="60%" r="50%"><stop offset="0" stopColor="#b8b4c8" stopOpacity=".55" /><stop offset="1" stopColor="#b8b4c8" stopOpacity="0" /></radialGradient>
         </defs>
         <ellipse cx={hub.x} cy={Y - 40} rx="260" ry="200" fill="url(#glow)" style={{ transition: "cx .8s cubic-bezier(.2,.7,.2,1)" }} />
         {QS.map((q, i) => {
           const h = ROUTES.find((r) => r.id === q.r)!; const act = i === on;
-          return <path key={i} d={arc(q.x, h.x)} fill="none" stroke={act ? "#4b57c9" : "#8d9cf5"} strokeOpacity={act ? 1 : 0.28} strokeWidth={act ? 1.6 : 0.8}
+          return <path key={i} d={arc(q.x, h.x)} fill="none" stroke={act ? "#111111" : "#b8b4c8"} strokeOpacity={act ? 1 : 0.28} strokeWidth={act ? 1.6 : 0.8}
             strokeDasharray={act ? 900 : undefined} strokeDashoffset={act ? 900 : undefined} style={act ? { animation: "dash 1.1s cubic-bezier(.2,.7,.2,1) forwards" } : undefined} />;
         })}
         {QS.map((q, i) => (
           <g key={q.q} className="cursor-pointer" onMouseEnter={() => { setHold(true); setOn(i); }} onClick={() => onAsk(q.q)}>
-            <rect x={q.x - 2} y={Y - 14} width="4" height="22" fill={i === on ? "#4b57c9" : "#8d9cf5"} opacity={i === on ? 1 : 0.55} rx="1" />
+            <rect x={q.x - 2} y={Y - 14} width="4" height="22" fill={i === on ? "#111111" : "#b8b4c8"} opacity={i === on ? 1 : 0.55} rx="1" />
             <text x={q.x} y={Y + 26} transform={`rotate(90 ${q.x} ${Y + 26})`} fontSize="13" fill={i === on ? "#1d1c1a" : "#77726b"}>{q.q}</text>
             <rect x={q.x - 16} y={Y - 30} width="32" height="200" fill="transparent" />
           </g>
         ))}
         {ROUTES.map((r) => (
           <g key={r.id}>
-            <rect x={r.x - 3} y={Y - 22} width="6" height="34" fill={r.id === hub.id ? "#1d1c1a" : "#4b57c9"} rx="1" />
+            <rect x={r.x - 3} y={Y - 22} width="6" height="34" fill={r.id === hub.id ? "#1d1c1a" : "#111111"} rx="1" />
             <circle cx={r.x} cy={Y - 22} r={r.id === hub.id ? 5 : 0} fill="#fff" stroke="#1d1c1a" style={{ transition: "r .3s" }} />
             <text x={r.x} y={Y - 44} textAnchor="middle" fontSize="15" fontWeight="600" fill="#1d1c1a">{r.label}</text>
             <text x={r.x} y={Y - 64} textAnchor="middle" fontSize="11" letterSpacing="1.5" fill="#77726b">{r.sub}</text>

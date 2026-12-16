@@ -14,7 +14,7 @@ export default function AiPage() {
         <div className="h-14 shrink-0 px-8 flex items-center gap-3 border-b border-line">
           <Link href="/" className="text-sub hover:text-ink flex items-center gap-1 text-[13px]"><ArrowLeft size={16} />쇼핑 계속하기</Link>
           <span className="mx-auto text-[14px] font-semibold">gyeol AI 상담</span>
-          <button onClick={() => setOps(!ops)} className={`h-8 px-2.5 rounded-md text-[12px] font-semibold border ${ops ? "bg-[#eef0fd] text-[#4b57c9] border-[#c9d0fb]" : "border-line text-sub"}`}>Ops</button>
+          <button onClick={() => setOps(!ops)} className={`h-8 px-2.5 rounded-md text-[12px] font-semibold border ${ops ? "bg-[#efeef2] text-[#111111] border-[#e6e3ee]" : "border-line text-sub"}`}>Ops</button>
           <button onClick={reset} title="새 대화" className="h-8 w-8 grid place-items-center rounded-md text-sub hover:bg-ice"><RotateCcw size={16} /></button>
         </div>
         <ChatCore big />

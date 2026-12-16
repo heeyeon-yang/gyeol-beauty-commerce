@@ -19,8 +19,8 @@ export default function ChatWidget() {
     <>
       {!chatOpen && (
         <button onClick={() => setChatOpen(true)} aria-label="AI 뷰티 상담"
-          className="group fixed z-50 bottom-6 right-6 h-14 pl-2.5 pr-6 rounded-full bg-white/90 backdrop-blur border border-line text-ink shadow-2xl shadow-[#8d9cf5]/30 flex items-center gap-3 font-medium hover:-translate-y-0.5 transition">
-          <span className="relative h-10 w-10"><span className="absolute inset-0 rounded-full bg-[#8d9cf5]" style={{ animation: "pulse-ring 2.2s ease-out infinite" }} /><Orb className="relative h-10 w-10 group-hover:rotate-180 transition-transform duration-700" /></span><span className="hidden sm:inline">AI 뷰티 상담</span>
+          className="group fixed z-50 bottom-6 right-6 h-14 pl-2.5 pr-6 rounded-full bg-white/90 backdrop-blur border border-line text-ink shadow-2xl shadow-[#b8b4c8]/30 flex items-center gap-3 font-medium hover:-translate-y-0.5 transition">
+          <span className="relative h-10 w-10"><span className="absolute inset-0 rounded-full bg-[#b8b4c8]" style={{ animation: "pulse-ring 2.2s ease-out infinite" }} /><Orb className="relative h-10 w-10 group-hover:rotate-180 transition-transform duration-700" /></span><span className="hidden sm:inline">AI 뷰티 상담</span>
         </button>
       )}
       {chatOpen && <div onClick={() => setChatOpen(false)} className="fixed inset-0 z-40 bg-night/20 sm:bg-transparent" />}
@@ -31,7 +31,7 @@ export default function ChatWidget() {
             <p className="font-semibold text-[15px] leading-tight">gyeol AI 상담</p>
             <p className="text-[12px] text-sub truncate">{member ? `${member.name}님 · ${SKIN_KO[member.skinType]} 피부` : "로그인 없이 상담 중"}{ops && msgs.length > 0 ? ` · AI 비용 ${(spent * 1400).toFixed(1)}원` : ""}</p>
           </div>
-          <button onClick={() => setOps(!ops)} title="AI 경로 표시" className={`h-8 px-2.5 rounded-md text-[12px] font-semibold border ${ops ? "bg-[#eef0fd] text-[#4b57c9] border-[#c9d0fb]" : "border-line text-sub"}`}>Ops</button>
+          <button onClick={() => setOps(!ops)} title="AI 경로 표시" className={`h-8 px-2.5 rounded-md text-[12px] font-semibold border ${ops ? "bg-[#efeef2] text-[#111111] border-[#e6e3ee]" : "border-line text-sub"}`}>Ops</button>
           <button onClick={reset} title="새 대화" className="h-8 w-8 grid place-items-center rounded-md text-sub hover:bg-ice"><RotateCcw size={16} /></button>
           <Link href="/ai/" onClick={() => setChatOpen(false)} title="크게 보기" className="h-8 w-8 grid place-items-center rounded-md text-sub hover:bg-ice"><Maximize2 size={16} /></Link>
           <button onClick={() => setChatOpen(false)} title="닫기" className="h-8 w-8 grid place-items-center rounded-md text-sub hover:bg-ice"><X size={18} /></button>
