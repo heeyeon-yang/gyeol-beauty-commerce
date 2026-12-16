@@ -159,7 +159,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           </div>
         </form>
       </Bubble>
-      <Bubble pos="left-[59%] bottom-[34%]" cw={230} label="피부 타입 테스트" w={340} h={180} d={23} delay={4}>
+      <Bubble pos="left-[65%] bottom-[34%]" cw={230} label="피부 타입 테스트" w={340} h={180} d={23} delay={4}>
         <p className="font-display italic text-[24px] leading-none">What&apos;s your skin type?</p>
         <p className="mt-2 text-[14px] text-ink/70">피부 타입을 고르면 맞는 루틴을 알려 드립니다.</p>
         <div className="mt-4 flex flex-wrap gap-2">
