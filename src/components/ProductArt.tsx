@@ -9,9 +9,9 @@ const shade = (hex: string, amt: number) => {
 
 export default function ProductArt({ p, className = "", fill }: { p: Product; className?: string; fill?: boolean }) {
   const c = p.color;
-  const bg = shade(c, p.group === "makeup" ? 0.84 : 0.72);
-  const body = p.group === "makeup" ? "#2a2523" : c;
-  const label = p.brand.toUpperCase();
+  const bg = shade(c, p.group === "makeup" ? 0.86 : 0.8);
+  const body = p.group === "makeup" ? "#1b2030" : c;
+  const label = p.brand;
   const gid = `g${p.id}`;
   return (
     <svg viewBox="0 0 200 200" preserveAspectRatio={fill ? "xMidYMid slice" : undefined} className={className} role="img" aria-label={p.name}>
@@ -21,16 +21,23 @@ export default function ProductArt({ p, className = "", fill }: { p: Product; cl
           <stop offset=".35" stopColor="#fff" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity=".08" />
         </linearGradient>
+        <radialGradient id={`bg${gid}`} cx=".3" cy=".2" r="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset=".55" stopColor={bg} />
+          <stop offset="1" stopColor={shade(bg, -0.06)} />
+        </radialGradient>
       </defs>
-      <rect width="200" height="200" fill={bg} />
-      <ellipse cx="100" cy="176" rx="52" ry="7" fill="#000" opacity=".07" />
+      <rect width="200" height="200" fill={`url(#bg${gid})`} />
+      <circle cx="160" cy="36" r="46" fill="#fff" opacity=".35" />
+      <ellipse cx="100" cy="176" rx="52" ry="7" fill="#0f1420" opacity=".08" />
       {Shape(p.shape, c, body, gid, label)}
     </svg>
   );
 }
 
-function Txt({ y, label, fill = "#2a2523" }: { y: number; label: string; fill?: string }) {
-  return <text x="100" y={y} textAnchor="middle" fontSize="8" letterSpacing="1.5" fontWeight="700" fill={fill} opacity=".75">{label}</text>;
+function Txt({ y, label, fill = "#2a2523", w = 50 }: { y: number; label: string; fill?: string; w?: number }) {
+  const size = Math.min(9, w / (label.length * 1.25));
+  return <text x="100" y={y} textAnchor="middle" fontSize={size} letterSpacing="0.8" fontWeight="700" fill={fill} opacity=".75">{label}</text>;
 }
 
 function Shape(shape: string, c: string, body: string, gid: string, label: string) {
@@ -65,14 +72,14 @@ function Shape(shape: string, c: string, body: string, gid: string, label: strin
         <rect x="52" y="78" width="96" height="26" rx="6" fill="#fff" />
         <rect x="56" y="102" width="88" height="70" rx="12" fill={body} />
         <rect x="56" y="102" width="88" height="70" rx="12" fill={`url(#${gid})`} />
-        <Txt y={142} label={label} fill="#fff" />
+        <Txt y={142} label={label} fill="#fff" w={76} />
       </g>);
     case "sachet":
       return (<g>
         <path d="M58 32 h84 l-4 6 4 6 v118 l-4 6 4 6 h-84 l4 -6 -4 -6 v-118 l4 -6 z" fill={body} />
         <path d="M58 32 h84 v142 h-84 z" fill={`url(#${gid})`} />
         <circle cx="100" cy="96" r="22" fill="#fff" opacity=".8" />
-        <Txt y={140} label={label} fill="#fff" />
+        <Txt y={140} label={label} fill="#fff" w={70} />
       </g>);
     case "lipstick":
       return (<g>
@@ -80,7 +87,7 @@ function Shape(shape: string, c: string, body: string, gid: string, label: strin
         <rect x="82" y="84" width="36" height="20" rx="2" fill="#c9a96e" />
         <rect x="78" y="102" width="44" height="72" rx="4" fill={body} />
         <rect x="78" y="102" width="44" height="72" rx="4" fill={`url(#${gid})`} />
-        <Txt y={142} label={label.split(" ")[0]} fill="#fff" />
+        <Txt y={142} label={label} fill="#fff" w={36} />
       </g>);
     case "compact":
       return (<g>
@@ -96,7 +103,7 @@ function Shape(shape: string, c: string, body: string, gid: string, label: strin
         <ellipse cx="100" cy="100" rx="62" ry="22" fill={c} />
         <ellipse cx="100" cy="100" rx="62" ry="22" fill={`url(#${gid})`} />
         <ellipse cx="100" cy="60" rx="62" ry="22" fill="#fff" opacity=".9" />
-        <Txt y={64} label={label} />
+        <Txt y={64} label={label} w={100} />
       </g>);
     case "palette":
       return (<g>

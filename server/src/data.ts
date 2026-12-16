@@ -13,7 +13,7 @@ export const members = membersJson as Member[];
 export const orders = ordersJson as Order[];
 export { FAQ };
 
-const price = (p: Product) => +(p.price * (1 - p.salePercent / 100)).toFixed(2);
+export const price = (p: Product) => Math.round((p.price * (1 - p.salePercent / 100)) / 100) * 100; // 원
 
 // ---- 툴: 모델이 아니라 코드가 실행하는 조회 함수들 ----
 export const tools = {
@@ -23,7 +23,7 @@ export const tools = {
   product: (id: string) => products.find((p) => p.id === id),
   // 간단 키워드 + 필터 검색. 실서비스에선 Titan V2 임베딩 + 벡터 검색으로 교체
   search(q: { text?: string; category?: string; group?: string; skin?: string[]; tone?: string; concern?: string; limit?: number }) {
-    const words = (q.text ?? "").toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+    const words = (q.text ?? "").toLowerCase().split(/[\s,.?!]+/).filter((w) => w.length >= 2);
     return products
       .filter((p) => p.stock > 0)
       .filter((p) => !q.category || p.category === q.category)
