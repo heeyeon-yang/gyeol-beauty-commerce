@@ -76,7 +76,7 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 .liquid::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
   background: radial-gradient(70% 50% at 30% 0%, rgba(255,255,255,.35), transparent 65%); }
 .liquid:hover { translate: 0 -2px; background: rgba(255,255,255,.18); box-shadow: inset 1.5px 1.5px 0 #fff, inset -1px -1px 0 rgba(255,255,255,.6), inset 0 0 20px rgba(255,255,255,.5), 0 10px 28px rgba(40,50,60,.12); }
-@keyframes bob { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-7px,0); } }
+@keyframes bob { 0%,100% { transform: translate3d(0,0,0); } 25% { transform: translate3d(6px,-10px,0); } 50% { transform: translate3d(0,-16px,0); } 75% { transform: translate3d(-6px,-7px,0); } }
 .bob { animation: bob var(--d, 12s) ease-in-out infinite; }
 @keyframes swap { 0% { opacity: 0; transform: translateY(6px); } 12%,88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
 
@@ -97,3 +97,12 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
   border-color: #8fc4e6; color: #0d2a3d; animation: satin-drift 7s ease-in-out infinite alternate; }
 @keyframes satin-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .demo-pill.is-on { animation: none; } }
+
+/* 흰 글씨 유리 버튼: 아주 옅게 어둡게 깔아 흰 글씨가 읽히게 */
+.liquid.on-dark { background: linear-gradient(135deg, rgba(70,90,112,.22), rgba(70,90,112,.10)); }
+.liquid.on-dark:hover { background: linear-gradient(135deg, rgba(70,90,112,.24), rgba(70,90,112,.10)); }
+/* 버튼 옆 포인트 점 */
+@keyframes dot { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.7); opacity: .6; } }
+.dot { width: 9px; height: 9px; border-radius: 9999px; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.9); animation: dot 4s ease-in-out infinite; pointer-events: none; }
+/* 빈 곳에 떠 있는 연한 흰 블러 원 */
+.soft-orb { border-radius: 9999px; background: radial-gradient(circle at 40% 38%, rgba(255,255,255,.85), rgba(255,255,255,.35) 45%, rgba(255,255,255,0) 72%); filter: blur(1.5px); pointer-events: none; }

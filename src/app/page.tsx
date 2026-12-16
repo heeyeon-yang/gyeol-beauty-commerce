@@ -67,9 +67,9 @@ export default function Home() {
         <Reveal delay={150} className="relative min-h-[560px] overflow-hidden bg-white">
           <Img src="face-front.jpg" className="object-[50%_45%]" />
           <Spot className="!absolute inset-0" size={520} strength={0.3}><span /></Spot>
-          <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid bob absolute z-[2] right-[5%] top-[42%] h-14 px-8 text-[15px] font-medium" style={{ ["--d" as string]: "13s" }}>AI 퍼스널 컬러 진단</button>
-          <button onClick={() => ask("피부 진단 해볼래")} className="liquid bob absolute z-[2] left-[6%] top-[58%] h-14 px-8 text-[15px] font-medium" style={{ ["--d" as string]: "15s", animationDelay: "-5s" }}>AI 피부 진단</button>
-          <button onClick={() => ask("건성 피부 루틴 추천해줘")} className="liquid bob absolute z-[2] right-[10%] bottom-[12%] h-14 px-8 text-[15px] font-medium" style={{ ["--d" as string]: "14s", animationDelay: "-9s" }}>AI 루틴 추천 받기</button>
+          <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid bob absolute z-[2] right-[5%] top-[42%] h-14 px-8 text-[15px] font-semibold text-white on-dark" style={{ ["--d" as string]: "13s" }}>AI 퍼스널 컬러 진단<span className="dot absolute -right-3 -top-1" aria-hidden /></button>
+          <button onClick={() => ask("피부 진단 해볼래")} className="liquid bob absolute z-[2] left-[6%] top-[58%] h-14 px-8 text-[15px] font-semibold text-white on-dark" style={{ ["--d" as string]: "15s", animationDelay: "-5s" }}>AI 피부 진단<span className="dot absolute -left-3 -bottom-1" aria-hidden /></button>
+          <button onClick={() => ask("건성 피부 루틴 추천해줘")} className="liquid bob absolute z-[2] right-[10%] bottom-[12%] h-14 px-8 text-[15px] font-semibold text-white on-dark" style={{ ["--d" as string]: "14s", animationDelay: "-9s" }}>AI 루틴 추천 받기<span className="dot absolute -right-3 -bottom-2" aria-hidden /></button>
         </Reveal>
       </section>
 
@@ -124,12 +124,12 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="1" seed="3" result="n">
             <animate attributeName="baseFrequency" dur="30s" values="0.004 0.009;0.005 0.011;0.004 0.009" repeatCount="indefinite" />
           </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" />
         </filter>
         <filter id="liquid-glass" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="1" seed="2" result="t" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="2" result="t" />
           <feGaussianBlur in="t" stdDeviation="2" result="b" />
-          <feDisplacementMap in="SourceGraphic" in2="b" scale="22" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="b" scale="46" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
       <div className="absolute -inset-[1.5%]" style={{ filter: "url(#ripple)" }}>
@@ -140,15 +140,15 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
 
       <div className="rise absolute inset-x-0 top-[15%] text-center text-white pointer-events-none">
         <h1 className="font-display italic text-[44px] md:text-[60px] leading-none">Read your skin.</h1>
-        <p className="mt-5 text-[16px] md:text-[18px] font-normal tracking-[-0.01em]">피부를 먼저 읽고, 꼭 맞는 것만 골라 드립니다.</p>
+        <p className="mt-5 text-[16px] md:text-[18px] font-normal leading-[1.8] tracking-[-0.01em]">피부마다 저마다의 결이 있습니다.<br />gyeol과 함께, 내 피부에 꼭 맞는 제품을 만나보세요.</p>
       </div>
 
       {/* 빈 곳에 천천히 떠 있는 유리 원 */}
-      <span className="liquid bob absolute left-[7%] top-[24%] w-16 h-16" style={{ ["--d" as string]: "22s" }} aria-hidden />
-      <span className="liquid bob absolute left-[33%] top-[48%] w-8 h-8" style={{ ["--d" as string]: "19s", animationDelay: "-6s" }} aria-hidden />
-      <span className="liquid bob absolute left-[60%] top-[56%] w-12 h-12" style={{ ["--d" as string]: "24s", animationDelay: "-11s" }} aria-hidden />
-      <span className="liquid bob absolute left-[88%] top-[16%] w-10 h-10" style={{ ["--d" as string]: "21s", animationDelay: "-3s" }} aria-hidden />
-      <span className="liquid bob absolute left-[20%] top-[78%] w-6 h-6" style={{ ["--d" as string]: "18s", animationDelay: "-9s" }} aria-hidden />
+      <span className="soft-orb bob absolute left-[7%] top-[24%] w-16 h-16" style={{ ["--d" as string]: "22s" }} aria-hidden />
+      <span className="soft-orb bob absolute left-[33%] top-[48%] w-8 h-8" style={{ ["--d" as string]: "19s", animationDelay: "-6s" }} aria-hidden />
+      <span className="soft-orb bob absolute left-[60%] top-[56%] w-12 h-12" style={{ ["--d" as string]: "24s", animationDelay: "-11s" }} aria-hidden />
+      <span className="soft-orb bob absolute left-[88%] top-[16%] w-10 h-10" style={{ ["--d" as string]: "21s", animationDelay: "-3s" }} aria-hidden />
+      <span className="soft-orb bob absolute left-[20%] top-[78%] w-6 h-6" style={{ ["--d" as string]: "18s", animationDelay: "-9s" }} aria-hidden />
 
       {/* 알약 버튼: 호버하면 위로 펼쳐져서 고르거나 물어볼 수 있다 */}
       <Bubble pos="left-[13%] bottom-[44%]" cw={220} label="AI 뷰티 상담" w={360} h={190} d={20}>
@@ -186,7 +186,7 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
         </div>
       </Bubble>
 
-      <Link href="/products/" className="liquid bob absolute left-[45%] bottom-[8%] h-[56px] px-9 inline-flex items-center gap-2 text-[15px] font-medium" style={{ ["--d" as string]: "19s" }}>상품 보기 <ArrowRight size={16} /></Link>
+      <Link href="/products/" className="liquid on-dark bob absolute left-[45%] bottom-[8%] h-[56px] px-9 inline-flex items-center gap-2 text-[15px] font-semibold text-white" style={{ ["--d" as string]: "19s" }}>상품 보기 <ArrowRight size={16} /></Link>
     </section>
   );
 }
@@ -196,10 +196,11 @@ function Bubble({ pos, cw, label, w, h, d, delay = 0, children }: { pos: string;
   const [open, setOpen] = useState(false);
   return (
     <div onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}
-      className={`liquid bob absolute ${pos} ${open ? "z-20" : "invite z-10 cursor-pointer"}`}
+      className={`liquid bob absolute ${pos} ${open ? "z-20" : "on-dark invite z-10 cursor-pointer"}`}
       style={{ width: open ? w : cw, height: open ? h : 56, borderRadius: 28, ...(open ? { background: "rgba(255,255,255,.42)", backdropFilter: "blur(16px) saturate(1.2)", WebkitBackdropFilter: "blur(16px) saturate(1.2)" } : {}), ["--d" as string]: `${d}s`, animationDelay: `-${delay}s`,
         transition: "width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s, background .4s, translate .4s" }}>
-      {!open && <span className="absolute inset-0 grid place-items-center text-[15px] font-medium whitespace-nowrap">{label}</span>}
+      {!open && <span className="absolute inset-0 grid place-items-center text-[15px] font-semibold text-white whitespace-nowrap">{label}</span>}
+      {!open && <span className="dot absolute -right-4 -top-2" aria-hidden />}
       {open && <div className="absolute inset-0 p-5 overflow-hidden" style={{ animation: "fade .45s ease .28s both" }}>{children}</div>}
     </div>
   );
