@@ -19,8 +19,8 @@ export default function ChatWidget() {
     <>
       {!chatOpen && (
         <button onClick={() => setChatOpen(true)} aria-label="AI 뷰티 상담"
-          className="group fixed z-50 bottom-6 right-6 h-14 pl-2.5 pr-6 rounded-full bg-white/90 backdrop-blur border border-line text-ink shadow-2xl shadow-[#b8b4c8]/30 flex items-center gap-3 font-medium hover:-translate-y-0.5 transition">
-          <span className="relative h-10 w-10"><span className="absolute inset-0 rounded-full bg-[#b8b4c8]" style={{ animation: "pulse-ring 2.2s ease-out infinite" }} /><Orb className="relative h-10 w-10 group-hover:rotate-180 transition-transform duration-700" /></span><span className="hidden sm:inline">AI 뷰티 상담</span>
+          className="group fixed z-50 bottom-7 right-7 h-[68px] pl-2.5 pr-7 rounded-full bg-white/90 backdrop-blur border border-line text-ink shadow-2xl shadow-[#b8b4c8]/30 flex items-center gap-3 font-medium hover:-translate-y-0.5 transition">
+          <span className="relative h-12 w-12"><span className="absolute inset-0 rounded-full bg-[#b8c6d8]" style={{ animation: "pulse-ring 2.6s ease-out infinite" }} /><Orb className="relative h-12 w-12 group-hover:rotate-180 transition-transform duration-700" /></span><span className="hidden sm:block text-left leading-tight"><span className="block text-[16px] font-semibold">AI 뷰티 상담</span><span className="block text-[12.5px] text-sub mt-0.5">피부 고민, 바로 물어보세요</span></span>
         </button>
       )}
       {chatOpen && <div onClick={() => setChatOpen(false)} className="fixed inset-0 z-40 bg-night/20 sm:bg-transparent" />}

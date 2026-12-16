@@ -123,12 +123,15 @@ const OVERRIDES = {
   P1036: { brand: "SOMA", name: "딥 배리어 워터 크림 대용량", price: 56000, size: "80mL" },
   P1037: { brand: "ALBA", name: "하이드레이팅 젤 크림", price: 38000, size: "60mL" },
   P1038: { brand: "ALBA", name: "하이드레이팅 젤 크림 대용량", price: 52000, size: "100mL" },
+  P1043: { brand: "SOMA", name: "마일드 데일리 선크림 SPF50+", price: 28000, size: "50mL" },
+  P1044: { brand: "SOMA", name: "마일드 데일리 선크림 SPF50+ 대용량", price: 36000, size: "80mL" },
   P1079: { brand: "ÉLAN VITAL", name: "립 글로우 오일", price: 26000, size: "6mL", line: undefined, shade: undefined },
 };
 for (const p of products) {
   const o = OVERRIDES[p.id];
   if (o) for (const [k, v] of Object.entries(o)) { if (v === undefined) delete p[k]; else p[k] = v; }
-  if (p.line === "커버 쿠션 SPF50+") { p.brand = "ÉLAN VITAL"; p.line = "글로우 쿠션"; p.name = p.name.replace("커버 쿠션 SPF50+", "글로우 쿠션"); p.price = 36000; p.size = "15g"; }
+  if (p.line === "커버 쿠션 SPF50+") { p.brand = "plan"; p.line = "글로우 쿠션"; p.name = p.name.replace("커버 쿠션 SPF50+", "글로우 쿠션"); p.price = 36000; p.size = "15g"; }
+  if (p.line === "크림 치크 밤") { p.brand = "jade"; p.price = 22000; p.size = "5g"; }
   if (p.line === "스킨핏 파운데이션") { p.brand = "AURA"; p.line = "리퀴드 스킨 컨실러"; p.name = p.name.replace("스킨핏 파운데이션", "리퀴드 스킨 컨실러"); p.price = 29000; p.size = "10mL"; }
 }
 const out = (f, d) => writeFileSync(new URL(`../src/data/${f}`, import.meta.url), JSON.stringify(d, null, 1));

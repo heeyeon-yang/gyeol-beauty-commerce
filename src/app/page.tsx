@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import Spot from "@/components/Spot";
+import OrbButton from "@/components/OrbButton";
 import { HAS_PHOTO } from "@/data/images";
 import { useStore } from "@/components/Store";
 import { products, CATEGORIES, SKIN_KO } from "@/lib/data";
@@ -16,9 +17,6 @@ const SKINS = [
   { id: "combination", note: "T존은 번들, 볼은 건조해요" },
   { id: "sensitive", note: "쉽게 붉어지고 따가워요" },
 ];
-
-// 사진 위에 띄우는 글래스 버튼
-const glass = "glass-btn h-12 px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-medium text-ink";
 
 export default function Home() {
   const { ask, member } = useStore();
@@ -37,8 +35,8 @@ export default function Home() {
       {/* Ranking */}
       <Reveal as="section" className="mx-auto max-w-[1280px] px-5 md:px-10 mt-28">
         <div className="flex items-end justify-between gap-4 flex-wrap">
-          <div><p className="font-display italic text-[20px] text-sub">Weekly best</p><h2 className="mt-1 font-semibold tracking-[-0.02em] text-[28px] md:text-[32px]">이번 주 랭킹</h2></div>
-          <Link href="/products/?c=best" className="text-[13px] text-sub hover:text-ink flex items-center gap-1">전체 보기 <ArrowRight size={14} /></Link>
+          <div><p className="font-display italic text-[22px] text-sub">Weekly best</p><h2 className="mt-1 font-semibold tracking-[-0.02em] text-[28px] md:text-[32px]">이번 주 랭킹</h2></div>
+          <Link href="/products/?c=best" className="text-[15px] text-sub hover:text-ink flex items-center gap-1">전체 보기 <ArrowRight size={14} /></Link>
         </div>
         <div className="mt-9 flex gap-9 overflow-x-auto no-scrollbar border-b border-line">
           {[{ id: "all", label: "전체" }, ...CATEGORIES].map((c) => (
@@ -55,51 +53,50 @@ export default function Home() {
         <div className="grid grid-cols-2">
           <Reveal className="aspect-square overflow-hidden relative"><Img src="swatch-red.jpg" className="hover:scale-[1.04] transition-transform duration-[1.6s]" /></Reveal>
           <Reveal delay={100} className="aspect-square px-6 md:px-12 flex flex-col justify-center">
-            <p className="text-[16px] font-semibold">AI 퍼스널 컬러</p>
-            <span className="tag mt-4 w-fit">셀카 한 장</span>
-            <p className="mt-6 text-[13px] text-sub leading-[1.9]">사진으로 웜·쿨 톤을 읽고 립, 블러셔, 쿠션 컬러를 골라드려요.</p>
-            <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="mt-7 text-[13px] font-medium border-b border-ink pb-0.5 w-fit">진단하기</button>
+            <p className="text-[22px] font-semibold tracking-[-0.02em]">AI 퍼스널 컬러</p>
+                        <p className="mt-5 text-[15px] text-ink/70 leading-[1.8]">셀카 한 장으로 웜톤·쿨톤을 보고, 어울리는 립·블러셔·쿠션 컬러를 골라드려요.</p>
+            <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="mt-7 text-[15px] font-medium border-b border-ink pb-0.5 w-fit">진단 시작하기</button>
           </Reveal>
           <Reveal delay={100} className="aspect-square px-6 md:px-12 flex flex-col justify-center">
-            <p className="text-[16px] font-semibold">AI 피부 진단</p>
-            <span className="tag mt-4 w-fit">질문 7개</span>
-            <p className="mt-6 text-[13px] text-sub leading-[1.9]">피부 타입과 고민을 찾고, 단계별로 맞는 제품을 추천해 드려요.</p>
-            <button onClick={() => ask("피부 진단 해볼래")} className="mt-7 text-[13px] font-medium border-b border-ink pb-0.5 w-fit">진단하기</button>
+            <p className="text-[22px] font-semibold tracking-[-0.02em]">AI 피부 진단</p>
+                        <p className="mt-5 text-[15px] text-ink/70 leading-[1.8]">간단한 질문 7개로 피부 타입과 고민을 찾고, 단계별로 맞는 제품을 추천해 드려요.</p>
+            <button onClick={() => ask("피부 진단 해볼래")} className="mt-7 text-[15px] font-medium border-b border-ink pb-0.5 w-fit">진단 시작하기</button>
           </Reveal>
           <Reveal className="aspect-square overflow-hidden relative"><Img src="swatch-peach.jpg" className="hover:scale-[1.04] transition-transform duration-[1.6s]" /></Reveal>
         </div>
         <Reveal delay={150} className="relative min-h-[560px] overflow-hidden bg-white">
           <Img src="face-front.jpg" className="object-[50%_45%]" />
           <Spot className="!absolute inset-0" size={520} strength={0.3}><span /></Spot>
-          <div className="absolute z-[2] left-6 bottom-6 md:left-10 md:bottom-10">
-            <button onClick={() => ask("건성 피부 루틴 추천해줘")} className={glass}>AI 루틴 추천 받기 <ArrowUpRight size={16} /></button>
+          <div className="absolute z-[2] left-6 bottom-6 md:left-10 md:bottom-auto md:top-[54%] flex flex-col items-start gap-3">
+            <OrbButton label="AI 퍼스널 컬러 진단" sub="셀카 한 장이면 돼요" onClick={() => ask("퍼스널 컬러 찾아줘")} />
+            <OrbButton label="AI 피부 진단" sub="질문 7개, 1분이면 끝나요" onClick={() => ask("피부 진단 해볼래")} />
           </div>
         </Reveal>
       </section>
 
       {/* 제품 배너 2: 텍스트 | 사진 */}
-      <Reveal as="section" className="mt-32 grid md:grid-cols-2 bg-[#ece7e0]">
+      <Reveal as="section" className="mt-32 grid md:grid-cols-2 bg-[#eef1f4]">
         <div className="order-2 md:order-1 flex flex-col items-center justify-center text-center px-8 py-16">
-          <p className="font-display text-[18px] tracking-[.12em]">ÉLAN VITAL</p>
-          <h2 className="mt-3 text-[28px] md:text-[34px] font-semibold tracking-[-0.02em]">글로우 쿠션 & 립 글로우 오일</h2>
-          <p className="mt-5 max-w-[420px] text-[14px] text-ink/70 leading-[1.9]">물광 쿠션과 투명한 립 오일. 6가지 호수 중 내 피부톤에 맞는 걸 AI가 골라드려요.</p>
+          <p className="text-[15px] tracking-[.2em] text-ink/60">plan</p>
+          <h2 className="mt-3 text-[30px] md:text-[38px] font-semibold tracking-[-0.02em]">글로우 쿠션</h2>
+          <p className="mt-5 max-w-[440px] text-[16px] text-ink/70 leading-[1.8]">얇게 밀착되는 물광 쿠션. 6가지 호수 중 내 피부톤에 맞는 호수를 AI가 골라드려요.</p>
           <div className="mt-8 flex gap-6">
-            <Link href="/products/P1098/" className="text-[14px] font-medium border-b border-ink pb-1">자세히 보기</Link>
-            <button onClick={() => ask("웜톤인데 쿠션 호수 추천해줘")} className="text-[14px] font-medium border-b border-ink pb-1">AI 호수 추천</button>
+            <Link href="/products/P1098/" className="text-[15px] font-medium border-b border-ink pb-1">자세히 보기</Link>
+            <button onClick={() => ask("웜톤인데 쿠션 호수 추천해줘")} className="text-[15px] font-medium border-b border-ink pb-1">AI 호수 추천</button>
           </div>
         </div>
-        <div className="order-1 md:order-2 aspect-square md:aspect-auto md:min-h-[560px] relative overflow-hidden"><Img src="../products/elan-vital.jpg" className="hover:scale-[1.03] transition-transform duration-[1.6s]" /></div>
+        <div className="order-1 md:order-2 aspect-square md:aspect-auto md:min-h-[560px] relative overflow-hidden"><Img src="../products/plan-cushion.jpg" className="object-[50%_55%] hover:scale-[1.03] transition-transform duration-[1.6s]" /></div>
       </Reveal>
 
       {/* By skin */}
       <Reveal as="section" className="mx-auto max-w-[1280px] px-5 md:px-10 mt-32">
-        <p className="font-display italic text-[20px] text-sub">Shop by skin</p>
+        <p className="font-display italic text-[22px] text-sub">Shop by skin</p>
         <h2 className="mt-1 font-semibold tracking-[-0.02em] text-[28px] md:text-[32px]">피부 타입별 추천</h2>
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 border-t border-l border-line">
           {SKINS.map((s) => (
             <Link key={s.id} href={`/products/?skin=${s.id}`} className="group relative overflow-hidden border-r border-b border-line p-7 min-h-48 flex flex-col justify-between hover:bg-[#eef4f8] transition">
               <span className="flex justify-between items-start"><span className="font-semibold text-[20px]">{SKIN_KO[s.id]}</span>{member?.skinType === s.id && <span className="tag">내 피부</span>}</span>
-              <span className="text-[13px] text-sub leading-[1.7] flex items-end justify-between gap-3">{s.note}<ArrowRight size={16} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition text-ink" /></span>
+              <span className="text-[15px] text-sub leading-[1.7] flex items-end justify-between gap-3">{s.note}<ArrowRight size={16} className="shrink-0 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition text-ink" /></span>
             </Link>
           ))}
         </div>
@@ -151,7 +148,7 @@ function Hero({ ask, member }: { ask: (q: string) => void; member: ReturnType<ty
       <div onMouseEnter={() => setOpen(true)} onMouseLeave={() => { if (!q) setOpen(false); }}
         className={`liquid absolute z-10 left-[20%] top-[48%] overflow-hidden ${open ? "w-[360px] h-[188px]" : "bob w-[104px] h-[104px]"}`}
         style={{ ...float(15, 3), borderRadius: open ? 28 : 9999, transition: "width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), border-radius .5s" }}>
-        {!open && <span className="absolute inset-0 grid place-items-center text-center text-[13px] font-semibold leading-tight">Ask<br />gyeol AI</span>}
+        {!open && <span className="absolute inset-0 grid place-items-center text-center text-[14px] font-semibold leading-tight">Ask<br />gyeol AI</span>}
         {open && (
           <form onSubmit={(e) => { e.preventDefault(); ask(q || IDEAS[idea]); setQ(""); setOpen(false); }} className="fade absolute inset-0 p-5 flex flex-col">
             <p className="text-[12px] text-ink/60">이렇게 물어보세요</p>
