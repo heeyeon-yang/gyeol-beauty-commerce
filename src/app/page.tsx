@@ -127,9 +127,9 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
         </filter>
       </svg>
       <div className="absolute inset-0">
-        <img src={`${BASE}/hero/hero-wide.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-[100%_20%]" /> {/* eslint-disable-line @next/next/no-img-element */}
+        <img src={`${BASE}/hero/hero-wide.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-[100%_75%]" /> {/* eslint-disable-line @next/next/no-img-element */}
       </div>
-      <FaceScan src="hero-wide-scan.webp" className="object-[100%_20%]" />
+      <FaceScan src="hero-wide-scan.webp" className="object-[100%_75%]" />
       {/* 글씨 뒤만 아주 옅게 가라앉혀서 흰 글씨가 읽히게 (그림자 없음) */}
       <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(34% 26% at 50% 24%, rgba(96,116,138,.30), transparent 72%)" }} />
 
