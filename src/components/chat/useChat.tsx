@@ -63,10 +63,12 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const [ops, setOps] = useState(false); // 시연 정보(경로·비용·응답 시간). 고객 화면에선 기본으로 숨김
   const flow = useRef<Flow>(null);
   const nid = useRef(1);
+  const conv = useRef<string | undefined>(undefined); // Dify 대화 ID (서버가 dify 모드일 때만 옴)
   const push = (m: Omit<Msg, "id">) => setMsgs((l) => [...l, { at: Date.now(), ...m, id: nid.current++ }]);
   const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
   const ctx = () => ({ skin: member?.skinType, tone: member?.tone });
 
+  useEffect(() => { conv.current = undefined; }, [member?.id]); // 회원 바꾸면 새 대화
   useEffect(() => { if (chatSeed) { send(chatSeed); clearSeed(); } }, [chatSeed]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function askSkin(step: number) {
@@ -112,7 +114,8 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       setPending({ real: true });
       try {
         const spent = msgs.reduce((a, m) => a + (m.r?.cost ?? 0), 0);
-        const j = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: t, memberId: member?.id, sessionSpent: spent }) }).then((x) => x.json());
+        const j = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: t, memberId: member?.id, sessionSpent: spent, conversationId: conv.current }) }).then((x) => x.json());
+        if (j.conversationId) conv.current = j.conversationId;
         r = { ...j, products: (j.productIds ?? []).map(getProduct).filter(Boolean) as Product[] };
       } catch { r = { ...answer(t, member), reason: "API 연결 실패 → 브라우저 데모 라우터로 응답" }; }
     } else {
@@ -179,5 +182,5 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     im.src = url;
   }
 
-  return <C.Provider value={{ msgs, busy, pending, ops, setOps, send, choose, upload, reset: () => { setMsgs([]); flow.current = null; } }}>{children}</C.Provider>;
+  return <C.Provider value={{ msgs, busy, pending, ops, setOps, send, choose, upload, reset: () => { setMsgs([]); flow.current = null; conv.current = undefined; } }}>{children}</C.Provider>;
 }
