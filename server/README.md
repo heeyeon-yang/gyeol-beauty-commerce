@@ -18,6 +18,7 @@
 | `src/pipeline.ts` | 전체 흐름, 재시도, need_info 루프, 목업 응답 |
 | `src/llm.ts` | Bedrock Converse 호출 (mock 모드면 호출 안 함) |
 | `src/data.ts` | 더미 데이터 + 조회 툴 (나중에 DynamoDB·벡터 검색으로 교체) |
+| `src/dify.ts` | `AI_MODE=dify`면 상담 흐름을 노트북 Dify 챗플로우에 맡기고 결과만 변환 (`../dify/README.md`) |
 | `src/handler.ts` | Lambda 진입점, CloudWatch 경로별 지표(EMF) 기록 |
 | `src/local.ts` | 로컬 서버 `localhost:8787/chat` |
 | `src/selftest.ts` | 대표 질문 10개로 경로·비용 점검 |
