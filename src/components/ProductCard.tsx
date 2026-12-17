@@ -22,8 +22,8 @@ export default function ProductCard({ p, rank }: { p: Product; rank?: number }) 
         {rank && <span className="absolute top-3 left-3 font-display italic text-[28px] leading-none text-ink/80">{String(rank).padStart(2, "0")}</span>}
         <div className="absolute top-3 right-3 flex flex-col gap-1 items-end">
           {p.isNew && <span className="glass text-[11px] font-semibold px-2.5 py-1 rounded-full">NEW</span>}
-          {p.stock === 0 && <span className="bg-ink/80 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">품절</span>}
         </div>
+        {p.stock === 0 && <div className="absolute inset-0 z-[4] bg-black/45 grid place-items-center"><span className="text-white text-[17px] font-semibold tracking-[.08em]">품절</span></div>}
         {tags.length > 0 && <div className="absolute z-[2] left-3 bottom-3 flex gap-1.5 transition-opacity duration-300 group-hover:opacity-0">{tags.map((t) => <span key={t} className="glass-btn h-7 px-2.5 rounded-full text-[12.5px] font-medium inline-flex items-center">{t}</span>)}</div>}
         {p.stock > 0 && (
           <button onClick={put} aria-label="장바구니 담기"
