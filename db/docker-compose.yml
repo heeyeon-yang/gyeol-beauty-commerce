@@ -1,0 +1,12 @@
+# 로컬 상품 DB: node db/seed/gen-seed.mjs 후 docker compose -f db/docker-compose.yml up -d
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gyeol
+      POSTGRES_USER: gyeol
+      POSTGRES_PASSWORD: gyeol-local   # 로컬 전용
+    ports: ["5432:5432"]
+    volumes:
+      - ./:/db:ro
+      - ./init.sh:/docker-entrypoint-initdb.d/init.sh:ro
