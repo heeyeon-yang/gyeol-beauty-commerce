@@ -115,8 +115,6 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 /* 히어로 점: 자리마다 천천히 나타났다 사라진다 */
 @keyframes tw { 0%,100% { opacity: 0; } 30%,60% { opacity: 1; } }
 .tw { position: absolute; opacity: 0; animation: tw var(--t, 16s) ease-in-out infinite; pointer-events: none; }
-/* 얼굴 분석 오버레이: 호버하면 위에서 아래로 훑으며 나타난다 */
-.face-scan { opacity: 0; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 58%, transparent 100%);
-  -webkit-mask-size: 100% 300%; mask-size: 100% 300%; -webkit-mask-position: 0 100%; mask-position: 0 100%;
-  transition: opacity .6s ease, -webkit-mask-position 0s .6s, mask-position 0s .6s; }
-.face-scan.is-on { opacity: .85; -webkit-mask-position: 0 0; mask-position: 0 0; transition: opacity .4s ease, -webkit-mask-position 2.2s cubic-bezier(.3,.6,.3,1), mask-position 2.2s cubic-bezier(.3,.6,.3,1); }
+/* 얼굴 분석 오버레이: 커서 주변만 은은하게 */
+.face-scan { opacity: 0; transition: opacity .7s ease; }
+.face-scan.is-on { opacity: 1; }
