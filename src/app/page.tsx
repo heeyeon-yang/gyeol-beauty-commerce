@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
-import HoverRipple from "@/components/HoverRipple";
+import FaceScan from "@/components/FaceScan";
 import { HAS_HOVER } from "@/data/images";
 import { useStore } from "@/components/Store";
 import { products, CATEGORIES, SKIN_KO } from "@/lib/data";
@@ -65,7 +65,8 @@ export default function Home() {
           <Reveal className="aspect-square overflow-hidden relative"><Img src="swatch-peach.jpg" className="hover:scale-[1.04] transition-transform duration-[1.6s]" /></Reveal>
         </div>
         <Reveal delay={150} className="relative min-h-[560px] overflow-hidden bg-white">
-          <HoverRipple className="absolute inset-0"><Img src="face-front.jpg" className="object-[50%_45%]" /></HoverRipple>
+          <Img src="face-front.jpg" className="object-[50%_45%]" />
+          <FaceScan src="face-front-scan.webp" className="object-[50%_45%]" />
           <button onClick={() => ask("퍼스널 컬러 찾아줘")} className="liquid face-btn float absolute z-[2] right-[5%] top-[42%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white" style={{ ["--d" as string]: "8s", animationDelay: "-0s" }}>AI 퍼스널 컬러 진단</button>
           <button onClick={() => ask("피부 진단 해볼래")} className="liquid face-btn float absolute z-[2] left-[6%] top-[58%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white" style={{ ["--d" as string]: "9s", animationDelay: "-3s" }}>AI 피부 진단</button>
           <button onClick={() => ask("건성 피부 루틴 추천해줘")} className="liquid face-btn float absolute z-[2] right-[10%] bottom-[12%] h-14 px-8 inline-flex items-center text-[15px] font-semibold text-white" style={{ ["--d" as string]: "7.5s", animationDelay: "-5s" }}>AI 루틴 추천 받기</button>
@@ -125,9 +126,10 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
           <feDisplacementMap in="SourceGraphic" in2="b" scale="30" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
-      <HoverRipple className="absolute inset-0">
+      <div className="absolute inset-0">
         <img src={`${BASE}/hero/hero-wide.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover object-[100%_20%]" /> {/* eslint-disable-line @next/next/no-img-element */}
-      </HoverRipple>
+      </div>
+      <FaceScan src="hero-wide-scan.webp" className="object-[100%_20%]" />
       {/* 글씨 뒤만 아주 옅게 가라앉혀서 흰 글씨가 읽히게 (그림자 없음) */}
       <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(34% 26% at 50% 24%, rgba(96,116,138,.30), transparent 72%)" }} />
 
