@@ -186,7 +186,13 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
         </div>
       </Bubble>
 
-      <Link href="/products/" className="liquid bob absolute left-[40%] bottom-[44%] h-[56px] px-9 inline-flex items-center gap-2 text-[15px] font-semibold text-white" style={{ ["--d" as string]: "19s" }}>상품 보기 <ArrowRight size={16} /></Link>
+      <Bubble pos="left-[40%] bottom-[44%]" cw={170} label="상품 보기" w={350} h={150} d={19} delay={6}>
+        <p className="font-display italic text-[24px] leading-none">Shop gyeol.</p>
+        <p className="mt-2 text-[14px] text-ink/70">지금 많이 찾는 제품부터 둘러보세요.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[["베스트", "/products/?c=best"], ["특가", "/products/?c=sale"], ["스킨케어", "/products/?g=skincare"], ["메이크업", "/products/?g=makeup"]].map(([t, h]) => <Link key={t} href={h} className={`${chip} inline-flex items-center`}>{t}</Link>)}
+        </div>
+      </Bubble>
     </section>
   );
 }
