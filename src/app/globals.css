@@ -115,3 +115,10 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 /* 히어로 점: 자리마다 천천히 나타났다 사라진다 */
 @keyframes tw { 0%,100% { opacity: 0; } 30%,60% { opacity: 1; } }
 .tw { position: absolute; opacity: 0; animation: tw var(--t, 16s) ease-in-out infinite; pointer-events: none; }
+/* 사진 호버 물결: 물방울이 떨어진 듯 퍼지는 원 두 겹 */
+.ripple-ring { position: absolute; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 9999px; pointer-events: none; z-index: 1;
+  border: 1px solid rgba(255,255,255,.45); box-shadow: 0 0 18px rgba(255,255,255,.25), inset 0 0 22px rgba(255,255,255,.22);
+  animation: ripple-out 4s cubic-bezier(.15,.6,.3,1) forwards; }
+.ripple-ring::after { content: ""; position: absolute; inset: 22%; border-radius: inherit; border: 1px solid rgba(255,255,255,.35); box-shadow: 0 0 12px rgba(255,255,255,.2); }
+@keyframes ripple-out { 0% { transform: scale(.08); opacity: 0; } 12% { opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ripple-ring { display: none; } }
