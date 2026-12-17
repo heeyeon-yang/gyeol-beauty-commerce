@@ -1,35 +1,29 @@
 "use client";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useRef } from "react";
 
-// 사진 물결: 평소엔 없음. 마우스를 올리면 커서 주변(반경 radius)만 물결이 진다.
-// 같은 사진을 한 장 더 겹치고, 그 위층에만 물결 필터 + 커서 위치 원형 마스크를 건다.
-export default function HoverRipple({ strength = 60, radius = 170, className = "", children }: { strength?: number; radius?: number; className?: string; children: React.ReactNode }) {
-  const id = "rp" + useId().replace(/:/g, "");
+// 사진 물결: 마우스를 올리면 커서 자리에서 물방울이 떨어진 듯 동그란 물결이 연하게, 느리게 퍼진다.
+// 그려진 원이라 사람이 없는 배경 위에서도 보인다. 너무 자주 생기지 않게 간격을 둔다.
+export default function HoverRipple({ className = "", children }: { className?: string; children: React.ReactNode }) {
   const host = useRef<HTMLDivElement>(null);
-  const top = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = host.current?.parentElement; const h = host.current; const t = top.current; if (!el || !h || !t) return;
-    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
-    const tick = () => { x += (tx - x) * 0.12; y += (ty - y) * 0.12; h.style.setProperty("--mx", `${x}px`); h.style.setProperty("--my", `${y}px`); if (on || Math.abs(tx - x) > 0.5) raf = requestAnimationFrame(tick); };
-    const move = (e: PointerEvent) => { const r = h.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (!on) { x = tx; y = ty; } };
-    const enter = (e: PointerEvent) => { move(e); on = true; t.style.opacity = "1"; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-    const leave = () => { on = false; t.style.opacity = "0"; };
+    const el = host.current?.parentElement; const h = host.current; if (!el || !h) return;
+    let last = 0, lx = -999, ly = -999, timer = 0;
+    const drop = (x: number, y: number) => {
+      if (h.querySelectorAll(".ripple-ring").length >= 3) return;
+      const r = document.createElement("span"); r.className = "ripple-ring"; r.style.left = `${x}px`; r.style.top = `${y}px`;
+      h.appendChild(r); setTimeout(() => r.remove(), 4200);
+      last = performance.now(); lx = x; ly = y;
+    };
+    const pos = (e: PointerEvent) => { const b = h.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    const move = (e: PointerEvent) => {
+      const [x, y] = pos(e); const now = performance.now();
+      if (now - last > 1400 && Math.hypot(x - lx, y - ly) > 40) drop(x, y);
+      clearTimeout(timer); timer = window.setTimeout(() => drop(x, y), 1600); // 멈춰 있으면 같은 자리에서 한 번 더
+    };
+    const enter = (e: PointerEvent) => { const [x, y] = pos(e); drop(x, y); };
+    const leave = () => clearTimeout(timer);
     el.addEventListener("pointerenter", enter); el.addEventListener("pointermove", move); el.addEventListener("pointerleave", leave);
-    return () => { el.removeEventListener("pointerenter", enter); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); cancelAnimationFrame(raf); };
+    return () => { el.removeEventListener("pointerenter", enter); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); clearTimeout(timer); };
   }, []);
-  const mask = `radial-gradient(circle ${radius}px at var(--mx, -999px) var(--my, -999px), #000 30%, transparent 100%)`;
-  return (
-    <div ref={host} className={className}>
-      <svg className="absolute w-0 h-0" aria-hidden>
-        <filter id={id} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves={2} seed={4} result="n">
-            <animate attributeName="baseFrequency" dur="6s" values="0.012 0.02;0.015 0.024;0.012 0.02" repeatCount="indefinite" />
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale={strength} xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-      {children}
-      <div ref={top} className="absolute inset-0 pointer-events-none" style={{ opacity: 0, transition: "opacity .5s ease", filter: `url(#${id})`, WebkitMaskImage: mask, maskImage: mask }}>{children}</div>
-    </div>
-  );
+  return <div ref={host} className={`${className} overflow-hidden`}>{children}</div>;
 }
