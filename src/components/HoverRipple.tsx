@@ -1,29 +1,25 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// 사진 물결: 마우스를 올리면 커서 자리에서 물방울이 떨어진 듯 동그란 물결이 연하게, 느리게 퍼진다.
-// 그려진 원이라 사람이 없는 배경 위에서도 보인다. 너무 자주 생기지 않게 간격을 둔다.
-export default function HoverRipple({ className = "", children }: { className?: string; children: React.ReactNode }) {
+// 사진 호버: 피부를 읽듯이 커서 주변에만 고운 흰 점 그물이 은은하게 비친다.
+export default function HoverRipple({ radius = 220, className = "", children }: { radius?: number; className?: string; children: React.ReactNode }) {
   const host = useRef<HTMLDivElement>(null);
+  const dots = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = host.current?.parentElement; const h = host.current; if (!el || !h) return;
-    let last = 0, lx = -999, ly = -999, timer = 0;
-    const drop = (x: number, y: number) => {
-      if (h.querySelectorAll(".ripple-ring").length >= 3) return;
-      const r = document.createElement("span"); r.className = "ripple-ring"; r.style.left = `${x}px`; r.style.top = `${y}px`;
-      h.appendChild(r); setTimeout(() => r.remove(), 4200);
-      last = performance.now(); lx = x; ly = y;
-    };
-    const pos = (e: PointerEvent) => { const b = h.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-    const move = (e: PointerEvent) => {
-      const [x, y] = pos(e); const now = performance.now();
-      if (now - last > 1400 && Math.hypot(x - lx, y - ly) > 40) drop(x, y);
-      clearTimeout(timer); timer = window.setTimeout(() => drop(x, y), 1600); // 멈춰 있으면 같은 자리에서 한 번 더
-    };
-    const enter = (e: PointerEvent) => { const [x, y] = pos(e); drop(x, y); };
-    const leave = () => clearTimeout(timer);
+    const el = host.current?.parentElement; const h = host.current; const d = dots.current; if (!el || !h || !d) return;
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
+    const tick = () => { x += (tx - x) * 0.08; y += (ty - y) * 0.08; d.style.setProperty("--mx", `${x}px`); d.style.setProperty("--my", `${y}px`); if (on || Math.abs(tx - x) > 0.5) raf = requestAnimationFrame(tick); };
+    const move = (e: PointerEvent) => { const b = h.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; };
+    const enter = (e: PointerEvent) => { move(e); x = tx; y = ty; on = true; d.style.opacity = "1"; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+    const leave = () => { on = false; d.style.opacity = "0"; };
     el.addEventListener("pointerenter", enter); el.addEventListener("pointermove", move); el.addEventListener("pointerleave", leave);
-    return () => { el.removeEventListener("pointerenter", enter); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); clearTimeout(timer); };
+    return () => { el.removeEventListener("pointerenter", enter); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); cancelAnimationFrame(raf); };
   }, []);
-  return <div ref={host} className={`${className} overflow-hidden`}>{children}</div>;
+  const mask = `radial-gradient(circle ${radius}px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,.5) 45%, transparent 100%)`;
+  return (
+    <div ref={host} className={className}>
+      {children}
+      <div ref={dots} className="skin-dots absolute inset-0 pointer-events-none" style={{ opacity: 0, WebkitMaskImage: mask, maskImage: mask }} />
+    </div>
+  );
 }
