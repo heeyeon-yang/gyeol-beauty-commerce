@@ -5,15 +5,19 @@ import { useStore } from "@/components/Store";
 import { answer, type ChatReply } from "@/lib/router";
 import { QS, INFO, scoreSkin, routineFor, type S } from "@/lib/skin";
 import { analyze, SEASON_INFO, type ToneResult } from "@/lib/color";
-import { products, getProduct, SKIN_KO, TONE_KO, CONCERN_KO, type Product, type Tone } from "@/lib/data";
+import { products, getProduct, SKIN_KO, TONE_KO, CONCERN_KO, type Product, type Tone, type Season } from "@/lib/data";
 
 export type Option = { label: string; value: string };
 export type Msg = {
   id: number; from: "me" | "bot"; text: string; tag?: string; image?: string; ms?: number; at?: number;
   r?: ChatReply; products?: Product[]; reasons?: Record<string, string>;
   options?: Option[]; follow?: string[];
-  card?: { kind: "skin"; type: string; concern: string } | { kind: "tone"; res: ToneResult };
+  card?: { kind: "skin"; type: string; concern: string } | { kind: "tone"; res: ToneResult } | PhotoCard;
 };
+// Dify 사진 분석 결과 카드 (server/src/dify.ts가 코드 노드 출력에서 꺼내 줌)
+export type PhotoCard =
+  | { kind: "skinPhoto"; type: string; scores: Record<string, number>; confidence: string }
+  | { kind: "colorPhoto"; season: string; undertone: string; best: { name: string; hex: string }[]; avoid: { name: string; hex: string }[]; confidence: string };
 type Flow = { kind: "skin"; step: number; ans: S[] } | { kind: "tone"; ans: Tone[] } | null;
 
 const API = process.env.NEXT_PUBLIC_CHAT_API;
@@ -63,6 +67,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   const [ops, setOps] = useState(false); // 시연 정보(경로·비용·응답 시간). 고객 화면에선 기본으로 숨김
   const flow = useRef<Flow>(null);
   const nid = useRef(1);
+  const photoKind = useRef<"skin" | "color">("color"); // 다음 사진을 무엇으로 분석할지
   const conv = useRef<string | undefined>(undefined); // Dify 대화 ID (서버가 dify 모드일 때만 옴)
   const push = (m: Omit<Msg, "id">) => setMsgs((l) => [...l, { at: Date.now(), ...m, id: nid.current++ }]);
   const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
@@ -95,14 +100,18 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     if (!t || busy) return;
     push({ from: "me", text: t });
     flow.current = null;
-    if (/피부\s?(진단|타입|테스트)/.test(t) && !/추천/.test(t)) {
+    if (/피부\s?(진단|타입|테스트|사진|분석)/.test(t) && !/추천/.test(t)) {
       flow.current = { kind: "skin", step: 0, ans: [] };
+      if (API) { // 사진 분석은 서버(Dify) 연결 시에만
+        push({ from: "bot", tag: "진단", text: "얼굴 사진을 올려주시면 유분·수분·모공·트러블·붉은기·결을 분석해 드릴게요. 사진은 분석에만 쓰고 저장하지 않아요. 7개 질문으로 알아볼 수도 있어요.", options: [{ label: "📷 사진으로 분석", value: "skin:photo" }, { label: "질문으로 할게요", value: "skin:quiz" }], r: zero("진단 시작 (규칙 기반)", "진단") });
+        return;
+      }
       push({ from: "bot", tag: "진단", text: "좋아요, 7개 질문으로 피부 타입을 알아볼게요. 편하게 골라주세요.", r: zero("진단 시작 (규칙 기반)", "진단") });
       askSkin(0); return;
     }
     if (/퍼스널\s?컬러|톤\s?진단|내 톤|무슨 톤/.test(t)) {
       flow.current = { kind: "tone", ans: [] };
-      push({ from: "bot", tag: "진단", text: "셀카를 올려주시면 피부 톤을 바로 읽어드릴게요. 사진은 기기 밖으로 나가지 않아요. 사진이 없다면 질문 3개로 알아봐도 돼요.", options: [{ label: "📷 사진 올리기", value: "tone:photo" }, { label: "질문으로 할게요", value: "tone:quiz" }], r: zero("진단 시작 (규칙 기반)", "진단") });
+      push({ from: "bot", tag: "진단", text: `셀카를 올려주시면 피부 톤을 바로 읽어드릴게요. ${API ? "사진은 분석에만 쓰고 저장하지 않아요." : "사진은 기기 밖으로 나가지 않아요."} 사진이 없다면 질문 3개로 알아봐도 돼요.`, options: [{ label: "📷 사진 올리기", value: "tone:photo" }, { label: "질문으로 할게요", value: "tone:quiz" }], r: zero("진단 시작 (규칙 기반)", "진단") });
       return;
     }
     setBusy(true);
@@ -134,7 +143,8 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   function choose(o: Option) {
     const f = flow.current;
     push({ from: "me", text: o.label.replace("📷 ", "") });
-    if (o.value === "tone:photo") { document.getElementById("chat-photo")?.click(); return; }
+    if (o.value === "tone:photo" || o.value === "skin:photo") { photoKind.current = o.value === "skin:photo" ? "skin" : "color"; document.getElementById("chat-photo")?.click(); return; }
+    if (o.value === "skin:quiz") { flow.current = { kind: "skin", step: 0, ans: [] }; askSkin(0); return; }
     if (o.value === "tone:quiz") { flow.current = { kind: "tone", ans: [] }; askTone(0); return; }
     if (f?.kind === "skin" && o.value.startsWith("skin:")) {
       const [, step, idx] = o.value.split(":").map(Number);
@@ -159,6 +169,28 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     send(o.label);
   }
 
+  // 사진 → 서버 → Dify 비전 모델. 긴 변 1024px JPEG로 줄여 보내서 이미지 토큰(=비용)을 줄인다
+  async function photoToApi(im: HTMLImageElement) {
+    const kind = photoKind.current; photoKind.current = "color";
+    const k = Math.min(1, 1024 / Math.max(im.width, im.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+    cv.getContext("2d")!.drawImage(im, 0, 0, cv.width, cv.height);
+    const message = kind === "skin" ? "피부 사진 분석해 주세요" : "퍼스널 컬러 진단해 주세요";
+    setBusy(true); setPending({ real: true });
+    const t0 = performance.now();
+    let r: ChatReply & { card?: PhotoCard };
+    try {
+      const j = await fetch(API!, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message, image: cv.toDataURL("image/jpeg", 0.85), memberId: member?.id, conversationId: conv.current }) }).then((x) => x.json());
+      if (j.conversationId) conv.current = j.conversationId;
+      r = j;
+    } catch { r = { ...zero("API 연결 실패", "진단"), text: "사진 분석 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요." }; }
+    const ms = Math.round(performance.now() - t0);
+    setPending(null);
+    if (r.card?.kind === "colorPhoto" && r.card.season) setProfile({ tone: r.card.undertone as Tone, season: r.card.season as Season });
+    push({ from: "bot", tag: "진단", text: r.text, r, ms, card: r.card, follow: kind === "skin" ? ["이 피부에 맞는 세럼 추천해줘", "퍼스널 컬러도 찾아줘"] : ["웜톤 립 틴트 추천해줘", "피부 사진도 분석해줘"] });
+    setBusy(false);
+  }
+
   function upload(file: File, mode: "photo" | "barcode") {
     const url = URL.createObjectURL(file);
     push({ from: "me", text: mode === "photo" ? "사진을 보냈어요" : "바코드를 찍었어요", image: url });
@@ -167,6 +199,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       const cv = document.createElement("canvas"), w = 320, h = Math.round((im.height / im.width) * w);
       cv.width = w; cv.height = h;
       const g = cv.getContext("2d")!; g.drawImage(im, 0, 0, w, h);
+      if (mode === "photo" && API) { flow.current = null; await photoToApi(im); return; }
       if (mode === "photo") { flow.current = null; await wait(600); toneResult(analyze(g.getImageData(w / 2 - 30, h * 0.55 - 30, 60, 60).data)); return; }
       // 바코드: 브라우저 BarcodeDetector가 있으면 실제 인식, 없으면 데모용으로 상품 매칭
       let code = "";

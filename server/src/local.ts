@@ -14,6 +14,6 @@ createServer(async (req, res) => {
   let body = "";
   for await (const c of req) body += c;
   if (!req.url?.startsWith("/chat")) { res.writeHead(404).end(); return; }
-  const r = await handler({ requestContext: { http: { method: req.method } }, body });
+  const r = await handler({ requestContext: { http: { method: req.method, sourceIp: req.socket.remoteAddress } }, body });
   res.writeHead(r.statusCode, r.headers).end(r.body);
 }).listen(config.port, () => console.log(`gyeol chat api → http://localhost:${config.port}/chat  (AI_MODE=${config.mode})`));

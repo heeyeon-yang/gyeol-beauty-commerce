@@ -123,3 +123,7 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 .holo-diag:hover { background-position: 100% 50%; box-shadow: 0 6px 18px rgba(120,110,200,.15); }
 .holo-rec { border-color: #bfdcf0; background: linear-gradient(115deg, #edf6fc 0%, #f7fbfe 45%, #e4f1fa 100%) 0% 50% / 250% 100%; transition: background-position 1.6s ease, transform .3s, box-shadow .3s; }
 .holo-rec:hover { background-position: 100% 50%; box-shadow: 0 6px 18px rgba(80,140,190,.13); }
+
+/* 사진 분석 점수 막대가 왼쪽부터 차오르는 효과 */
+.grow-x { transform-origin: left; animation: grow-x .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
