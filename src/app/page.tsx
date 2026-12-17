@@ -21,7 +21,7 @@ export default function Home() {
   const { ask, member } = useStore();
   const [tab, setTab] = useState("all");
   // 메인은 호버하면 질감·발색 컷이 나오는 상품만 보여준다 (대용량·호수 중복은 한 개만)
-  const ready = products.filter((p) => HAS_HOVER(p.id));
+  const ready = products.filter((p) => HAS_HOVER(p.id) && p.stock > 0); // 메인에는 품절 상품을 올리지 않는다
   const tabs = [{ id: "all", label: "전체" }, ...CATEGORIES.filter((c) => ready.some((p) => p.category === c.id))];
   const seen = new Set<string>();
   const best = ready.filter((p) => tab === "all" || p.category === tab).sort((a, b) => b.reviews - a.reviews)
@@ -75,15 +75,15 @@ export default function Home() {
       {/* 제품 배너 2: 텍스트 | 사진 */}
       <Reveal as="section" className="mt-32 grid md:grid-cols-2 bg-[#eef1f4]">
         <div className="order-2 md:order-1 flex flex-col items-center justify-center text-center px-8 py-16">
-          <p className="text-[15px] tracking-[.2em] text-ink/60">plan</p>
-          <h2 className="mt-3 text-[30px] md:text-[38px] font-semibold tracking-[-0.02em]">글로우 쿠션</h2>
-          <p className="mt-5 max-w-[440px] text-[16px] text-ink/70 leading-[1.8]">얇게 밀착되는 물광 쿠션. 6가지 호수 중 내 피부톤에 맞는 호수를 AI가 골라드려요.</p>
+          <p className="font-display italic text-[22px] text-ink/60">gyeol</p>
+          <h2 className="mt-3 text-[30px] md:text-[38px] font-semibold tracking-[-0.02em]">피부의 결을 먼저 봅니다</h2>
+          <p className="mt-5 max-w-[440px] text-[16px] text-ink/70 leading-[1.8]">피부 타입과 톤, 요즘의 고민까지 살펴본 뒤 지금 내 피부에 맞는 제품을 골라 드립니다.</p>
           <div className="mt-8 flex gap-6">
-            <Link href="/products/P1098/" className="text-[15px] font-medium border-b border-ink pb-1">자세히 보기</Link>
-            <button onClick={() => ask("웜톤인데 쿠션 호수 추천해줘")} className="text-[15px] font-medium border-b border-ink pb-1">AI 호수 추천</button>
+            <button onClick={() => ask("피부 진단 해볼래")} className="text-[15px] font-medium border-b border-ink pb-1">AI 피부 진단</button>
+            <Link href="/products/" className="text-[15px] font-medium border-b border-ink pb-1">상품 보기</Link>
           </div>
         </div>
-        <div className="order-1 md:order-2 aspect-square md:aspect-auto md:min-h-[560px] relative overflow-hidden"><Img src="../products/plan-cushion.jpg" className="object-[50%_55%] hover:scale-[1.03] transition-transform duration-[1.6s]" /></div>
+        <div className="order-1 md:order-2 aspect-square md:aspect-auto md:min-h-[560px] relative overflow-hidden"><Img src="../products/banner-skin.webp" className="object-[50%_50%] hover:scale-[1.03] transition-transform duration-[1.6s]" /></div>
       </Reveal>
 
       {/* By skin */}
