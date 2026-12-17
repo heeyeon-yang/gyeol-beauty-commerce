@@ -46,8 +46,8 @@ export default function ChatCore({ big = false }: { big?: boolean }) {
             <p className="mt-3 text-[14px] text-sub leading-[1.7]">주문·배송 확인부터 피부 진단, 퍼스널 컬러, 제품 비교까지.<br />사진이나 바코드를 올려도 돼요.</p>
             <div className={`mt-8 grid gap-2 ${big ? "grid-cols-2" : "grid-cols-1"}`}>
               {SUGGEST.map(([tag, q]) => (
-                <button key={q} onClick={() => send(q)} style={{ animationDelay: `${120 + SUGGEST.findIndex((x) => x[1] === q) * 50}ms` }} className="rise group flex items-center gap-3 text-left border border-line rounded-lg px-4 py-3.5 hover:border-ink/30 hover:bg-white hover:-translate-y-0.5 transition-all">
-                  <span className="text-[11px] font-semibold text-cobalt bg-[#f1f1f0] rounded px-1.5 py-0.5 shrink-0">{tag}</span>
+                <button key={q} onClick={() => send(q)} style={{ animationDelay: `${120 + SUGGEST.findIndex((x) => x[1] === q) * 50}ms` }} className={`rise group flex items-center gap-3 text-left border rounded-lg px-4 py-3.5 hover:-translate-y-0.5 transition-all ${tag === "진단" ? "holo-diag" : tag === "추천" ? "holo-rec" : "border-line hover:border-ink/30 hover:bg-white"}`}>
+                  <span className={`text-[11px] font-semibold rounded px-1.5 py-0.5 shrink-0 ${tag === "진단" ? "bg-white/70 text-[#5a4fb0]" : tag === "추천" ? "bg-white/70 text-[#2f6f96]" : "text-cobalt bg-[#f1f1f0]"}`}>{tag}</span>
                   <span className="text-[14px] flex-1">{q}</span>
                   <ChevronRight size={16} className="text-sub group-hover:text-ink group-hover:translate-x-0.5 transition" />
                 </button>

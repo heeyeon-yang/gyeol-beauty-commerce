@@ -118,3 +118,8 @@ body { @apply bg-ivory text-ink antialiased; font-family: var(--font-sans); word
 /* 얼굴 분석 오버레이: 커서 주변만 은은하게 */
 .face-scan { opacity: 0; transition: opacity .7s ease; }
 .face-scan.is-on { opacity: 1; }
+/* 챗 추천 질문: 핵심(진단·추천)만 색. 진단=라벤더·하늘·핑크 홀로그램, 추천=하늘 유리. 호버 때만 빛이 흐른다 */
+.holo-diag { border-color: #cfc8f2; background: linear-gradient(115deg, #eeeafd 0%, #e3f1fb 35%, #f8e9f3 65%, #eeeafd 100%) 0% 50% / 250% 100%; transition: background-position 1.6s ease, transform .3s, box-shadow .3s; }
+.holo-diag:hover { background-position: 100% 50%; box-shadow: 0 6px 18px rgba(120,110,200,.15); }
+.holo-rec { border-color: #bfdcf0; background: linear-gradient(115deg, #edf6fc 0%, #f7fbfe 45%, #e4f1fa 100%) 0% 50% / 250% 100%; transition: background-position 1.6s ease, transform .3s, box-shadow .3s; }
+.holo-rec:hover { background-position: 100% 50%; box-shadow: 0 6px 18px rgba(80,140,190,.13); }
