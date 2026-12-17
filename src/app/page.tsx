@@ -186,10 +186,10 @@ function Hero({ ask }: { ask: (q: string) => void; member: ReturnType<typeof use
         </div>
       </Bubble>
 
-      <Bubble pos="left-[40%] bottom-[44%]" cw={170} label="상품 보기" w={350} h={150} d={19} delay={6}>
+      <Bubble pos="left-[40%] bottom-[44%]" cw={170} label="상품 보기" w={410} h={150} d={19} delay={6}>
         <p className="font-display italic text-[24px] leading-none">Shop gyeol.</p>
         <p className="mt-2 text-[14px] text-ink/70">지금 많이 찾는 제품부터 둘러보세요.</p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-nowrap gap-2 whitespace-nowrap">
           {[["베스트", "/products/?c=best"], ["특가", "/products/?c=sale"], ["스킨케어", "/products/?g=skincare"], ["메이크업", "/products/?g=makeup"]].map(([t, h]) => <Link key={t} href={h} className={`${chip} inline-flex items-center`}>{t}</Link>)}
         </div>
       </Bubble>
