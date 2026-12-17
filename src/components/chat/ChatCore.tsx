@@ -6,7 +6,7 @@ import type { Pending } from "./useChat";
 import { ArrowUp, Camera, ScanBarcode, Heart, Zap, Cpu, Brain, ChevronRight } from "lucide-react";
 import ProductArt from "@/components/ProductImage";
 import { useStore } from "@/components/Store";
-import { useChat, type Msg } from "./useChat";
+import { useChat, type Msg, type PhotoCard } from "./useChat";
 import { salePrice, won, CONCERN_KO, type Product } from "@/lib/data";
 import { INFO } from "@/lib/skin";
 import { SEASON_INFO } from "@/lib/color";
@@ -100,6 +100,8 @@ function Bot({ m, ops, last, onChoose, onSend }: { m: Msg; ops: boolean; last: b
 
       {m.card?.kind === "skin" && <SkinCard type={m.card.type} concern={m.card.concern} />}
       {m.card?.kind === "tone" && <ToneCard season={m.card.res.season} hex={m.card.res.hex} />}
+      {m.card?.kind === "skinPhoto" && <SkinPhotoCard c={m.card} />}
+      {m.card?.kind === "colorPhoto" && <ColorPhotoCard c={m.card} />}
 
       {m.products && m.products.length > 0 && (
         <div className="mt-4 bg-white border border-line rounded-lg divide-y divide-line overflow-hidden">
@@ -164,6 +166,41 @@ function ToneCard({ season, hex }: { season: keyof typeof SEASON_INFO; hex: stri
       <div className="px-4 py-3 flex items-center gap-3">
         <span className="h-8 w-8 rounded-full border border-line" style={{ background: hex }} />
         <div><p className="text-[14px] font-semibold">{s.title}</p><p className="text-[12px] text-sub">{s.en} · 측정한 피부색 {hex}</p></div>
+      </div>
+    </div>
+  );
+}
+
+// 사진 분석 점수. 유분·모공·트러블·붉은기는 높을수록 두드러짐, 수분·결은 높을수록 좋음
+const GOOD_HIGH = new Set(["수분", "결"]);
+function SkinPhotoCard({ c }: { c: Extract<PhotoCard, { kind: "skinPhoto" }> }) {
+  return (
+    <div className="mt-4 bg-white rounded-lg border border-line px-5 py-4">
+      <div className="flex items-baseline justify-between"><p className="label text-sub">Skin photo</p><p className="text-[12px] text-sub">확신도 {c.confidence}</p></div>
+      <p className="mt-1 text-[20px] font-bold tracking-[-0.02em]">{c.type} 경향</p>
+      <div className="mt-3 space-y-2">
+        {Object.entries(c.scores).map(([k, v], i) => (
+          <div key={k} className="flex items-center gap-3 text-[13px]">
+            <span className="w-12 shrink-0 text-sub">{k}</span>
+            <span className="flex-1 h-1.5 rounded-full bg-[#f1f1f0] overflow-hidden">
+              <span className="block h-full rounded-full grow-x" style={{ width: `${v}%`, animationDelay: `${i * 80}ms`, background: GOOD_HIGH.has(k) ? "#8d9cf5" : "#c9a99a" }} />
+            </span>
+            <span className="w-8 text-right tabular-nums">{v}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ColorPhotoCard({ c }: { c: Extract<PhotoCard, { kind: "colorPhoto" }> }) {
+  const s = SEASON_INFO[c.season as keyof typeof SEASON_INFO];
+  return (
+    <div className="mt-4 bg-white rounded-lg border border-line overflow-hidden">
+      <div className="flex">{c.best.map((b) => <span key={b.hex + b.name} title={b.name} className="flex-1 h-12" style={{ background: b.hex }} />)}</div>
+      <div className="px-4 py-3">
+        <p className="text-[14px] font-semibold">{s?.title ?? "판단 보류"} <span className="text-[12px] text-sub font-normal">확신도 {c.confidence}</span></p>
+        {c.avoid.length > 0 && <p className="mt-2 flex items-center gap-2 text-[12px] text-sub">피할 색 {c.avoid.map((a) => <span key={a.hex} title={a.name} className="h-4 w-4 rounded-full border border-line" style={{ background: a.hex }} />)}</p>}
       </div>
     </div>
   );
