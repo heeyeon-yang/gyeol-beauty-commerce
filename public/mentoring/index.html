@@ -218,6 +218,17 @@ details.fold .fbody>h2{display:none}
 .t2 .band{padding:0;background:none}
 .t2note{background:var(--org);border-radius:14px;padding:14px 16px;font-size:15px}
 .t2note b{display:block}
+.qtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.qtools button{font:inherit;font-size:14.5px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--soft);color:var(--ink);cursor:pointer}
+.qtools button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.qtools .sp{flex:1}
+.qtools .all{background:none;border:1px solid var(--line)}
+.qd.old>summary{grid-template-columns:30px auto minmax(0,1fr) 20px}
+.qd .qg{font-size:13px;font-weight:700;color:var(--blue);background:var(--card);border-radius:999px;padding:3px 10px;margin-top:2px;white-space:nowrap}
+.qd[data-g=etc] .qg{color:var(--sub)}
+.qd .qb .qref{color:var(--sub);font-size:14.5px}
+.qd[hidden]{display:none}
+@media(max-width:600px){.qd.old>summary{grid-template-columns:28px minmax(0,1fr) 16px}.qd.old .qg{grid-column:2;justify-self:start}.qd.old .qt{grid-column:2}.qd.old>summary::after{grid-column:3;grid-row:1}.qd .qb{padding-left:18px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -237,8 +248,7 @@ details.fold .fbody>h2{display:none}
 
 <section class="band" id="ask">
 <h2>멘토님께 여쭙고 싶은 점</h2>
-<p class="kick">먼저 답을 들어야 하는 것부터 적었습니다</p>
-<p class="qgrp">주제</p><div class="qd"><div class="qs"><span class="qn">1</span><span class="qt">국내/글로벌몰 시나리오 과제 적합도</span><span></span></div></div><p class="qgrp">1안 온프렘 구성</p><div class="qd"><div class="qs"><span class="qn">2</span><span class="qt">지금은 방화벽, 로드밸런서, 접근 통제, 모니터링을 공통 노트북 한 대에 모아 두어서 이 노트북이 꺼지면 두 몰과 관제가 같이 멈춥니다. 모니터링 같은 구성을 kt cloud로 분리해 운영하는 게 나을까요? 아니면 저희가 지금 실무에서 비례축소한 규모로 가정하고 프로젝트를 진행하려하는데, 지금처럼 한 노트북에 둬도 괜찮을지 궁금합니다</span><span></span></div></div><div class="qd"><div class="qs"><span class="qn">3</span><span class="qt">포트포워딩이 안 될 경우</span><span></span></div></div><p class="qgrp">1안 챗봇 (Dify)</p><details class="qd"><summary><span class="qn">4</span><span class="qt">dify가 국내/글로벌 둘 다 두는게 적절한지</span></summary><div class="qb"><ol><li>예를 들어, 글로벌 몰에만 배치해 국내몰에서 사용할 경우 → 국내몰 사용자의 데이터가 주문 조회가 미국을 거치기 때문</li></ol></div></details><details class="qd"><summary><span class="qn">5</span><span class="qt">Dify(챗봇)이 언제부터 서비스 했는지</span></summary><div class="qb"><ol><li>원래(온프렘부터) → 전후 비교 테스트 가능</li><li>이전할 때 추가된 걸로 → 시나리오 상 자연스러움</li></ol></div></details><p class="qgrp">기타</p><div class="qd"><div class="qs"><span class="qn">6</span><span class="qt">현업에서는 GitLab을 많이 쓴다고 들었는데, 취업용 포트폴리오로는 GitHub와 GitLab 중 어느 쪽으로 코드를 관리하는 게 좋을까요?</span><span></span></div></div>
+<div class="qtools" role="group" aria-label="질문 묶음"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="topic" aria-pressed="false">주제</button><button type="button" data-f="p1" aria-pressed="false">1안 구성</button><button type="button" data-f="etc" aria-pressed="false">기타</button><span class="sp"></span><button type="button" class="all" id="qall" aria-pressed="false">모두 펼치기</button></div><div id="qs"><details class="qd old" data-g="topic"><summary><span class="qn">1</span><span class="qg">주제</span><span class="qt">하이브리드 클라우드 무중단 이관 주제가 <mark>마지막 프로젝트로 적당한지</mark>, 국내몰과 글로벌몰 시나리오가 과제에 맞는지 궁금합니다</span></summary><div class="qb"><p>클라우드 이관 자체는 흔한 주제라서, 이관만 하고 끝내기보다 <b>이관 뒤 서울 IDC와 AWS를 함께 운영하는 것</b>(글로벌 운영)과 <b>이관 전후 비교 측정</b>에 무게를 두려고 합니다. 운영 AI를 이관 진행과 롤백 판단에 직접 연결해 차별점을 만들 계획입니다.</p><p class="qref">관련: 주제 1의 흐름, 비교 측정</p></div></details><details class="qd old" data-g="topic"><summary><span class="qn">2</span><span class="qg">주제</span><span class="qt">이 범위가 <mark>3월 17일 최종 제출까지 7명</mark>이 하기에 적절한지 궁금합니다</span></summary><div class="qb"><p>사이트 세 곳(서울 IDC 노트북, AWS 미국, kt cloud)에 AI 두 가지(고객 챗봇, 운영 AI)가 들어갑니다. 1월 13일까지는 오전 수업과 병행하고, 1월 14일부터 종일 프로젝트입니다.</p><p class="qref">관련: 주제 1의 팀 구성</p></div></details><details class="qd old" data-g="topic"><summary><span class="qn">3</span><span class="qg">주제</span><span class="qt">팀에서 함께 논의한 <mark>다른 후보 중 인프라 과제로 더 적합해 보이는 방향</mark>이 있는지 궁금합니다</span></summary><div class="qb"><p>2안(실측 사이징 자동화 플랫폼) 말고도 팀원 후보안이 6개 있습니다. 페이지 맨 아래 다른 후보에서 한 줄씩 볼 수 있습니다.</p></div></details><details class="qd old" data-g="p1"><summary><span class="qn">4</span><span class="qg">1안 구성</span><span class="qt">온프렘을 <mark>노트북 3대로 IDC를 만들지, kt cloud를 온프렘으로 가정할지</mark> 궁금합니다</span></summary><div class="qb"><p>노트북안은 외부 진입점(집 인터넷은 공인 IP, 포트 개방이 어려움)과 AWS 연결 방식이 함께 걸립니다. kt cloud를 온프렘으로 보면 고정 공인 IP로 실제 IPsec VPN을 맺을 수 있지만, 클라우드에서 클라우드로 옮긴 것처럼 보일 수 있습니다.</p><p class="qref">참고: 같은 과정 심화 프로젝트 5조가 노트북 온프렘을 Cloudflare 터널(외부 진입)과 Tailscale(AWS와 DB 복제)로 연결해 시연까지 마친 사례 있음. 이경현 님이 당시 팀원</p></div></details><details class="qd old" data-g="p1"><summary><span class="qn">5</span><span class="qg">1안 구성</span><span class="qt"><mark>포트포워딩이 안 될 경우</mark> 외부 진입점과 AWS 연결을 어떻게 잡는 게 좋을지 궁금합니다</span></summary><div class="qb"><p>노트북은 집 인터넷이라 공유기 포트포워딩이 막혀 있거나 공인 IP가 바뀔 수 있습니다. 이 경우 Site-to-Site VPN을 그대로 쓰기 어려워 Cloudflare 터널, Tailscale 같은 우회 방법을 생각하고 있습니다.</p></div></details><details class="qd old" data-g="p1"><summary><span class="qn">6</span><span class="qg">1안 구성</span><span class="qt">지금은 방화벽, 로드밸런서, 접근 통제, 모니터링을 <mark>공통 노트북 한 대에 모아 두어서 이 노트북이 꺼지면 두 몰과 관제가 같이 멈춥니다</mark>. 모니터링 같은 구성을 kt cloud로 분리해 운영하는 게 나을까요? 아니면 실무를 비례축소한 규모로 가정하고 지금처럼 한 노트북에 둬도 괜찮을까요?</span></summary><div class="qb"><p>노트북은 국내몰, 글로벌몰, 공통 장비로 한 대씩 나눴습니다. 같은 장비 2대(방화벽, 로드밸런서)는 같은 공통 노트북 안에 있어 VM 장애는 견디지만 노트북 자체가 꺼지는 경우는 견디지 못합니다.</p><p class="qref">관련: 주제 1의 노트북 사양과 대역</p></div></details><details class="qd old" data-g="p1"><summary><span class="qn">7</span><span class="qg">1안 구성</span><span class="qt">Dify 챗봇을 <mark>국내몰, 글로벌몰 둘 다에 두는 게 적절한지</mark> 궁금합니다</span></summary><div class="qb"><p>예를 들어 글로벌몰에만 두고 국내몰에서도 쓰면, 국내몰 사용자의 데이터와 주문 조회가 미국을 거치게 됩니다.</p></div></details><details class="qd old" data-g="p1"><summary><span class="qn">8</span><span class="qg">1안 구성</span><span class="qt">Dify 챗봇이 <mark>언제부터 서비스했다고 보는 게 좋을지</mark> 궁금합니다</span></summary><div class="qb"><ol><li>원래(온프렘부터) 있었던 것으로: 이관 전후 비교 테스트가 가능함</li><li>이전할 때 새로 추가한 것으로: 시나리오상 자연스러움</li></ol></div></details><details class="qd old" data-g="etc"><summary><span class="qn">9</span><span class="qg">기타</span><span class="qt">현업에서는 GitLab을 많이 쓴다고 들었는데, <mark>취업용 포트폴리오로는 GitHub와 GitLab 중 어느 쪽</mark>으로 코드를 관리하는 게 좋을까요?</span></summary><div class="qb"><p>팀 조사로는 GitHub는 포트폴리오와 오픈소스에, 설치형 GitLab은 코드를 밖에 두기 어려운 금융, 공공, 제조 같은 폐쇄망 회사에서 많이 씁니다. 강사님은 CI/CD를 기업 내부에서 쓰는 GitLab 같은 도구로 해 보라고 하셨습니다.</p></div></details></div>
 </section>
 
 <details class="topic" id="t1" open>
@@ -746,6 +756,12 @@ details.fold .fbody>h2{display:none}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qbtn=$$('.qtools button[data-f]');
+qbtn.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;qbtn.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('#qs .qd').forEach(d=>d.hidden=!(f==='all'||d.dataset.g===f));}));
+$('#qall').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';
+  e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'모두 접기':'모두 펼치기';
+  $$('#qs .qd').forEach(d=>{if(!d.hidden)d.open=on});});
 function openFor(id){const el=id&&document.getElementById(id);if(!el)return;const d=el.matches('details.topic')?el:el.closest('details.topic');if(d)d.open=true;}
 addEventListener('hashchange',()=>openFor(location.hash.slice(1)));
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openFor(a.getAttribute('href').slice(1))));
