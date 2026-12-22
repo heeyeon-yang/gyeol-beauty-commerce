@@ -314,6 +314,17 @@ mark{padding:0;border-radius:0;font-weight:600;background:linear-gradient(transp
 #t1-ai .c>p{margin-bottom:30px}#t1-ai .c dl{margin-top:0}
 .q i{width:52px}@media(min-width:761px){.qb{padding-left:76px}}
 @media(max-width:760px){.story>div,.s0 .story>div,.s0 .story .goal,.p2 .story>div,.p2 .story .goal{display:block;padding:0 0 20px 20px}.q i{width:42px}}
+/* 배경은 회색 한 톤. 블루와 핑크는 제목 띠, 소제목, 번호, 버튼에만 */
+:root{--mk:light-dark(rgb(43 114 251/.1),rgb(141 184 255/.2));--n1:#3f78e0;--n2:#d95c88;--blue:light-dark(#2f66cc,#8db8ff);--bluet:light-dark(#f1f4f9,#222a35);--t1:light-dark(#eff4fc,#1b2637);--t2:light-dark(#fbf1f4,#2f2329);--soft:light-dark(#f7f8fa,#1d232b);--line:light-dark(#e3e6eb,#363e48)}
+.p2{--mk:light-dark(rgb(217 92 136/.12),rgb(255 159 193/.2));--blue:light-dark(#bb3f6d,#ff9fc1);--bluet:light-dark(#f4f1f3,#2b2529);--soft:light-dark(#f7f8fa,#1d232b);--line:light-dark(#e3e6eb,#363e48)}
+.p3{--mk:light-dark(rgb(90 105 125/.12),rgb(200 210 225/.16))}
+.s0,.p2.s0,.p3.s0,.p3.s1{background:light-dark(#fff,#14181e)}.s1,.p2.s1{background:light-dark(#f7f8fa,#191e25)}
+.top mark{--mk:light-dark(rgb(43 114 251/.13),rgb(141 184 255/.22))}.qt mark{--mk:light-dark(rgb(43 114 251/.1),rgb(141 184 255/.2))}.p2 .qt mark,.p2 .key mark{--mk:light-dark(rgb(217 92 136/.12),rgb(255 159 193/.2))}
+.jump a:last-child{background:light-dark(#fff,#1d232b);color:light-dark(#bb3f6d,#ff9fc1);border:1px solid light-dark(#e6c3d0,#6b4454)}
+.ng,.ng.n2{background:none;margin-bottom:12px}.side nav .ng a.gh,.side nav .n2 a.gh,.side nav .n3 a.gh{color:var(--ink);border-radius:6px}
+.side nav .n1 a.gh{background:light-dark(#eaf1fd,#1f2e47)}.side nav .n2 a.gh{background:light-dark(#faecf1,#3a2831)}.side nav .n3 a.gh{background:light-dark(#eff1f4,#262d36)}
+.n1 .gh b{background:var(--n1);color:#fff}.n2 .gh b{background:var(--n2);color:#fff}
+.side nav .n1 a.cur:not(.gh){background:light-dark(#f1f3f7,#262d38)!important;color:light-dark(#2f66cc,#a9c8ff);border-radius:6px}.side nav .n2 a.cur:not(.gh){background:light-dark(#f1f3f7,#262d38)!important;color:light-dark(#bb3f6d,#ffb3cc);border-radius:6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
