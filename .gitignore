@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# data: 원본 CSV와 생성된 DB는 올리지 않음 (data/README.md 참고)
+/data/raw/
+/data/*.db*
