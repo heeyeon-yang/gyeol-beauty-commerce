@@ -290,6 +290,21 @@ mark{padding:0;border-radius:0;font-weight:600;background:linear-gradient(transp
 .mbar{border-bottom-width:3px}.mbar[data-g="1"]{border-bottom-color:var(--n1)}.mbar[data-g="2"]{border-bottom-color:var(--n2)}
 @media(max-width:760px){.top h2{font-size:24px}.top .w{padding-top:30px;padding-bottom:28px}.top+.w{padding-top:26px}.top .sum,.top .quote{font-size:17px}.intro .w{padding-top:24px;padding-bottom:22px}.intro p{font-size:16.5px}.q summary{padding:16px 2px}.q i{width:36px}.qb{padding:0 2px 24px}.story div{font-size:16.5px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* 1안은 블루, 2안은 핑크로 통일. 다른 주제 후보는 회색 */
+:root{--blue:light-dark(#1f66f0,#8db8ff);--bluet:light-dark(#e8f1ff,#1a2c4d);--mk:light-dark(#d6e7ff,#26467c);--n1:#2b72fb;--n2:#ec4b86;--t1:light-dark(#e4efff,#182a4a);--t2:light-dark(#ffe6ef,#45202f)}
+.p2{--blue:light-dark(#d02f6c,#ff9fc1);--bluet:light-dark(#ffe9f1,#45202f);--mk:light-dark(#ffdbe8,#6b2c47);--line:light-dark(#f0dfe6,#46343c);--soft:light-dark(#fdf6f9,#281f24)}
+.s1{background:light-dark(#f4f8ff,#171f2c)}.p2.s1{background:light-dark(#fff5f8,#241a1f)}.p3.s1,.p3.s0{background:light-dark(#fff,#14181e)}
+.p3{--mk:light-dark(#e6e9ee,#3c444c)}
+.top{background:var(--t1);color:var(--ink)}.p2 .top{background:var(--t2)}
+.top h2,.top .sum,.top .quote,.top .eb{color:var(--ink)}.top mark{--mk:light-dark(#b9d5ff,#2f5596)}
+.top .eb b{background:var(--n1);color:#fff}.p2 .top .eb b{background:var(--n2);color:#fff}
+.qt mark{--mk:light-dark(#d6e7ff,#26467c)}.p2 .qt mark{--mk:light-dark(#ffdbe8,#6b2c47)}
+.q i{color:var(--blue)}
+.pin{background:var(--n1)}.tbd{background:#8792a2}
+.jump a:first-child{background:var(--n1);border-color:var(--n1)}.jump a:last-child{background:var(--n2);border-color:var(--n2);color:#fff}
+.p2.s1 .c,.p2.s1 .more,.p2.s1 .cat{background:var(--card)}.p2 .key mark{--mk:light-dark(#ffc4d9,#85385a)}
+.ng{background:light-dark(#f0f6ff,#18253b)}.ng.n2{background:light-dark(#fff1f6,#33202a)}
+.side nav .n1 a.cur:not(.gh){background:light-dark(#d6e7ff,#26467c)!important;color:light-dark(#1450c4,#dbe8ff)}.side nav .n2 a.cur:not(.gh){background:light-dark(#ffd6e4,#6b2c47)!important;color:light-dark(#b3205a,#ffe1ec)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
