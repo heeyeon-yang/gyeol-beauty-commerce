@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2팀 멘토링 자료</title>
-<meta name="claude:search" content="kt cloud 실무 통합 프로젝트 2팀의 1차 전문가 멘토링 자료. 맨 위에 진행 상황과 일정, 바로 아래 멘토님께 여쭐 질문 15개를 눌러 펼쳐 보고, 주제 1 하이브리드 클라우드 기반 무중단 이관 프로젝트와 주제 2 실측 사이징 자동화 플랫폼을 펼쳐 보는 문서형 페이지. 온프렘 구축, 이관, 통합 운영 3구간과 팀 나누기, 서비스 규모 계산, 구성 표, 구조도가 들어 있음.">
+<meta name="claude:search" content="kt cloud 실무 통합 프로젝트 2팀의 1차 전문가 멘토링 자료. 맨 위에 진행 상황과 두 주제 소개, 멘토님께 여쭐 질문, 주제 1 하이브리드 클라우드 기반 무중단 이관 프로젝트(온프렘 구축, 마이그레이션, 글로벌 하이브리드 운영과 AIOps, FinOps)와 주제 2 실측 사이징 자동화 플랫폼을 펼쳐 보는 문서형 페이지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 
@@ -134,146 +134,76 @@ ol.q li{background:var(--soft);border-radius:14px;padding:14px 18px 14px 52px;po
 ol.q li::before{content:counter(q);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--card);color:var(--blue);font-weight:700;font-size:13px;display:grid;place-items:center}
 ol.q b{display:block;font-size:16px}
 
-/* v2 */
-:root{--mark:light-dark(#fff1a8,#5a4a00);--org:light-dark(#fff4e8,#2e2213);--orgs:light-dark(#f08c00,#ffa94d)}
-main{gap:14px}
-mark{background:linear-gradient(transparent 45%,var(--mark) 45%);color:inherit;padding:0 1px;font-weight:700}
-.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}
-@media(max-width:760px){.status{grid-template-columns:1fr}}
-.status div{border-radius:14px;padding:16px 18px;background:var(--soft);font-size:15px}
-.status div.on{background:var(--bluet);box-shadow:inset 0 0 0 2px var(--blue)}
-.status b{display:block;font-size:17.5px;margin:2px 0 4px}
-.status .st{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--blue);color:#fff}
-.status .st.g{background:var(--sub)}
-.status ul{margin:8px 0 0;padding-left:18px;color:var(--sub);font-size:14px}
-.tl{display:flex;gap:0;overflow-x:auto;margin:18px 0 0;padding:6px 2px 4px;scroll-snap-type:x proximity}
-.tl div{flex:1 0 96px;position:relative;padding:18px 6px 0;font-size:13px;color:var(--sub);scroll-snap-align:start}
-.tl div::before{content:"";position:absolute;left:0;right:0;top:6px;height:3px;background:var(--line)}
-.tl div::after{content:"";position:absolute;left:6px;top:1px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--line);box-sizing:border-box}
-.tl div.done::before,.tl div.done::after{background:var(--blue);border-color:var(--blue)}
-.tl div.now::after{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px var(--bluet)}
-.tl div.now{color:var(--ink);font-weight:700}
-.tl div.big{color:var(--ink)}
-.tl b{display:block;font-size:13.5px;color:var(--ink)}
-.qtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
-.qtools button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--soft);color:var(--sub);cursor:pointer}
-.qtools button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.qtools .sp{flex:1}
-.qtools .all{background:none;border:1px solid var(--line);color:var(--ink)}
+/* v4 */
+:root{--sub:light-dark(#4e5968,#b8c0ca);--mark:light-dark(#fff1a8,#5a4a00);--org:light-dark(#fff4e8,#2e2213);--orgs:light-dark(#e8590c,#ffa94d)}
+body{font-size:16.5px}
+p,li,td{text-wrap:pretty}
+h1,h2,h3,b{text-wrap:balance}
+.sum,.kick,.lead2{max-width:none}
+.kick{color:var(--ink);font-size:15.5px}
+mark{background:linear-gradient(transparent 45%,var(--mark) 45%);color:inherit;padding:0 1px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.prog p{margin:0;font-size:18px}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:760px){.topics{grid-template-columns:1fr}}
+.topics a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:16px;padding:18px 20px;font-size:15.5px;border:2px solid transparent}
+.topics a.on{background:var(--bluet);border-color:var(--blue)}
+.topics a:hover{border-color:var(--blue)}
+.topics .st{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blue);color:#fff}
+.topics .st.g{background:var(--sub)}
+.topics b{display:block;font-size:19px;margin:8px 0 6px}
 .qd{border-radius:14px;background:var(--soft);margin:0 0 8px}
-.qd summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px auto minmax(0,1fr) 20px;gap:10px;align-items:start;padding:14px 16px;font-size:15.5px;line-height:1.55}
-.qd summary::-webkit-details-marker{display:none}
-.qd summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin-top:7px;transition:transform .2s}
-.qd[open] summary::after{transform:rotate(-135deg);margin-top:11px}
-.qd .qn{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
-.qd .qg{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--card);border-radius:999px;padding:3px 9px;margin-top:1px;white-space:nowrap}
-.qd[data-g=p2] .qg{color:var(--orgs)}.qd[data-g=etc] .qg{color:var(--sub)}
-.qd .qb{padding:0 18px 16px 56px;font-size:14.5px;color:var(--ink)}
-.qd .qb p{margin:0 0 6px}.qd .qb ol{margin:0;padding-left:18px}
-.qd .qb .qref{color:var(--sub);font-size:13.5px}
-.qd[hidden]{display:none}
-@media(max-width:600px){.qd summary{grid-template-columns:26px minmax(0,1fr) 16px}.qd .qg{grid-column:2;justify-self:start}.qd .qt{grid-column:2}.qd summary::after{grid-column:3;grid-row:1}.qd .qb{padding-left:18px}}
+.qd>summary,.qd>div.qs{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:12px;align-items:start;padding:15px 18px;font-size:16px;line-height:1.6}
+.qd>summary{cursor:pointer}
+.qd>summary::-webkit-details-marker{display:none}
+.qd>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin-top:8px;transition:transform .2s}
+.qd[open]>summary::after{transform:rotate(-135deg);margin-top:12px}
+.qd .qn{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;display:grid;place-items:center}
+.qd .qb{padding:0 18px 16px 60px;font-size:15.5px}
+.qd .qb ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.qd .qb p{margin:0}
+.qgrp{font-size:14px;font-weight:700;color:var(--blue);margin:16px 0 8px}
+.qgrp:first-of-type{margin-top:0}
 details.topic{background:var(--card);border-radius:20px}
 details.topic>summary{list-style:none;cursor:pointer;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
 details.topic>summary::-webkit-details-marker{display:none}
 details.topic>summary .tg{display:inline-block;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--bluet);color:var(--blue);margin-bottom:8px}
 details.topic.t2>summary .tg{background:var(--org);color:var(--orgs)}
-details.topic>summary h2{font-size:clamp(23px,2.8vw,30px);margin:0 0 6px}
-details.topic>summary p{color:var(--sub);margin:0;font-size:15.5px;max-width:80ch}
+details.topic>summary h2{font-size:clamp(23px,2.8vw,30px);margin:0}
 details.topic>summary .op{font-size:14px;font-weight:700;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
 details.topic>summary .op::after{content:"펼치기"}details.topic[open]>summary .op::after{content:"접기"}
-.tin{padding:0 clamp(20px,3vw,32px) clamp(20px,3vw,32px);display:grid;gap:26px}
-.tin>section{scroll-margin-top:80px}
-.tin h3.sh{font-size:clamp(19px,2.1vw,22px);margin:0 0 4px}
-.tin .kick{margin-bottom:14px}
-.subnav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:4px 0}
-.subnav a{flex:none;font-size:13.5px;font-weight:600;color:var(--sub);text-decoration:none;background:var(--soft);border-radius:999px;padding:7px 12px}
-.subnav a:hover{color:var(--ink)}
-/* phases */
-.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.tin{padding:0 clamp(20px,3vw,32px) clamp(20px,3vw,32px);display:grid;gap:28px}
+.tin h3.sh{font-size:clamp(19px,2.1vw,22px);margin:0 0 10px}
+.lead2{font-size:18px;margin:0;line-height:1.65}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:820px){.phs{grid-template-columns:1fr}}
-.phs button{font:inherit;text-align:left;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:44px;position:relative}
-.phs button:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:14px;height:14px;background:var(--card);border-right:3px solid var(--blue);border-top:3px solid var(--blue);transform:translateY(-50%) rotate(45deg);z-index:1}
-@media(max-width:820px){.phs button:not(:last-child)::after{display:none}}
-.phs button[aria-pressed=true]{background:var(--bluet);border-color:var(--blue)}
-.phs .pn{font-size:13px;font-weight:700;color:var(--blue)}
-.phs b{font-size:20px;line-height:1.25}
-.phs .pp{font-size:13.5px;color:var(--sub)}
-.phs .pl{font-size:14px;margin-top:4px}
-.phd{margin-top:12px;background:var(--soft);border-radius:16px;padding:16px}
-.phd .meta2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
-@media(max-width:760px){.phd .meta2{grid-template-columns:1fr}}
-.phd .meta2 div{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px}
-.phd .meta2 b{display:block;font-size:13px;color:var(--sub);font-weight:600}
-.phd .flow li{background:var(--card)}
-.phd [hidden]{display:none}
-.prep{font-size:14px;color:var(--sub);margin-top:10px}
-/* teams */
-.teams{overflow-x:auto}
-.teams table{min-width:760px}
-.teams td{font-size:14px}
-.teams td.lead{background:var(--bluet);font-weight:600}
-.teams .nm{display:block;color:var(--sub);font-weight:400;font-size:13px;margin-top:2px}
-.teams th.col{cursor:pointer}
-.teams.f1 td:nth-child(n+3):not(:nth-child(3)),.teams.f2 td:nth-child(n+3):not(:nth-child(4)),.teams.f3 td:nth-child(n+3):not(:nth-child(5)){opacity:.35}
-/* why */
-.why4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(max-width:700px){.why4{grid-template-columns:1fr}}
-.why4 div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
-.why4 b{display:block;font-size:16px;margin-bottom:2px}
-.why4 .src{display:block;color:var(--sub);font-size:12.5px;margin-top:6px}
-.why4 a{color:var(--blue)}
-/* calc */
-.calc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
-@media(max-width:900px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.calc{grid-template-columns:1fr}}
-.calc>div{background:var(--soft);border-radius:14px;padding:14px;position:relative}
-.calc b{display:block;font-size:clamp(20px,2.2vw,24px);font-weight:800;line-height:1.2}
-.calc span{font-size:13px;color:var(--sub);display:block}
-.calc .f{font-size:12.5px;color:var(--ink);margin-top:6px;background:var(--card);border-radius:8px;padding:6px 8px}
-.calc>div.res{background:var(--bluet)}
-.knobs{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 0;font-size:14px;align-items:center}
-.knobs label{display:flex;gap:8px;align-items:center}
-.knobs select{font:inherit;font-size:16px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
-.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-@media(max-width:760px){.rule{grid-template-columns:1fr}}
-.rule div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
-.rule b{display:block}
-/* compare */
-.cmp5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.cmp5 div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14px;transition:transform .15s,box-shadow .15s}
-.cmp5 div:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgb(0 0 0/.08)}
-.cmp5 b{display:block;font-size:15.5px;margin-bottom:4px}
-.cmp5 .vs{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:4px}
-.focus3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-@media(max-width:760px){.focus3{grid-template-columns:1fr}}
-.focus3 div{background:var(--bluet);border-radius:14px;padding:14px 16px;font-size:14.5px}
-.focus3 b{display:block;font-size:16px}
-/* matrix */
-.mtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.mtabs button{font:inherit;font-size:14.5px;font-weight:700;border:0;border-radius:12px;padding:9px 14px;min-height:42px;background:var(--soft);color:var(--sub);cursor:pointer}
-.mtabs button[aria-selected=true]{background:var(--blue);color:#fff}
-.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:820px){.mx{grid-template-columns:1fr}}
-.mx>div{border-radius:14px;padding:14px;min-height:120px}
-.mx .z1{background:var(--onp);box-shadow:inset 0 0 0 1.5px var(--onps)}.mx .z2{background:var(--aws);box-shadow:inset 0 0 0 1.5px var(--awss)}.mx .z3{background:var(--kt);box-shadow:inset 0 0 0 1.5px var(--kts)}
-.mx h4{margin:0 0 8px;font-size:14.5px}
-.mx ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.mx li{background:var(--card);border-radius:10px;padding:8px 10px;font-size:14px}
-.mx li b{display:block;font-size:14.5px}
-.mx li span{color:var(--sub);font-size:13px}
-.mx li.ext{background:transparent;border:1.5px dashed var(--bline)}
-.mx li.ext b::after{content:"확장";font-size:11.5px;font-weight:700;color:var(--blue);margin-left:6px}
-.mx .none{color:var(--sub);font-size:13.5px}
-.mnote{font-size:13.5px;color:var(--sub);margin-top:10px}
-.mall{margin-top:8px}
-/* nonstop */
-.ns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:820px){.ns{grid-template-columns:1fr}}
-.ns div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px}
-.ns b{display:block;font-size:16px;margin-bottom:4px}
-.ns ul{margin:0;padding-left:18px}.ns li{margin:3px 0}
-.ns div.chk{background:var(--org)}
+.ph{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.ph:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:12px;height:12px;border-right:3px solid var(--blue);border-top:3px solid var(--blue);transform:rotate(45deg);z-index:1}
+@media(max-width:820px){.ph:not(:last-child)::after{display:none}}
+.ph.main{background:var(--bluet);box-shadow:inset 0 0 0 2px var(--blue)}
+.ph .pn{font-size:13.5px;font-weight:700;color:var(--blue)}
+.ph b{font-size:20px;line-height:1.3}
+.ph ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.ph .who{font-size:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.slot{margin:0;border:2px dashed var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.slot img{display:block;width:100%;height:auto;background:#fff}
+.slot .ph0{display:grid;place-items:center;min-height:140px;padding:16px;text-align:center;color:var(--sub);font-size:14.5px}
+.slot figcaption{padding:8px 12px;font-size:14px;border-top:1px solid var(--line);margin:0;color:var(--ink)}
+.slot.has{border-style:solid}
+.slot:not(.has) img{display:none}.slot.has .ph0{display:none}
+.slots{display:grid;gap:12px}
+.ops2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.ops2{grid-template-columns:1fr}}
+.ops2 div{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:15.5px}
+.ops2 b{display:block;font-size:17px;margin-bottom:6px}
+.ops2 ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.combine{background:var(--bluet);border-radius:14px;padding:14px 18px;font-size:16px;margin-top:12px}
+.prose p{font-size:16.5px;line-height:1.8;margin:0 0 10px}
+ul.why{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+ul.why a{color:var(--blue);font-size:14.5px;margin-left:4px}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.two2{grid-template-columns:1fr}}
+table.mini{font-size:15px}
+table.mini td:first-child{white-space:nowrap}
 details.fold{border:1px solid var(--line);border-radius:14px;margin:0 0 8px}
 details.fold>summary{cursor:pointer;font-weight:700;padding:14px 16px;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:10px}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -281,121 +211,68 @@ details.fold>summary::after{content:"펼치기";font-weight:500;color:var(--sub)
 details.fold[open]>summary::after{content:"접기"}
 details.fold .fbody{padding:0 16px 16px}
 details.fold .fbody>h2{display:none}
-.capt{font-size:13.5px;color:var(--sub);margin:8px 0 0}
 .cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.cands div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.cands div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
 .cands b{display:block;font-size:16px}
-.cands i{font-style:normal;color:var(--blue);font-size:13px;font-weight:700}
-.t2note{background:var(--org);border-radius:14px;padding:14px 16px;font-size:14.5px}
-.t2note b{display:block}
+.cands i{font-style:normal;color:var(--blue);font-size:13.5px;font-weight:700}
 .t2 .band{padding:0;background:none}
-/* v3: 잘 보이게 */
-:root{--sub:light-dark(#4e5968,#b8c0ca)}
-body{font-size:16.5px}
-.kick{color:var(--ink);font-size:15.5px}
-.small,.meta,.note,.capt{color:var(--sub);font-size:14.5px}
-th{color:var(--ink)}
-.sched{margin-top:16px;font-size:15px}
-.sched td:first-child{white-space:nowrap;width:9.5em}
-.sched tr.done td{color:var(--sub)}
-.sched tr.now td{background:var(--bluet);font-weight:700;color:var(--ink)}
-.lead2{font-size:18px;margin:0 0 14px;line-height:1.6}
-.pgoal{font-size:16px;font-weight:600;margin:0 0 12px}
-.note2{font-size:15px;margin-top:12px;color:var(--ink)}
-.phs .pp,.phs .pl{color:var(--ink);font-size:15px}
-.phs .pp{font-weight:600}
-.prose p{font-size:16.5px;line-height:1.8;margin:0 0 12px;max-width:80ch}
-ul.why{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
-ul.why a{color:var(--blue);font-size:14.5px;margin-left:4px}
-ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
-.scale td:first-child{white-space:nowrap}
-.cmp5 div{font-size:15px}
-.cmp5 .vs{font-size:14.5px;display:block}
-.aibox{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:15.5px}
-.aibox h4{margin:0 0 6px;font-size:17px}
-.aibox p{margin:0 0 8px}.aibox ol{margin:0;padding-left:20px;display:grid;gap:6px}
-.aibox a{color:var(--blue)}
-.mx li span,.mnote,.mx .none{color:var(--ink)}
-.mx li span{font-size:14px}
-.qd .qb .qref{color:var(--sub);font-size:14.5px}
-.status div{color:var(--ink)}
-.subnav a{color:var(--ink)}
-.t2note{color:var(--ink)}
-.cat .why{color:var(--sub)}
-.cat dd{color:var(--ink)}
-
+.t2note{background:var(--org);border-radius:14px;padding:14px 16px;font-size:15px}
+.t2note b{display:block}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <main>
 
-<header class="band" id="status">
-<span class="tab">kt cloud 실무 통합 프로젝트 2팀, 1차 전문가 멘토링 (12/23)</span>
+<header class="band prog" id="status">
+<span class="tab">kt cloud 실무 통합 프로젝트 2팀, 1차 전문가 멘토링</span>
 <h1>진행 상황</h1>
-<p class="sum">주제 1안, 2안을 고려 중이고, <mark>주제 1안 위주로 디벨롭</mark>하고 있습니다. 1안은 아키텍처 가안까지 그렸습니다.</p>
-<div class="status">
-<div class="on"><span class="st">1안, 메인</span><b>하이브리드 클라우드 기반 무중단 이관 프로젝트</b>시나리오, 서비스 규모, 온프렘 사양, 아키텍처 가안, 역할 분담 가안</div>
-<div><span class="st g">2안, 함께 검토</span><b>실측 사이징 자동화 플랫폼</b>팀원 원안을 인프라 과제 범위로 좁힌 안, 구조도 초안</div>
+<p>주제 1안, 2안을 고려 중이고, 1안 위주로 디벨롭하고 있습니다.</p>
+<p>1안은 아키텍처 가안까지 그렸습니다.</p>
+<div class="topics">
+<a class="on" href="#t1"><span class="st">주제 1, 메인</span><b>하이브리드 클라우드 기반 무중단 이관 프로젝트</b>서울 IDC에 온프렘을 구축하고, 글로벌몰만 AWS 미국 리전으로 무중단 이관한 뒤, 서울과 AWS를 하나로 묶어 글로벌 하이브리드 운영(AIOps, FinOps)을 합니다.</a>
+<a href="#t2"><span class="st g">주제 2</span><b>실측 사이징 자동화 플랫폼</b>요청서 한 장으로 온프렘에서 반복 실측해 합격 사양을 찾고, AWS와 kt cloud에서 한 번씩 검증해 비용을 비교한 뒤 자원을 회수합니다.</a>
 </div>
-<table class="sched">
-<thead><tr><th>날짜</th><th>일정</th></tr></thead>
-<tbody>
-<tr class="done"><td>12/14 ~ 12/22</td><td>주제 탐색, 1안과 2안 디벨롭, 다이어그램 초안, 역할 분담 가안</td></tr>
-<tr class="now"><td>12/23</td><td>전문가 멘토링 1차 (오늘)</td></tr>
-<tr><td>1/12, 1/13</td><td>역할 주, 부 확정, 멘토링 2차</td></tr>
-<tr><td>1/14 ~ 1/15</td><td>중간 발표, 종일 프로젝트 시작 (그 전까지는 오전 수업 병행)</td></tr>
-<tr><td>2/3, 2/24</td><td>멘토링 3차, 4차</td></tr>
-<tr><td>3/17, 3/19</td><td>최종 산출물 제출, 최종 발표</td></tr>
-</tbody></table>
 </header>
-
-<nav class="scroll" aria-label="섹션">
-<a href="#status">진행 상황</a><a href="#ask">여쭐 점</a><a href="#t1">주제 1</a><a href="#t2">주제 2</a><a href="#others">다른 후보</a>
-</nav>
 
 <section class="band" id="ask">
 <h2>멘토님께 여쭙고 싶은 점</h2>
-<p class="kick">모두 9개입니다. 질문을 누르면 배경이 열리고, 형광펜은 가장 듣고 싶은 부분입니다</p>
-<div class="qtools" role="group" aria-label="질문 묶음">
-<button type="button" data-f="all" aria-pressed="true">전체</button>
-<button type="button" data-f="topic" aria-pressed="false">주제</button>
-<button type="button" data-f="p1" aria-pressed="false">1안 구성</button>
-<button type="button" data-f="etc" aria-pressed="false">기타</button>
-<span class="sp"></span>
-<button type="button" class="all" id="qall" aria-pressed="false">모두 펼치기</button>
-</div>
-<div id="qs"><details class="qd" data-g="topic"><summary><span class="qn">1</span><span class="qg">주제</span><span class="qt">하이브리드 클라우드 무중단 이관 주제가 <mark>마지막 프로젝트로 적당한지</mark>, 국내몰과 글로벌몰 시나리오가 과제에 맞는지 궁금합니다</span></summary><div class="qb"><p>클라우드 이관 자체는 흔한 주제라서, 이관만 하고 끝내기보다 <b>이관 뒤 서울 IDC와 AWS를 함께 운영하는 것</b>(글로벌 운영)과 <b>이관 전후 비교 측정</b>에 무게를 두려고 합니다. 운영 AI를 이관 진행과 롤백 판단에 직접 연결해 차별점을 만들 계획입니다.</p><p class="qref">관련: 주제 1의 핵심 흐름, 단순 이관과 다른 점</p></div></details><details class="qd" data-g="topic"><summary><span class="qn">2</span><span class="qg">주제</span><span class="qt">이 범위가 <mark>3월 17일 최종 제출까지 7명</mark>이 하기에 적절한지 궁금합니다</span></summary><div class="qb"><p>사이트 세 곳(서울 IDC 노트북, AWS 미국, kt cloud)에 AI 두 가지(고객 챗봇, 운영 AI)가 들어갑니다. 1월 13일까지는 오전 수업과 병행하고, 1월 14일부터 종일 프로젝트입니다.</p><p class="qref">관련: 주제 1의 기간과 팀 나누기</p></div></details><details class="qd" data-g="topic"><summary><span class="qn">3</span><span class="qg">주제</span><span class="qt">팀에서 함께 논의한 <mark>다른 후보 중 인프라 과제로 더 적합해 보이는 방향</mark>이 있는지 궁금합니다</span></summary><div class="qb"><p>2안(실측 사이징 자동화 플랫폼) 말고도 팀원 후보안이 6개 있습니다. 페이지 맨 아래 다른 후보에서 한 줄씩 볼 수 있습니다.</p></div></details><details class="qd" data-g="p1"><summary><span class="qn">4</span><span class="qg">1안 구성</span><span class="qt">온프렘을 <mark>노트북 3대로 IDC를 만들지, kt cloud를 온프렘으로 가정할지</mark> 궁금합니다</span></summary><div class="qb"><p>노트북안은 외부 진입점(집 인터넷은 공인 IP, 포트 개방이 어려움)과 AWS 연결 방식이 함께 걸립니다. kt cloud를 온프렘으로 보면 고정 공인 IP로 실제 IPsec VPN을 맺을 수 있지만, 클라우드에서 클라우드로 옮긴 것처럼 보일 수 있습니다.</p><p class="qref">참고: 같은 과정 심화 프로젝트 5조가 노트북 온프렘을 Cloudflare 터널(외부 진입)과 Tailscale(AWS와 DB 복제)로 연결해 시연까지 마친 사례 있음. 이경현 님이 당시 팀원</p></div></details><details class="qd" data-g="p1"><summary><span class="qn">5</span><span class="qg">1안 구성</span><span class="qt"><mark>포트포워딩이 안 될 경우</mark> 외부 진입점과 AWS 연결을 어떻게 잡는 게 좋을지 궁금합니다</span></summary><div class="qb"><p>노트북은 집 인터넷이라 공유기 포트포워딩이 막혀 있거나 공인 IP가 바뀔 수 있습니다. 이 경우 Site-to-Site VPN을 그대로 쓰기 어려워 Cloudflare 터널, Tailscale 같은 우회 방법을 생각하고 있습니다.</p></div></details><details class="qd" data-g="p1"><summary><span class="qn">6</span><span class="qg">1안 구성</span><span class="qt">지금은 방화벽, 로드밸런서, 접근 통제, 모니터링을 <mark>공통 노트북 한 대에 모아 두어서 이 노트북이 꺼지면 두 몰과 관제가 같이 멈춥니다</mark>. 모니터링 같은 구성을 kt cloud로 분리해 운영하는 게 나을까요? 아니면 실무를 비례축소한 규모로 가정하고 지금처럼 한 노트북에 둬도 괜찮을까요?</span></summary><div class="qb"><p>노트북은 국내몰, 글로벌몰, 공통 장비로 한 대씩 나눴습니다. 같은 장비 2대(방화벽, 로드밸런서)는 같은 공통 노트북 안에 있어 VM 장애는 견디지만 노트북 자체가 꺼지는 경우는 견디지 못합니다.</p><p class="qref">관련: 주제 1의 구성 한눈에, 노트북 사양과 대역</p></div></details><details class="qd" data-g="p1"><summary><span class="qn">7</span><span class="qg">1안 구성</span><span class="qt">Dify 챗봇을 <mark>국내몰, 글로벌몰 둘 다에 두는 게 적절한지</mark> 궁금합니다</span></summary><div class="qb"><p>예를 들어 글로벌몰에만 두고 국내몰에서도 쓰면, 국내몰 사용자의 데이터와 주문 조회가 미국을 거치게 됩니다.</p></div></details><details class="qd" data-g="p1"><summary><span class="qn">8</span><span class="qg">1안 구성</span><span class="qt">Dify 챗봇이 <mark>언제부터 서비스했다고 보는 게 좋을지</mark> 궁금합니다</span></summary><div class="qb"><ol><li>원래(온프렘부터) 있었던 것으로: 이관 전후 비교 테스트가 가능함</li><li>이전할 때 새로 추가한 것으로: 시나리오상 자연스러움</li></ol></div></details><details class="qd" data-g="etc"><summary><span class="qn">9</span><span class="qg">기타</span><span class="qt">현업에서는 GitLab을 많이 쓴다고 들었는데, <mark>취업용 포트폴리오로는 GitHub와 GitLab 중 어느 쪽</mark>으로 코드를 관리하는 게 좋을까요?</span></summary><div class="qb"><p>팀 조사로는 GitHub는 포트폴리오와 오픈소스에, 설치형 GitLab은 코드를 밖에 두기 어려운 금융, 공공, 제조 같은 폐쇄망 회사에서 많이 씁니다. 강사님은 CI/CD를 기업 내부에서 쓰는 GitLab 같은 도구로 해 보라고 하셨습니다.</p></div></details></div>
+<p class="kick">먼저 답을 들어야 하는 것부터 적었습니다</p>
+<p class="qgrp">주제</p><div class="qd"><div class="qs"><span class="qn">1</span><span class="qt">국내/글로벌몰 시나리오 과제 적합도</span><span></span></div></div><p class="qgrp">1안 온프렘 구성</p><div class="qd"><div class="qs"><span class="qn">2</span><span class="qt">지금은 방화벽, 로드밸런서, 접근 통제, 모니터링을 공통 노트북 한 대에 모아 두어서 이 노트북이 꺼지면 두 몰과 관제가 같이 멈춥니다. 모니터링 같은 구성을 kt cloud로 분리해 운영하는 게 나을까요? 아니면 저희가 지금 실무에서 비례축소한 규모로 가정하고 프로젝트를 진행하려하는데, 지금처럼 한 노트북에 둬도 괜찮을지 궁금합니다</span><span></span></div></div><div class="qd"><div class="qs"><span class="qn">3</span><span class="qt">포트포워딩이 안 될 경우</span><span></span></div></div><p class="qgrp">1안 챗봇 (Dify)</p><details class="qd"><summary><span class="qn">4</span><span class="qt">dify가 국내/글로벌 둘 다 두는게 적절한지</span></summary><div class="qb"><ol><li>예를 들어, 글로벌 몰에만 배치해 국내몰에서 사용할 경우 → 국내몰 사용자의 데이터가 주문 조회가 미국을 거치기 때문</li></ol></div></details><details class="qd"><summary><span class="qn">5</span><span class="qt">Dify(챗봇)이 언제부터 서비스 했는지</span></summary><div class="qb"><ol><li>원래(온프렘부터) → 전후 비교 테스트 가능</li><li>이전할 때 추가된 걸로 → 시나리오 상 자연스러움</li></ol></div></details><p class="qgrp">기타</p><div class="qd"><div class="qs"><span class="qn">6</span><span class="qt">현업에서는 GitLab을 많이 쓴다고 들었는데, 취업용 포트폴리오로는 GitHub와 GitLab 중 어느 쪽으로 코드를 관리하는 게 좋을까요?</span><span></span></div></div>
 </section>
 
 <details class="topic" id="t1" open>
-<summary><div><span class="tg">주제 1, 메인</span><h2>하이브리드 클라우드 기반 무중단 이관 프로젝트</h2><p>서울 IDC에서 국내몰과 글로벌몰을 운영하던 쇼핑몰이 글로벌몰만 AWS 미국 리전으로 무중단 이전하고, 이전 뒤에는 두 환경을 AI와 함께 하나의 서비스처럼 운영합니다</p></div><span class="op"></span></summary>
+<summary><div><span class="tg">주제 1, 메인</span><h2>하이브리드 클라우드 기반 무중단 이관 프로젝트</h2></div><span class="op"></span></summary>
 <div class="tin">
-<nav class="subnav" aria-label="주제 1 목차"><a href="#t1-flow">흐름과 기간</a><a href="#t1-story">시나리오</a><a href="#t1-why">왜 뷰티</a><a href="#t1-scale">서비스 규모</a><a href="#t1-team">팀 구성</a><a href="#t1-diff">비교 측정</a><a href="#t1-mx">구성</a><a href="#t1-ai">AI 활용</a><a href="#t1-kt">kt cloud</a><a href="#t1-dia">구조도</a><a href="#t1-pros">장점과 한계</a><a href="#t1-more">상세 자료</a></nav>
 
-<section id="t1-over">
-<p class="lead2">국내몰과 글로벌몰을 운영 중인 서비스에서 <mark>글로벌몰만 AWS로 이전하고, 두 환경을 연결해서 하나의 서비스처럼 운영</mark>합니다</p>
-<div class="pillars">
-<div><b>온프렘</b>국내몰과 글로벌몰이 함께 돌아가는 서울 IDC를 기업 규모에 맞게 설계. 팀원 노트북 3대, ISMS-P 기준</div>
-<div><b>이전</b>글로벌몰만 무중단 이전. 앱은 EKS 재배포, DB는 DMS 전체 적재 + CDC. 끝나면 서울의 기존 서버 정리</div>
-<div class="main"><b>운영<span class="badge">메인</span></b>두 환경이 잘 연결되어 운영되는지 AI와 함께 관리. 비용, 장애 조치, 재고를 어디서 읽어야 오류가 없는지까지. kt cloud는 DR과 백업</div>
-</div>
+<section>
+<p class="lead2">국내몰과 글로벌몰을 운영 중인 쇼핑몰에서 <mark>글로벌몰만 AWS로 옮기고, 두 환경을 연결해서 하나의 서비스처럼 운영</mark>합니다. 이관 자체보다 이관 뒤 글로벌 운영에 초점을 둡니다.</p>
 </section>
 
 <section id="t1-flow">
-<h3 class="sh">흐름과 기간</h3>
-<p class="kick">온프렘 구축, 이관, AWS 통합 운영 순서로 기간을 나눠 진행하고, 구간마다 주도 팀이 바뀝니다. 구간을 누르면 단계가 보입니다</p>
-<div class="phs" role="group" aria-label="구간">
-<button type="button" data-p="1" aria-pressed="true"><span class="pn">구간 1</span><b>온프렘 구축</b><span class="pp">1월</span><span class="pl">주도: 온프렘 인프라팀</span></button>
-<button type="button" data-p="2" aria-pressed="false"><span class="pn">구간 2</span><b>무중단 이관</b><span class="pp">2월 초~중순</span><span class="pl">주도: 클라우드, 이관팀</span></button>
-<button type="button" data-p="3" aria-pressed="false"><span class="pn">구간 3, 메인</span><b>AWS 통합 운영</b><span class="pp">2월 말~3월 중순</span><span class="pl">주도: 관제, 운영팀과 보안, AI팀</span></button>
+<h3 class="sh">흐름</h3>
+<div class="phs">
+<div class="ph"><span class="pn">1</span><b>온프렘 구축</b><ul><li>서울 IDC에 국내몰과 글로벌몰을 ISMS-P 기준(이중화, 망 분리, 접근 통제, 백업, 모니터링)으로 구축</li><li>팀원 노트북 3대를 국내몰, 글로벌몰, 공통 장비로 나눔</li></ul><span class="who">주도: 온프렘 인프라팀</span></div>
+<div class="ph"><span class="pn">2</span><b>마이그레이션</b><ul><li>글로벌몰만 AWS 미국 리전으로 무중단 이전</li><li>DB는 DMS 전체 적재 + CDC, 앱은 EKS 재배포, Route 53 가중치로 전환</li><li>끝나면 서울의 글로벌몰 서버 정리</li></ul><span class="who">주도: 클라우드, 이관팀</span></div>
+<div class="ph main"><span class="pn">3, 메인</span><b>글로벌 하이브리드 운영</b><ul><li>서울(국내몰, 상품과 재고 원본)과 AWS(글로벌몰)를 하나처럼 운영</li><li>AIOps, FinOps</li><li>장애 훈련, kt cloud DR 전환</li></ul><span class="who">주도: 관제, 운영팀과 보안, AI팀</span></div>
 </div>
-<div class="phd">
-<div data-ph="1"><p class="pgoal">서울 IDC에 국내몰과 글로벌몰을 ISMS-P 기준으로 구축하고, 이관 전 기준 수치를 잽니다</p><ol class="flow"><li><span class="n">1단계</span><b>온프렘 구축</b><span>서울 IDC에 국내몰과 글로벌몰을 ISMS-P 기준(이중화, 망 분리, 접근 통제, 백업, 모니터링)으로 구축</span><span>노트북 3대에 국내몰, 글로벌몰, 공통 구성. Dify 온프렘 설치(외부 PostgreSQL+pgvector, S3 호환 저장소). 이관 전 기준 수치 측정</span><span class="tool">VMware, kubeadm, Patroni, pfSense, Argo CD</span></li></ol></div>
-<div data-ph="2" hidden><p class="pgoal">글로벌몰만 서비스를 멈추지 않고 AWS 미국 리전으로 옮기고, 끝나면 서울의 글로벌몰 서버를 정리합니다</p><ol class="flow"><li><span class="n">2단계</span><b>이전 계획</b><span>글로벌몰 구성요소별로 그대로 옮길지(Rehost), 바꿔서 옮길지(Replatform) 결정</span><span>서버 목록, TCO, 웨이브 계획 산출. 발표 근거 자료로 활용</span><span class="tool">AWS Transform</span></li><li><span class="n">3단계</span><b>AWS 구축</b><span>미국 리전에 글로벌몰 환경 구축, 서울 IDC와 VPN 연결</span><span>VPC, VPN, TGW, EKS, Aurora, Bedrock 엔드포인트를 코드로 구축</span><span class="tool">Terraform</span></li><li><span class="n">4단계</span><b>무중단 이전</b><span>DB 전체 적재 후 CDC 동기화, 앱 EKS 재배포, Route 53 가중치 10→50→100% 전환</span><span>운영 AI가 진행, 멈춤, 롤백을 추천</span><span class="tool">DMS, Argo Rollouts, Route 53, MGN(일부)</span></li><li><span class="n">5단계</span><b>정리</b><span>롤백 대비 기간이 지나면 서울의 글로벌몰 서버 종료, 해외 회원 데이터의 원본을 미국으로 이전</span><span>서울 Dify 종료</span><span class="tool">terraform import, 런북</span></li></ol></div>
-<div data-ph="3" hidden><p class="pgoal">서울 IDC와 AWS를 하나의 서비스처럼 운영하고, 장애 훈련과 DR 시연으로 검증합니다</p><ol class="flow"><li class="key"><span class="n">6단계</span><b>연동 운영<span class="badge">메인</span></b><ul><li>상품, 재고 실시간 동기화</li><li>두 환경의 장애와 비용을 AI 에이전트와 함께 관리</li><li>SLO: 글로벌몰 목표를 숫자로 정하고(예: 주문 성공률 99.9%, p95 300ms), 에러 예산이 빠르게 줄면 배포 중단과 알림</li><li>게임데이: 회선, DB, 노드 장애를 일부러 주입해 복구 시간 측정, 포스트모템 작성. kt cloud DR 전환 시간 측정, 비용 비교</li></ul><span class="tool">Strands, Chaos Mesh, CloudWatch</span></li></ol></div>
+</section>
+
+<section id="t1-dia">
+<h3 class="sh">구성도</h3>
+<div class="slots">
+<figure class="slot"><img src="diagrams/onprem.png" alt="온프렘 구성도"><div class="ph0">다이어그램 자리: 온프렘 구성도</div><figcaption>1. 온프렘 구성도 (서울 IDC)</figcaption></figure>
+<figure class="slot"><img src="diagrams/final.png" alt="최종 아키텍처"><div class="ph0">다이어그램 자리: 최종 아키텍처</div><figcaption>2, 3. 이관 후 최종 아키텍처 (서울 IDC, AWS, kt cloud)</figcaption></figure>
 </div>
-<p class="note2">구간별 기간은 가안이고, 1월 12일 역할 확정 때 함께 정합니다. 1월 13일까지는 오전 수업과 병행합니다</p>
+</section>
+
+<section id="t1-ops">
+<h3 class="sh">글로벌 하이브리드 운영 (AIOps, FinOps)</h3>
+<p class="kick">서울과 AWS로 나뉘면 <mark>장애가 어느 쪽 문제인지, 비용이 어디서 나가는지</mark> 찾기 어려워집니다. 그래서 두 환경의 지표와 로그를 한곳에 모으고, 그 위에 AIOps와 FinOps를 함께 얹었습니다</p>
+<div class="ops2">
+<div><b>AIOps: 장애</b><ul><li>온프렘(Prometheus, Loki)과 AWS(CloudWatch) 지표를 OpenTelemetry로 한곳에 모음</li><li>AI 운영 에이전트가 원인 구간을 정리하고 조치를 추천</li><li>이관 중에는 진행, 멈춤, 롤백 판단에 씀</li><li>조치는 자동 / 승인 후 / 사람만으로 권한을 나누고, 큰 조치는 승인 후</li></ul></div>
+<div><b>FinOps: 비용</b><ul><li>사용률과 요금으로 사양 조정 Terraform PR 작성</li><li>비용 급증 감지, 환경별 월 비용 비교</li><li>고객 챗봇은 질문 유형을 분류해 답할 수 있는 가장 저렴한 모델로 보냄</li><li>운영 AI도 요약은 저가 모델, 판단은 고급 모델</li></ul></div>
+</div>
 </section>
 
 <section id="t1-story">
@@ -408,217 +285,54 @@ ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
 </div>
 </section>
 
-<section id="t1-why">
+<section id="t1-why" class="two2">
+<div>
 <h3 class="sh">왜 뷰티</h3>
 <ul class="why">
-<li><b>2025년 화장품 수출 114억 달러로 역대 최대.</b> 글로벌 이전 시나리오가 자연스러움 <a href="https://www.newsis.com/view/NISX20260109_0003471426">뉴시스, 2026.1.9</a></li>
-<li><b>해외 매출 비중이 커서</b>, 국내 시스템은 유지하고 해외몰만 클라우드로 옮기는 구성이 자연스러움</li>
-<li><b>실제 데이터가 있음.</b> 미국 Sephora 상품 8,494건과 리뷰 데이터를 국내 뷰티 용어로 한글화해 씀</li>
-<li><b>참고할 실서비스가 있음.</b> 올리브영 AI 쇼핑 어시스턴트 '올영 티키'를 팀원 모두 써 보고 챗봇 시나리오에 참고 <a href="https://corp.oliveyoung.com/ko/newsroom/press/353">CJ올리브영 보도자료</a></li>
+<li>2025년 화장품 수출 114억 달러로 역대 최대. 글로벌 이전 시나리오가 자연스러움 <a href="https://www.newsis.com/view/NISX20260109_0003471426">뉴시스</a></li>
+<li>해외 매출 비중이 커서, 국내 시스템은 유지하고 해외몰만 클라우드로 옮기는 구성이 자연스러움</li>
 </ul>
-</section>
-
-<section id="t1-scale">
+</div>
+<div>
 <h3 class="sh">서비스 규모</h3>
-<p class="kick">중견~대기업 규모(글로벌 운영)를 상정해 ISMS-P 인증 기준으로 구성합니다. 이 매출 규모는 ISMS 인증 의무 대상(정보통신서비스 매출 100억 원 이상)입니다</p>
-<div class="scroll"><table class="stack scale">
-<thead><tr><th>항목</th><th>값</th><th>근거</th></tr></thead>
+<table class="mini">
 <tbody>
-<tr><td>회원, 연매출</td><td>1,200만 명, 2조 원</td><td>시나리오 가정 (중견~대기업 규모)</td></tr>
-<tr><td>하루 주문</td><td>약 14만 건</td><td>2조 원 ÷ 365일 ÷ 객단가 4만 원(가정)</td></tr>
-<tr><td>트래픽</td><td>평시 약 65 RPS, 저녁 피크 200~300, 세일 약 1,000</td><td>14만 건 × 주문당 요청 40회(가정) ÷ 86,400초</td></tr>
-<tr><td>목표 (SLO)</td><td>주문 성공률 99.9%, p95 300ms</td><td>팀에서 정한 글로벌몰 목표</td></tr>
-<tr><td>구축 방식</td><td>구성은 실무와 최대한 가깝게, 사양만 줄이기</td><td>노트북으로 원래 규모는 불가. 대수, 이중화, 망 분리는 실무와 같게</td></tr>
-<tr><td>데이터</td><td>회원 12만처럼 1/100, 상품 수는 그대로</td><td>비례 축소 원칙</td></tr>
-</tbody></table></div>
-<p class="kick" style="margin-top:14px">ISMS-P 기준을 인프라 관점으로 요약하면 아래 다섯 가지에 DR까지입니다</p>
-<ol class="isms"><li>이중화 (회선, 방화벽, L4, 서버, DB, 스토리지)</li><li>망 분리와 구간마다의 방화벽 정책</li><li>접근 통제 (계정별 권한, 접속 기록 보관) + 암호화</li><li>백업, 복구</li><li>모니터링, 로그, 변경 관리, 취약점 관리</li></ol>
+<tr><td>회원, 연매출</td><td>1,200만 명, 2조 원 (가정)</td></tr>
+<tr><td>하루 주문</td><td>약 14만 건 (객단가 4만 원 가정)</td></tr>
+<tr><td>트래픽</td><td>평시 약 65 RPS, 저녁 피크 200~300, 세일 약 1,000 (주문당 요청 40회 가정)</td></tr>
+<tr><td>구축</td><td>구성은 실무와 같게, 사양만 줄임. 데이터는 1/100</td></tr>
+</tbody></table>
+</div>
 </section>
 
 <section id="t1-team">
 <h3 class="sh">팀 구성</h3>
-<p class="kick">4개 팀으로 나눴고, 주, 부 담당은 1월 12일에 확정합니다</p>
-<div class="scroll"><table class="stack">
-<thead><tr><th>팀</th><th>인원</th><th>범위</th><th>보충 항목</th><th>주요 산출물</th><th>주</th><th>부</th></tr></thead>
+<p class="kick">흐름에 맞춰 4개 팀으로 나눴고, 구간마다 주도 팀이 바뀝니다</p>
+<div class="scroll"><table class="stack mini">
+<thead><tr><th>팀</th><th>맡는 일</th><th>주</th><th>부</th></tr></thead>
 <tbody>
-<tr><td>온프렘 인프라</td><td>2</td><td>서울 IDC 국내몰, 글로벌몰 ISMS-P 기준 구축, 가상화, K8s(kubeadm), Harbor, pfSense, VPN, HAProxy+Keepalived, PostgreSQL+Patroni, 망 분리, 백업, 복구</td><td>노트북 간 연결(Tailscale), 대역 설계, Harbor+Trivy 이미지 검사, kt cloud DR 사이트 구성</td><td>온프렘 구성도, 이중화 장애 테스트 결과, 백업, 복구 절차</td><td>이경현, 박진호</td><td>정혜빈, 백승호</td></tr>
-<tr><td>클라우드, 이관</td><td>2</td><td>AWS 미국 리전(VPC, TGW, VPN, EKS+Karpenter, Aurora, ElastiCache, CloudFront), Terraform 모듈, ArgoCD+Argo Rollouts, DMS 무중단 이관, 컷오버, 롤백, 서울과 미국 상품, 재고 동기화</td><td>AWS Transform 평가(TCO, 웨이브), Route 53 가중치 전환, MGN 1~2대 비교, Aurora → kt cloud 복제, GitLab CI</td><td>IaC 저장소, 무중단 이관 런북, 시연 영상, 이관 전후 비교 수치</td><td>양희연, 윤민혁</td><td>이나영, 이경현</td></tr>
-<tr><td>관제, 운영 (SRE)</td><td>1</td><td>OpenTelemetry로 온프렘(Prometheus, Loki)과 AWS(CloudWatch) 통합, SLO, 에러 예산 알림, 통합 운영 대시보드, 게임데이(Chaos Mesh, FIS), 비용 리포트</td><td>역할별 대시보드(경영진, 개발자, 인프라)와 역할별 알림 전달, kt cloud DR 전환 시간 측정</td><td>통합 대시보드, 게임데이 보고서, 포스트모템, 비용 리포트</td><td>정혜빈</td><td>양희연</td></tr>
-<tr><td>보안, AI</td><td>2</td><td>접근 통제(Teleport, IAM Identity Center+SCP), Vault, GuardDuty, Security Hub, WAF, ISMS-P 매핑, 운영 AI(Bedrock+Strands+MCP, Guardrails, 사람 승인), 서비스 챗봇(Dify)</td><td>모델 구성, 토큰 비용, promptfoo 테스트, 민감 데이터용 로컬 AI(Ollama)</td><td>ISMS-P 매핑표, AI 데모, AI 판단 정확도 테스트</td><td>이나영, 백승호</td><td>윤민혁, 박진호</td></tr>
+<tr><td>온프렘 인프라</td><td>서울 IDC 구축, 이중화, 망 분리, 백업과 복구, kt cloud DR 사이트</td><td>이경현, 박진호</td><td>정혜빈, 백승호</td></tr>
+<tr><td>클라우드, 이관</td><td>AWS 미국 리전, Terraform, DMS 무중단 이관, 컷오버와 롤백, 상품과 재고 동기화</td><td>양희연, 윤민혁</td><td>이나영, 이경현</td></tr>
+<tr><td>관제, 운영</td><td>통합 대시보드, SLO와 알림, 장애 훈련, 비용 리포트, DR 전환 시간 측정</td><td>정혜빈</td><td>양희연</td></tr>
+<tr><td>보안, AI</td><td>접근 통제, 보안 점검, 운영 AI, 고객 챗봇</td><td>이나영, 백승호</td><td>윤민혁, 박진호</td></tr>
 </tbody></table></div>
 </section>
 
 <section id="t1-diff">
 <h3 class="sh">비교 측정</h3>
-<p class="kick">마이그레이션 자체보다 <mark>글로벌 운영에 초점</mark>을 두고, 결과를 숫자로 비교합니다</p>
-<div class="cmp5">
-<div><span class="vs">해외몰 이전 전(서울 IDC) vs 후(AWS 미국 리전)</span>미국 고객 기준 p95 응답시간, 프로모션 부하 시 확장 소요 시간</div>
-<div><span class="vs">이전 중</span>컷오버, 롤백 소요 시간, 부하 테스트 요청 성공률, 복제 지연, 정합성 불일치 건수</div>
-<div><span class="vs">온프렘 단일 구성 vs 이중화</span>장애 시 복구 시간</div>
-<div><span class="vs">사람만 대응 vs AI 보조</span>원인 파악, 복구 시간</div>
-<div><span class="vs">최적화 전후</span>자원 사용률, 월 비용</div>
-</div>
-<details class="fold "><summary>포트폴리오에 남길 결과물</summary><div class="fbody"><div class="scroll"><table class="stack">
-<thead><tr><th>결과물</th><th>내용</th><th>닿는 직무 역량</th></tr></thead>
+<div class="scroll"><table class="stack mini">
+<thead><tr><th>비교</th><th>측정값</th></tr></thead>
 <tbody>
-<tr><td>IaC 저장소</td><td>온프렘, AWS를 Terraform 모듈로 구성, PR마다 정책 검사, 비용 표시</td><td>IaC, 변경 관리</td></tr>
-<tr><td>설계 결정 기록 (ADR)</td><td>기술마다 후보, 선택 이유, 포기한 것</td><td>설계 근거 설명</td></tr>
-<tr><td>ISMS-P 매핑표</td><td>통제 항목, 구현한 설정, 증적</td><td>보안, 거버넌스</td></tr>
-<tr><td>무중단 이관 런북 + 시연 영상</td><td>부하 중 전환, 에러율, 복제 지연 그래프, 롤백 절차</td><td>마이그레이션</td></tr>
-<tr><td>장애 훈련(게임데이) 보고서</td><td>회선, DB, 노드 장애 주입, 복구 시간, 포스트모템</td><td>HA/DR, SRE</td></tr>
-<tr><td>통합 대시보드</td><td>온프렘, AWS, AI 지표를 Grafana 한 화면에</td><td>모니터링, 관측성</td></tr>
-<tr><td>비용 리포트</td><td>실제 사용 비용, 사양 조정, 캐시 적용 전후</td><td>FinOps</td></tr>
-<tr><td>AI 운영 데모 + 테스트 결과</td><td>장애 재현, 에이전트 대응 영상, 원인 적중률</td><td>AI Agent 연계 인프라</td></tr>
+<tr><td>해외몰 이전 전(서울 IDC) vs 후(AWS 미국 리전)</td><td>미국 고객 기준 p95 응답시간, 프로모션 부하 시 확장 소요 시간</td></tr>
+<tr><td>이전 중</td><td>컷오버, 롤백 소요 시간, 부하 테스트 요청 성공률, 복제 지연, 정합성 불일치 건수</td></tr>
+<tr><td>온프렘 단일 구성 vs 이중화</td><td>장애 시 복구 시간</td></tr>
+<tr><td>사람만 대응 vs AI 보조</td><td>원인 파악, 복구 시간</td></tr>
+<tr><td>최적화 전후</td><td>자원 사용률, 월 비용</td></tr>
 </tbody></table></div>
-</div></details>
 </section>
 
-<section id="t1-mx">
-<h3 class="sh">구성</h3>
-<p class="kick">영역을 누르면 서울 IDC, AWS, kt cloud에 두는 구성이 나란히 보입니다. 점선 칸은 12/22에 논의한 확장 항목입니다</p>
-<div class="mtabs" role="tablist" id="mtabs"></div>
-<div class="mx" id="mx"></div>
-<p class="mnote" id="mnote"></p>
-</section>
-
-<section id="t1-ai">
-<h3 class="sh">AI 활용</h3>
-<div class="two">
-<div class="aibox"><h4>A. 운영: AI 운영 에이전트</h4><p>서울 IDC와 AWS를 함께 보는 에이전트 하나. 실행은 우리가 만든 도구만, 큰 조치는 승인 후.</p><ol><li><b>하이브리드 장애 원인 분석, 조치</b>: 온프렘(Prometheus, Loki)과 AWS(CloudWatch) 지표를 한 곳에서 관리하고, 원인 구간을 정리해 조치 방법 선택. 권한은 자동 / 승인 후 / 사람만으로 나눠서 관리</li><li><b>비용, 자원 최적화</b>: 사용률과 요금으로 사양 조정 Terraform PR 작성</li><li><b>이관</b>: 전환 중 진행, 멈춤, 롤백 판단에 연결</li></ol></div>
-<div class="aibox"><h4>B. 서비스: 비용 효율 AI 상담 챗봇</h4><p>글로벌몰 고객 상담 챗봇. 질문 유형을 분류해서 답할 수 있는 가장 저렴한 모델로 보냄. 오픈소스 Dify를 온프렘에 먼저 띄우고 이관 때 함께 옮김 (PostgreSQL → Aurora, Redis → ElastiCache, 오브젝트 스토리지 → S3).</p><p>잘 이관됐다는 건 전환하는 동안 챗봇 대화가 안 끊기는지, 이관 뒤 대화 기록과 지식베이스 테이블의 행 수가 같은지로 보여 줌.</p><p><a href="https://heeyeon-yang.github.io/gyeol-beauty-commerce/">챗봇 데모 화면 (더미 데이터)</a></p></div>
-</div>
-</section>
-
-<section id="t1-kt">
-<h3 class="sh">kt cloud 사용 방안</h3>
-<ul class="why">
-<li><b>kt cloud = 서울 IDC의 국내 DR 사이트</b>: IDC 화재, 정전 시 국내몰을 kt cloud로 전환. 국내 회원 데이터를 국내 사업자 안에 두는 구성이고, ISMS-P 재해복구 항목과 연결</li>
-<li><b>Azure = 직원 계정(Entra ID)과 AI 예비 경로</b>: Entra ID 계정으로 AWS, Teleport, Grafana에 SSO 로그인(기본 기능 무료), Bedrock 장애 시 Azure OpenAI로 전환</li>
-</ul>
-</section>
-
-<section id="t1-dia">
-<h3 class="sh">구조도 (가안)</h3>
-
-<p class="kick">연한 파란 영역(글로벌몰 노트북)이 옮길 대상이고, 파란 굵은 선이 글로벌몰 DB가 VPN과 DMS를 거쳐 Aurora로 가는 길임</p>
-<div class="legend" aria-hidden="true">
-<span><i style="background:var(--onp);box-shadow:inset 0 0 0 1.5px var(--onps)"></i>온프렘 서울 IDC</span>
-<span><i style="background:var(--aws);box-shadow:inset 0 0 0 1.5px var(--awss)"></i>AWS 미국</span>
-<span><i style="background:var(--kt);box-shadow:inset 0 0 0 1.5px var(--kts)"></i>kt cloud</span>
-<span><i style="background:var(--bluet)"></i>이관 대상</span>
-<span><i class="l" style="background:var(--blue)"></i>데이터 이관 경로</span>
-</div>
-<figure>
-<div class="dwrap">
-<svg id="dia" viewBox="0 0 1200 790" role="img" aria-label="1안 전체 구조: 온프렘 서울 IDC 노트북 3대 중 글로벌몰 노트북의 앱과 DB가 VPN과 DMS를 거쳐 AWS 미국 리전 EKS와 Aurora로 옮겨지고, Route 53 가중치로 트래픽을 전환하며, kt cloud가 DR과 백업을 맡는 구성">
-<defs>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
-<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="migf" d="M0,0L10,5L0,10z"/></marker>
-</defs>
-
-<!-- customers / DNS -->
-<rect class="box" x="40" y="16" width="180" height="40" rx="6"/><text class="t" x="130" y="41" text-anchor="middle">국내 고객</text>
-<rect class="box" x="940" y="16" width="200" height="40" rx="6"/><text class="t" x="1040" y="41" text-anchor="middle">해외 고객</text>
-<rect class="box" x="900" y="76" width="260" height="40" rx="6"/><text class="t" x="1030" y="101" text-anchor="middle">Route 53, 가중치 10→50→100%</text>
-<line class="ar" x1="1040" y1="56" x2="1040" y2="74" marker-end="url(#a)"/>
-<line class="ar" x1="130" y1="56" x2="130" y2="190" marker-end="url(#a)"/>
-<path class="ar" d="M900,96H540V190" marker-end="url(#a)"/>
-<text class="s" x="720" y="88" text-anchor="middle">전환 전 비율만큼 온프렘으로</text>
-<line class="ar" x1="1072" y1="116" x2="1072" y2="188" marker-end="url(#a)"/>
-<text class="s" x="1080" y="166">AWS 비율</text>
-
-<!-- ON-PREM -->
-<rect class="site z1" x="20" y="150" width="560" height="620" rx="10"/>
-<text class="h" x="160" y="176">온프렘, 서울 IDC (팀원 노트북 3대, VMware)</text>
-
-<rect class="lap" x="40" y="192" width="520" height="200" rx="8"/>
-<text class="t" x="56" y="214">공통 노트북, IDC 코어 (10.5.0.0/16)</text>
-<rect class="box" x="56" y="228" width="150" height="44" rx="5"/><text class="t" x="66" y="246">pfSense ×2</text><text class="s" x="66" y="263">방화벽, VIP</text>
-<rect class="box" x="220" y="228" width="170" height="44" rx="5"/><text class="t" x="230" y="246">HAProxy ×2</text><text class="s" x="230" y="263">L4, Keepalived VIP</text>
-<rect class="box" x="404" y="228" width="140" height="44" rx="5"/><text class="t" x="414" y="246">Teleport, Vault</text><text class="s" x="414" y="263">접근 통제, 비밀값</text>
-<rect class="box" x="56" y="284" width="240" height="48" rx="5"/><text class="t" x="66" y="303">모니터링</text><text class="s" x="66" y="321">Prometheus, Grafana, Loki, OTel</text>
-<rect class="box" x="310" y="284" width="234" height="48" rx="5"/><text class="t" x="320" y="303">Harbor + Trivy</text><text class="s" x="320" y="321">이미지 저장소, 취약점 검사</text>
-<text class="s" x="56" y="370">노트북 간 Tailscale 연결, 모든 트래픽은 공통 노트북 pfSense 경유</text>
-
-<rect class="lap" x="40" y="420" width="240" height="330" rx="8"/>
-<text class="t" x="56" y="446">국내몰 노트북</text><text class="s" x="56" y="464">10.10.0.0/16, 계속 서울 운영</text>
-<rect class="box" x="56" y="480" width="208" height="48" rx="5"/><text class="t" x="66" y="499">k8s 노드 3대</text><text class="s" x="66" y="517">제어부, 작업 겸용, Cilium</text>
-<rect class="box" x="56" y="538" width="208" height="48" rx="5"/><text class="t" x="66" y="557">쇼핑몰 앱, Argo CD</text><text class="s" x="66" y="575">프론트, 상품, 주문 API</text>
-<rect class="box" x="56" y="596" width="208" height="48" rx="5"/><text class="t" x="66" y="615">PostgreSQL + Patroni</text><text class="s" x="66" y="633">리더 1, 복제 2, 상품, 재고 원본</text>
-<text class="s" x="56" y="668">상품, 재고는 글로벌몰 DB로 복제</text>
-<line class="ar" x1="264" y1="620" x2="334" y2="620" marker-end="url(#a)"/>
-
-<rect class="hib" x="320" y="420" width="240" height="330" rx="8"/>
-<rect class="lap" x="320" y="420" width="240" height="330" rx="8"/>
-<text class="t" x="336" y="446">글로벌몰 노트북, 이관 대상</text><text class="s" x="336" y="464">10.20.0.0/16, AWS 미국으로 이전</text>
-<rect class="box" x="336" y="480" width="208" height="48" rx="5"/><text class="t" x="346" y="499">k8s 노드 3대</text><text class="s" x="346" y="517">이관 후 EKS로 재배포</text>
-<rect class="box" x="336" y="538" width="208" height="48" rx="5"/><text class="t" x="346" y="557">글로벌몰 앱, Argo Rollouts</text><text class="s" x="346" y="575">프론트, 상품, 주문, 결제 API</text>
-<rect class="box" x="336" y="596" width="208" height="48" rx="5"/><text class="t" x="346" y="615">PostgreSQL + Patroni</text><text class="s" x="346" y="633">주문, 해외 회원, DMS 원본</text>
-<rect class="box" x="336" y="654" width="208" height="48" rx="5"/><text class="t" x="346" y="673">Dify 챗봇 VM</text><text class="s" x="346" y="691">모델은 Bedrock 호출</text>
-<text class="s" x="336" y="730">이관 후 이 노트북 종료 = 서울 정리</text>
-
-<!-- VPN -->
-<path class="ar" d="M562,250H600V210H638" marker-start="url(#a)" marker-end="url(#a)"/>
-<text class="s" x="600" y="200" text-anchor="middle">VPN</text>
-<!-- DMS migration -->
-<path class="mig" d="M544,620H600V544H636" marker-end="url(#am)"/>
-<text class="migt" x="612" y="582" text-anchor="middle" transform="rotate(-90 612 582)">데이터 이관</text>
-
-<!-- AWS -->
-<rect class="site z2" x="620" y="150" width="560" height="440" rx="10"/>
-<text class="h" x="640" y="176">AWS 미국 리전, VPC 10.30.0.0/16, 멀티 AZ</text>
-<rect class="box" x="640" y="190" width="200" height="40" rx="5"/><text class="t" x="740" y="215" text-anchor="middle">Transit GW + S2S VPN</text>
-<rect class="box" x="856" y="190" width="110" height="40" rx="5"/><text class="t" x="911" y="215" text-anchor="middle">ALB</text>
-<rect class="box" x="982" y="190" width="180" height="40" rx="5"/><text class="t" x="1072" y="215" text-anchor="middle">CloudFront + WAF</text>
-<line class="ar" x1="982" y1="210" x2="968" y2="210" marker-end="url(#a)"/>
-<line class="ar" x1="911" y1="230" x2="911" y2="280" marker-end="url(#a)"/>
-
-<rect class="lap" x="640" y="250" width="330" height="186" rx="8"/>
-<text class="t" x="656" y="270">EKS, 프라이빗 서브넷</text>
-<rect class="box" x="656" y="282" width="298" height="38" rx="5"/><text class="t" x="666" y="306">글로벌몰 앱 (Saleor 후보)</text>
-<rect class="box" x="656" y="328" width="298" height="38" rx="5"/><text class="t" x="666" y="352">Dify 챗봇, 온프렘에서 이전</text>
-<rect class="box" x="656" y="374" width="298" height="38" rx="5"/><text class="t" x="666" y="398">운영 AI 에이전트, Strands + MCP</text>
-<text class="s" x="656" y="428">Argo CD, Argo Rollouts, OTel 수집기</text>
-<line class="ar" x1="954" y1="347" x2="984" y2="347" marker-end="url(#a)"/>
-<line class="ar" x1="954" y1="393" x2="984" y2="393" marker-end="url(#a)"/>
-
-<rect class="box" x="986" y="250" width="176" height="186" rx="6"/>
-<text class="t" x="998" y="272">Bedrock</text><text class="s" x="998" y="290">VPC 엔드포인트</text>
-<text class="s" x="998" y="318">Sonnet 5, 판단</text>
-<text class="s" x="998" y="340">Haiku 5.5, 요약, 분류</text>
-<text class="s" x="998" y="362">Titan V2, 임베딩</text>
-<text class="s" x="998" y="390">Guardrails</text>
-<text class="s" x="998" y="408">개인정보 마스킹</text>
-
-<rect class="box" x="640" y="452" width="200" height="48" rx="5"/><text class="t" x="650" y="471">Aurora PostgreSQL</text><text class="s" x="650" y="489">Writer + Reader, 멀티 AZ</text>
-<rect class="box" x="852" y="452" width="140" height="48" rx="5"/><text class="t" x="862" y="471">ElastiCache</text><text class="s" x="862" y="489">Redis, 세션, 큐</text>
-<rect class="box" x="1004" y="452" width="158" height="48" rx="5"/><text class="t" x="1014" y="471">S3</text><text class="s" x="1014" y="489">Dify 파일, 백업</text>
-<line class="ar" x1="740" y1="436" x2="740" y2="450" marker-end="url(#a)"/>
-
-<rect class="box" x="640" y="516" width="200" height="56" rx="5" style="stroke:var(--blue);stroke-width:2"/><text class="t" x="650" y="538">DMS</text><text class="s" x="650" y="558">전체 적재 + CDC → Aurora</text>
-<line class="mig" x1="740" y1="516" x2="740" y2="505" marker-end="url(#am)"/>
-<rect class="box" x="852" y="516" width="140" height="56" rx="5"/><text class="t" x="862" y="538">AWS Transform</text><text class="s" x="862" y="558">평가, TCO, 웨이브</text>
-<rect class="box" x="1004" y="516" width="158" height="56" rx="5"/><text class="t" x="1014" y="538">MGN</text><text class="s" x="1014" y="558">VM 1~2대 Rehost</text>
-
-<!-- kt cloud -->
-<line class="ar" x1="1083" y1="590" x2="1083" y2="670" marker-end="url(#a)"/>
-<text class="s" x="1075" y="615" text-anchor="end">복제, 백업 (방식 확인 필요)</text>
-<rect class="site z3" x="620" y="630" width="560" height="140" rx="10"/>
-<text class="h" x="640" y="656">kt cloud, DR 웜 스탠바이 + 백업</text>
-<text class="s" x="640" y="745">선택: Bedrock 장애 시 예비 소형 모델로 전환 (LiteLLM)</text>
-<rect class="box" x="640" y="672" width="170" height="48" rx="5"/><text class="t" x="650" y="691">k8s 최소 노드</text><text class="s" x="650" y="709">평소 축소, 장애 시 확장</text>
-<rect class="box" x="822" y="672" width="170" height="48" rx="5"/><text class="t" x="832" y="691">PostgreSQL 복제본</text><text class="s" x="832" y="709">10.40.0.0/16</text>
-<rect class="box" x="1004" y="672" width="158" height="48" rx="5"/><text class="t" x="1014" y="691">백업 보관</text><text class="s" x="1014" y="709">오브젝트 스토리지</text>
-</svg>
-
-</div>
-<figcaption>무중단 이전 단계 기준 구성. 이관이 끝나면 Route 53 가중치를 100% AWS로 돌리고 글로벌몰 노트북을 종료함. 좁은 화면에서는 그림을 옆으로 밀어서 볼 수 있음.</figcaption>
-</figure>
-</section>
-
-<section id="t1-pros">
-<h3 class="sh">장점과 한계</h3>
-
+<section id="t1-more">
+<details class="fold "><summary>장점과 한계</summary><div class="fbody">
 <div class="pc">
 <div class="pcol">
 <h3>장점</h3>
@@ -641,12 +355,7 @@ ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
 <li><b>AWS 상시 비용</b>EKS, Aurora, DMS는 켜 둔 시간만큼 과금돼서, 밤에는 꺼 두는 식으로 운영해야 함</li>
 </ul>
 </div>
-</div>
-</section>
-
-<section id="t1-more">
-<h3 class="sh">상세 자료</h3>
-<details class="fold "><summary>구역별 구성과 근거</summary><div class="fbody"><h2>구역별 구성과 근거</h2>
+</div></div></details><details class="fold "><summary>구역별 구성과 근거</summary><div class="fbody"><h2>구역별 구성과 근거</h2>
 <p class="kick">구조도의 각 구역에 무엇을 두었고 왜 그렇게 두었는지</p>
 <div class="scroll">
 <table class="stack">
@@ -715,14 +424,7 @@ ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
 </table>
 </div>
 </div>
-<p class="note">PC 부담 줄이는 방법: Dify, Harbor, 모니터링을 클라우드로 옮기면 VM 합계 약 48GB → 35GB. 구조도에는 원안(온프렘 배치)으로 표시함.</p></div></details><details class="fold "><summary>구조도에 적용한 기준 가정</summary><div class="fbody"><h2>구조도에 적용한 기준 가정</h2>
-<ul class="plain">
-<li>온프렘은 노트북 3대를 국내몰, 글로벌몰, 공통으로 한 대씩 나눈 구성(VM 합계 48GB). kt cloud를 온프렘으로 가정하는 방식은 대안으로 남김</li>
-<li>AWS 리전은 "미국"까지만 표시, 구체 리전 미정</li>
-<li>쇼핑몰 앱은 Saleor 후보로 표시(미확정)</li>
-<li>주문 데이터는 글로벌몰 DB에 보관하다 Aurora로 이관하는 것으로 표시</li>
-<li>운영 AI는 "추천 + 사람 승인 후 조치"까지로 표시</li>
-</ul></div></details><details class="fold "><summary>찾아본 결과</summary><div class="fbody"><h2>찾아본 결과</h2>
+<p class="note">PC 부담 줄이는 방법: Dify, Harbor, 모니터링을 클라우드로 옮기면 VM 합계 약 48GB → 35GB. 구조도에는 원안(온프렘 배치)으로 표시함.</p></div></details><details class="fold "><summary>찾아본 결과</summary><div class="fbody"><h2>찾아본 결과</h2>
 <p class="kick">구조도를 그리며 생긴 의문을 공식 자료로 확인한 것</p>
 <div class="scroll">
 <table class="stack">
@@ -733,7 +435,7 @@ ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
 <tr><td>kt cloud 쿠폰 적용 상품</td><td>공개 자료와 공유 드라이브에서 찾지 못함. 과정 운영진 공지로 확인 필요(GPU, VPN, 오브젝트 스토리지, 공인 IP 포함 여부, 만료일)</td><td>미확인</td></tr>
 </tbody>
 </table>
-</div></div></details><details class="fold "><summary>기술 구성 한눈에</summary><div class="fbody"><h2>기술 구성 한눈에</h2>
+</div></div></details><details class="fold "><summary>기술 구성</summary><div class="fbody"><h2>기술 구성 한눈에</h2>
 <p class="kick">범주별로 어떤 도구를 어디에, 무엇에 쓰는지 정리함</p>
 <div class="stackgrid">
 <div class="cat"><h3>네트워크와 보안</h3><p class="why">망 분리, 접근 통제, 두 환경 연결</p><dl>
@@ -789,7 +491,7 @@ ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
 </details>
 
 <details class="topic t2" id="t2">
-<summary><div><span class="tg">주제 2, 함께 검토</span><h2>실측 사이징 자동화 플랫폼</h2><p>계산한 견적이 아니라 실측으로 검증된 사양을 돌려주는 플랫폼</p></div><span class="op"></span></summary>
+<summary><div><span class="tg">주제 2</span><h2>실측 사이징 자동화 플랫폼</h2></div><span class="op"></span></summary>
 <div class="tin">
 <section>
 <p class="quote">"계산한 견적이 아니라, 실측으로 검증된 사양을 돌려준다."</p>
@@ -800,8 +502,9 @@ ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
 <div><b>kt cloud</b>합격 사양을 한 번 띄워 국내 클라우드 기준 성능과 실측 비용 확인. 플랫폼 state와 실행 기록 백업, 장애 시 복구 거점</div>
 </div>
 <p class="small"><b>요청자가 받는 결과</b>: 실측으로 검증된 사양(tfvars), 환경별 비용 비교 리포트, 같은 환경을 다시 만드는 IaC 코드. 측정에 쓴 자원은 즉시 자동 삭제</p>
-<div class="t2note"><b>정하지 않은 점: 요청 입력 방식</b>원안은 자연어로 요청을 받고 AI가 명세로 바꾸는 방식이고, 위 범위는 AI 없이 YAML 요청서와 Git PR로 받는 방식입니다. 어느 쪽으로 갈지는 아래 2안 여쭐 점 1번으로 남겼습니다</div>
+<div class="t2note"><b>정하지 않은 점: 요청 입력 방식</b>원안은 자연어로 요청을 받고 AI가 명세로 바꾸는 방식이고, 위 범위는 AI 없이 YAML 요청서와 Git PR로 받는 방식입니다</div>
 </section>
+<section id="t2-ask"><h3 class="sh">2안 여쭐 점</h3><details class="qd"><summary><span class="qn">1</span><span class="qt">요청을 자연어로 받고 AI가 명세로 바꾸는 방식이 <mark>인프라 과제치고 개발 비중이 커 보이는지</mark>, YAML 요청서를 Git PR로 받는 방식으로 단순화하는 편이 나은지 궁금합니다</span></summary><div class="qb"><p>원안은 자연어 주문과 AI 명세 변환이었고, 인프라 과제로 좁힌 안은 YAML 요청서와 PR 승인입니다. 아직 어느 쪽으로 갈지 정하지 않았습니다.</p><p class="qref">관련: 주제 2의 원안에서 바꾼 점</p></div></details><details class="qd"><summary><span class="qn">2</span><span class="qt">노트북 온프렘에서 찾은 합격 사양을 클라우드로 옮길 때 <mark>같은 벤치마크로 환산 기준을 둘지</mark>, 온프렘은 어느 계층이 먼저 막히는지 찾는 용도로 좁힐지 궁금합니다</span></summary><div class="qb"><p>노트북과 클라우드는 CPU, 디스크 성능이 달라서 온프렘 합격 사양이 그대로 맞지 않을 수 있습니다.</p></div></details><details class="qd"><summary><span class="qn">3</span><span class="qt"><mark>합격 기준과 부하 모델</mark>을 어떻게 정해야 측정 결과를 믿을 수 있을지 궁금합니다</span></summary><div class="qb"><p>"목표 RPS에서 p95 응답시간과 오류율"처럼 합격선을 정하고, 워밍업, 단계적 증가, 반복 횟수, 부하 발생기 위치를 어떻게 정할지 고민하고 있습니다.</p></div></details><details class="qd"><summary><span class="qn">4</span><span class="qt">AWS와 kt cloud 비용을 공정하게 비교하려면 <mark>어떤 항목까지 묶어야 하는지</mark> 궁금합니다</span></summary><div class="qb"><p>인스턴스 요금 외에 로드밸런서, 스토리지, 데이터 전송, 공인 IP까지 같은 항목으로 묶어야 하는지 궁금합니다.</p></div></details><details class="qd"><summary><span class="qn">5</span><span class="qt">평가 기준에 AI 활용 항목이 있는데, <mark>AI를 뺀 2안에 병목 원인을 설명하는 리포트 정도라도 넣는 편이 나은지</mark> 궁금합니다</span></summary><div class="qb"><p>2안은 웹 화면, 자연어 주문, AI 분석 없이 인프라 파이프라인으로만 만드는 범위로 좁혀 두었습니다.</p></div></details><details class="qd"><summary><span class="qn">6</span><span class="qt">2안 범위도 <mark>3월 17일 최종 제출까지 7명</mark>이 하기에 적절한지 궁금합니다</span></summary><div class="qb"><p>플랫폼 본체 상시 운영, 세 환경 실측, 비용 비교 리포트까지가 범위입니다.</p></div></details></section>
 <section class="band"><h2>해결하려는 문제</h2>
 <p class="kick">신규 서비스의 인프라 사양을 정할 때 생기는 두 가지 문제에서 출발함</p>
 <div class="story">
@@ -1030,87 +733,25 @@ ol.isms{margin:0;padding-left:22px;font-size:16px;display:grid;gap:4px}
 <dt>비용 상한</dt><dd>건당 상한 초과 시 중단 후 보고. 누적 테스트 비용이 임계치를 넘으면 신규 요청 차단</dd>
 </dl></div>
 </div></section>
-<section id="t2-ask"><h3 class="sh">2안 여쭐 점</h3><div id="qs2"><details class="qd" data-g="p2"><summary><span class="qn">1</span><span class="qg">2안</span><span class="qt">요청을 자연어로 받고 AI가 명세로 바꾸는 방식이 <mark>인프라 과제치고 개발 비중이 커 보이는지</mark>, YAML 요청서를 Git PR로 받는 방식으로 단순화하는 편이 나은지 궁금합니다</span></summary><div class="qb"><p>원안은 자연어 주문과 AI 명세 변환이었고, 인프라 과제로 좁힌 안은 YAML 요청서와 PR 승인입니다. 아직 어느 쪽으로 갈지 정하지 않았습니다.</p><p class="qref">관련: 주제 2의 원안에서 바꾼 점</p></div></details><details class="qd" data-g="p2"><summary><span class="qn">2</span><span class="qg">2안</span><span class="qt">노트북 온프렘에서 찾은 합격 사양을 클라우드로 옮길 때 <mark>같은 벤치마크로 환산 기준을 둘지</mark>, 온프렘은 어느 계층이 먼저 막히는지 찾는 용도로 좁힐지 궁금합니다</span></summary><div class="qb"><p>노트북과 클라우드는 CPU, 디스크 성능이 달라서 온프렘 합격 사양이 그대로 맞지 않을 수 있습니다.</p></div></details><details class="qd" data-g="p2"><summary><span class="qn">3</span><span class="qg">2안</span><span class="qt"><mark>합격 기준과 부하 모델</mark>을 어떻게 정해야 측정 결과를 믿을 수 있을지 궁금합니다</span></summary><div class="qb"><p>"목표 RPS에서 p95 응답시간과 오류율"처럼 합격선을 정하고, 워밍업, 단계적 증가, 반복 횟수, 부하 발생기 위치를 어떻게 정할지 고민하고 있습니다.</p></div></details><details class="qd" data-g="p2"><summary><span class="qn">4</span><span class="qg">2안</span><span class="qt">AWS와 kt cloud 비용을 공정하게 비교하려면 <mark>어떤 항목까지 묶어야 하는지</mark> 궁금합니다</span></summary><div class="qb"><p>인스턴스 요금 외에 로드밸런서, 스토리지, 데이터 전송, 공인 IP까지 같은 항목으로 묶어야 하는지 궁금합니다.</p></div></details><details class="qd" data-g="p2"><summary><span class="qn">5</span><span class="qg">2안</span><span class="qt">평가 기준에 AI 활용 항목이 있는데, <mark>AI를 뺀 2안에 병목 원인을 설명하는 리포트 정도라도 넣는 편이 나은지</mark> 궁금합니다</span></summary><div class="qb"><p>2안은 웹 화면, 자연어 주문, AI 분석 없이 인프라 파이프라인으로만 만드는 범위로 좁혀 두었습니다.</p></div></details><details class="qd" data-g="p2"><summary><span class="qn">6</span><span class="qg">2안</span><span class="qt">2안 범위도 <mark>3월 17일 최종 제출까지 7명</mark>이 하기에 적절한지 궁금합니다</span></summary><div class="qb"><p>플랫폼 본체 상시 운영, 세 환경 실측, 비용 비교 리포트까지가 범위입니다.</p></div></details></div></section>
 </div>
 </details>
 
 <section class="band" id="others">
 <h2>팀에서 함께 논의한 다른 후보</h2>
-<p class="kick">인프라 과제로 더 적합해 보이는 방향이 있으면 말씀 부탁드립니다 (여쭐 점 3번)</p>
 <div class="cands" id="cands"></div>
 </section>
 
-<p class="meta">2026-12-22 정리. 구간별 기간과 구간별 팀 칸은 가안이고, 역할 주, 부는 1월 12일에 확정합니다</p>
 </main>
-
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-// 질문 묶음
-const qbtn=$$('.qtools button[data-f]');
-qbtn.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;
-  qbtn.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  $$('#qs .qd').forEach(d=>d.hidden=!(f==='all'||d.dataset.g===f));}));
-$('#qall').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';
-  e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'모두 접기':'모두 펼치기';
-  $$('#qs .qd').forEach(d=>{if(!d.hidden)d.open=on});});
-
-// 앵커로 이동하면 해당 주제 펼치기
-function openFor(id){const el=id&&document.getElementById(id);if(!el)return;const d=el.closest('details.topic')||(el.matches('details.topic')?el:null);if(d)d.open=true;}
+function openFor(id){const el=id&&document.getElementById(id);if(!el)return;const d=el.matches('details.topic')?el:el.closest('details.topic');if(d)d.open=true;}
 addEventListener('hashchange',()=>openFor(location.hash.slice(1)));
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openFor(a.getAttribute('href').slice(1))));
 openFor(location.hash.slice(1));
-
-// 구간
-const pb=$$('.phs button');
-const setP=n=>{pb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==n));$$('.phd [data-ph]').forEach(d=>d.hidden=d.dataset.ph!=n);};
-pb.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p)));
-setP(1);
-
-// 구성 표
-const MX=[
- {k:'ha',t:'고가용성',n:'한 대가 꺼져도 서비스가 이어지게',z:[
-  [['pfSense 2대','방화벽, VIP로 이중화'],['HAProxy+Keepalived 2대','L4 분배, VIP로 이중화'],['k8s 노드 3대씩','국내몰, 글로벌몰 전용 클러스터. 1대가 꺼져도 과반 유지'],['PostgreSQL+Patroni','리더 1, 복제 2, 장애 시 자동 전환']],
-  [['멀티 AZ','EKS, Aurora, ElastiCache를 가용 영역 2개에'],['EKS+Karpenter','필요한 만큼 노드를 띄움'],['Aurora Writer+Reader','다른 AZ에 복제본'],['CloudFront','해외 고객 진입, 캐시'],['SQS, KEDA, Karpenter Spot','세일 때 주문을 큐에 쌓고 큐 길이로 파드와 노드를 늘림',1]],
-  [['DR 웜 스탠바이','k8s 최소 노드, DB 복제본. 평소 축소, 장애 시 확장']]]},
- {k:'net',t:'망 분리와 보안',n:'구간마다 통신을 막고 공격과 이상 행위를 잡음',z:[
-  [['구역별 대역','외부, DMZ, 관리, 플랫폼, 몰별 노드와 DB 복제 대역'],['pfSense 방화벽 정책','모든 트래픽이 공통 노트북 pfSense 경유'],['Cilium','k8s 서비스 단위 통신 정책'],['Harbor+Trivy','이미지 저장, 취약점 검사']],
-  [['프라이빗 서브넷','EKS, Aurora는 사설망에'],['CloudFront+WAF','웹 공격 차단'],['VPC 엔드포인트','Bedrock을 사설 경로로만 호출'],['CloudTrail, GuardDuty, Security Hub, Config','감사 로그, 위협 탐지, 보안 설정 점검'],['KMS, EKS Pod Identity','암호화 키, 파드별 권한',1]],
-  [['전용 대역','10.40.0.0/16, 다른 구역과 겹치지 않게']]]},
- {k:'acc',t:'접근 통제',n:'누가 언제 무엇에 접속했는지 남김',z:[
-  [['Teleport','서버 접속 기록, 세션 녹화'],['Vault','DB 비밀번호를 코드에 두지 않고 자동 발급, 교체']],
-  [['IAM Identity Center+SCP','계정 권한을 중앙에서 통제'],['Systems Manager','배스천과 SSH 키 없이 접속, 패치']],
-  []]},
- {k:'dr',t:'백업과 DR',n:'데이터를 다른 곳에 두고, 전환 시간을 잼',z:[
-  [['백업, 복구 절차','온프렘 인프라팀 산출물'],['상품, 재고 원본','이관 후에도 서울이 원본']],
-  [['AWS Backup','백업 정책 통합 관리'],['S3','Dify 파일, 백업']],
-  [['DR 웜 스탠바이','장애 시 확장해 전환, 장애 훈련으로 전환 시간 측정'],['백업 분리 보관','오브젝트 스토리지'],['예비 소형 모델 (선택)','Bedrock 장애 시 LiteLLM으로 전환']]]},
- {k:'mon',t:'모니터링과 장애 대응',n:'두 환경을 한 화면에서 보고, 장애를 일부러 내서 확인',z:[
-  [['Prometheus, Grafana, Loki, Alertmanager','온프렘 지표, 대시보드, 로그, 알림'],['OpenTelemetry','온프렘과 AWS 지표, 로그, 트레이스를 한 규격으로'],['Chaos Mesh','장애 주입 (장애 훈련)']],
-  [['CloudWatch','AWS 지표와 알림'],['FIS','AZ, 노드 장애 주입'],['Cost Anomaly Detection','비용 급증 감지'],['CloudWatch Synthetics','1분마다 상품 조회, 장바구니, 주문 흐름을 돌며 응답과 실패를 잼',1]],
-  [['로그 장기 보관','모니터링 담당이 검토 중',1]]],
-  x:'공통: SLO와 에러 예산 알림, 역할별(경영진, 개발자, 인프라) 대시보드와 알림, Slack 알림'},
- {k:'dep',t:'배포와 이관',n:'코드로 만들고, 점진적으로 바꾸고, 되돌릴 수 있게',z:[
-  [['Argo CD','온프렘과 AWS를 하나의 Git 저장소로 배포'],['VMware, kubeadm','노트북 위 가상화와 k8s']],
-  [['Terraform','VPC, VPN, TGW, EKS, Aurora, DMS, Bedrock 가드레일'],['Argo Rollouts','글로벌몰 점진 배포, 자동 롤백'],['AWS Transform','서버 목록, TCO, 웨이브 계획'],['DMS','DB 전체 적재 + CDC'],['MGN','컨테이너로 바꾸지 않는 VM 1~2대'],['Route 53 가중치','10%, 50%, 100% 전환']],
-  []]},
- {k:'ai',t:'AI',n:'고객 챗봇과 운영 AI, 모델 호출은 사설 경로로만',z:[
-  [['Dify (구축은 온프렘 먼저)','고객 챗봇, 지식베이스. 이관까지 시연']],
-  [['Bedrock','판단은 고급 모델, 요약과 분류는 저가 모델'],['Bedrock Guardrails','개인정보 노출, 금지 주제 차단'],['Strands Agents+MCP','운영 AI 에이전트'],['promptfoo','배포 전 챗봇 답변 시험']],
-  [['예비 소형 모델 (선택)','Bedrock 장애 시 전환']]]}
-];
-const Z=['온프렘 서울 IDC','AWS 미국','kt cloud'];
-function drawMx(k){const m=MX.find(x=>x.k===k);
-  $$('#mtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
-  $('#mx').innerHTML=m.z.map((items,i)=>`<div class="z${i+1}"><h4>${Z[i]}</h4>${items.length?'<ul>'+items.map(it=>`<li class="${it[2]?'ext':''}"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></li>`).join('')+'</ul>':'<p class="none">해당 없음</p>'}</div>`).join('');
-  $('#mnote').textContent=m.n+(m.x?'. '+m.x:'');}
-$('#mtabs').innerHTML=MX.map(m=>`<button role="tab" type="button" data-k="${m.k}">${esc(m.t)}</button>`).join('');
-$$('#mtabs button').forEach(b=>b.addEventListener('click',()=>drawMx(b.dataset.k)));
-drawMx('ha');
-
-// 다른 후보
+$$('.slot img').forEach(img=>{const ok=()=>img.closest('.slot').classList.add('has');
+  if(img.complete&&img.naturalWidth>0)ok();else img.addEventListener('load',ok);});
 const C=[
  ['사내 LLM 서빙 플랫폼과 GPU 비용 최적화','희연','사내 데이터를 외부로 보낼 수 없는 회사가 오픈소스 LLM을 쿠버네티스에 올려, 응답 속도 기준을 지키면서 GPU 자동 확장, 캐싱, 저가 인스턴스로 비용을 줄임. Bedrock 같은 관리형 서비스와 비교해 어느 사용량부터 자체 운영이 유리한지 근거를 남김'],
  ['AWS와 kt cloud 멀티클라우드 Active-Active','나영','같은 쇼핑몰을 두 클라우드에 동시에 띄워 트래픽을 나누고, 한쪽이 멈추면 Route 53 헬스체크로 2분 안에 남은 쪽으로 넘김. DB 쓰기는 한쪽에만 두고, Argo CD로 한 번 배포하면 두 클러스터에 같이 반영. 전환 시간과 오류율 측정'],
