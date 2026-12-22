@@ -45,4 +45,4 @@ node scripts/gen-data.mjs   # 더미 데이터 재생성
 npm run db:build     # data/raw CSV + src/data → data/gyeol.db (SQLite)
 npm run db:check     # 정합성 검사
 ```
-원본 CSV는 저장소에 없으며, 넣는 방법과 주의할 점은 [data/README.md](data/README.md) 참고. 화면은 기존처럼 `src/data`의 더미 데이터를 사용.
+CSV는 `data/raw`에 있음. 데이터 설명과 주의할 점은 [data/README.md](data/README.md) 참고. 화면은 기존처럼 `src/data`의 더미 데이터를 사용.

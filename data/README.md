@@ -1,6 +1,6 @@
 # 데이터
 
-원본 CSV와 DB 파일은 저장소에 올리지 않습니다(리뷰 작성자 정보, 재배포 조건 미확인). 팀 내부에서 받아 아래 위치에 넣어 주세요.
+CSV는 저장소에 들어 있고, DB 파일은 아래 명령으로 만듭니다. Sephora 상품·리뷰로 보이는 데이터이며 출처와 재배포 조건은 확인하지 못했습니다.
 
 ```
 data/raw/product_info_ko.csv   상품 8,494개
@@ -20,5 +20,5 @@ npm run db:check   # 정합성 검사
 - `<컬럼>`은 원문, `<컬럼>_ko`는 번역문입니다. 받은 CSV는 번역문이 원문을 덮어쓴 상태라, 번역된 값의 원문은 NULL입니다.
 - 한글이 있으면 번역문, 없으면 원문으로 분류합니다. 리뷰 번역 여부는 `is_translated`로 구분합니다.
 - `source_rating`, `source_review_count`는 원본 사이트의 집계값이라 `reviews`를 집계한 값과 다릅니다.
-- `author_id`는 DB에 넣지 않고 임의 번호 `reviewer_no`로 바꿨습니다.
+- 리뷰 CSV의 `author_id`는 원래 작성자 ID가 아니라 임의 번호입니다. DB에서는 `reviewer_no`로 다시 매깁니다.
 - `source = 'shop'`인 상품과 회원, 주문은 `src/data`의 더미 데이터입니다.

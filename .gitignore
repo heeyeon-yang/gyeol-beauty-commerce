@@ -40,6 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# data: 원본 CSV와 생성된 DB는 올리지 않음 (data/README.md 참고)
-/data/raw/
+# data: 생성된 DB는 올리지 않음 (npm run db:build로 생성)
 /data/*.db*
