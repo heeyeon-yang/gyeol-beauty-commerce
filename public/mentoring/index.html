@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2팀 멘토링 자료</title>
-<meta name="claude:search" content="kt cloud 실무 통합 프로젝트 2팀의 1차 전문가 멘토링 자료. 맨 위에 진행 상황과 두 주제 소개, 멘토님께 여쭐 질문, 주제 1 하이브리드 클라우드 기반 무중단 이관 프로젝트(온프렘 구축, 마이그레이션, 글로벌 하이브리드 운영과 AIOps, FinOps)와 주제 2 실측 사이징 자동화 플랫폼을 펼쳐 보는 문서형 페이지.">
+<title>2팀 1차 멘토링</title>
+<meta name="description" content="2팀 1차 멘토링 자료. 하이브리드 클라우드 기반 무중단 이관 프로젝트">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-
 :root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#0f1216);--card:light-dark(#ffffff,#1a1e24);--ink:light-dark(#191f28,#e9edf1);--sub:light-dark(#6b7684,#9aa4b0);--line:light-dark(#e5e8eb,#2b313a);--bline:light-dark(#c9d0d8,#3d4550);--soft:light-dark(#f4f6f8,#21262e);--blue:light-dark(#3182f6,#5c9dff);--bluet:light-dark(#e8f3ff,#1b2a40);--onp:light-dark(#eef2f8,#19212c);--onps:light-dark(#8193ad,#617390);--aws:light-dark(#fff6e8,#2a2215);--awss:light-dark(#f2a33a,#c98a2a);--kt:light-dark(#ffeff1,#2c1b1f);--kts:light-dark(#ee6b76,#d0545f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -129,541 +128,158 @@ ol.q .ref{display:block;color:var(--sub);font-size:14px;margin-top:6px}
 @media(max-width:560px){.cmp.c4{grid-template-columns:1fr}}
 .cmp .card.us{background:var(--bluet);box-shadow:inset 0 0 0 2px var(--blue)}
 .cmp .card .k{color:var(--sub);font-size:13.5px;display:block}
-ol.q{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:q}
-ol.q li{background:var(--soft);border-radius:14px;padding:14px 18px 14px 52px;position:relative;font-size:15px;counter-increment:q}
 ol.q li::before{content:counter(q);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--card);color:var(--blue);font-weight:700;font-size:13px;display:grid;place-items:center}
 ol.q b{display:block;font-size:16px}
-
-/* v4 */
-:root{--sub:light-dark(#4e5968,#b8c0ca);--mark:light-dark(#fff1a8,#5a4a00);--org:light-dark(#fff4e8,#2e2213);--orgs:light-dark(#e8590c,#ffa94d)}
-body{font-size:16.5px}
-p,li,td{text-wrap:pretty}
-h1,h2,h3,b{text-wrap:balance}
-.sum,.kick,.lead2{max-width:none}
-.kick{color:var(--ink);font-size:15.5px}
-mark{background:linear-gradient(transparent 45%,var(--mark) 45%);color:inherit;padding:0 1px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.prog p{margin:0;font-size:18px}
-.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-@media(max-width:760px){.topics{grid-template-columns:1fr}}
-.topics a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:16px;padding:18px 20px;font-size:15.5px;border:2px solid transparent}
-.topics a.on{background:var(--bluet);border-color:var(--blue)}
-.topics a:hover{border-color:var(--blue)}
-.topics .st{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blue);color:#fff}
-.topics .st.g{background:var(--sub)}
-.topics b{display:block;font-size:19px;margin:8px 0 6px}
-.qd{border-radius:14px;background:var(--soft);margin:0 0 8px}
-.qd>summary,.qd>div.qs{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:12px;align-items:start;padding:15px 18px;font-size:16px;line-height:1.6}
-.qd>summary{cursor:pointer}
-.qd>summary::-webkit-details-marker{display:none}
-.qd>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin-top:8px;transition:transform .2s}
-.qd[open]>summary::after{transform:rotate(-135deg);margin-top:12px}
-.qd .qn{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;display:grid;place-items:center}
-.qd .qb{padding:0 18px 16px 60px;font-size:15.5px}
-.qd .qb ol{margin:0;padding-left:20px;display:grid;gap:4px}
-.qd .qb p{margin:0}
-.qgrp{font-size:14px;font-weight:700;color:var(--blue);margin:16px 0 8px}
-.qgrp:first-of-type{margin-top:0}
-details.topic{background:var(--card);border-radius:20px}
-details.topic>summary{list-style:none;cursor:pointer;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
-details.topic>summary::-webkit-details-marker{display:none}
-details.topic>summary .tg{display:inline-block;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--bluet);color:var(--blue);margin-bottom:8px}
-details.topic.t2>summary .tg{background:var(--org);color:var(--orgs)}
-details.topic>summary h2{font-size:clamp(23px,2.8vw,30px);margin:0}
-details.topic>summary .op{font-size:14px;font-weight:700;color:var(--blue);border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
-details.topic>summary .op::after{content:"펼치기"}details.topic[open]>summary .op::after{content:"접기"}
-.tin{padding:0 clamp(20px,3vw,32px) clamp(20px,3vw,32px);display:grid;gap:28px}
-.tin h3.sh{font-size:clamp(19px,2.1vw,22px);margin:0 0 10px}
-.lead2{font-size:18px;margin:0;line-height:1.65}
-.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:820px){.phs{grid-template-columns:1fr}}
-.ph{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
-.ph:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:12px;height:12px;border-right:3px solid var(--blue);border-top:3px solid var(--blue);transform:rotate(45deg);z-index:1}
-@media(max-width:820px){.ph:not(:last-child)::after{display:none}}
-.ph.main{background:var(--bluet);box-shadow:inset 0 0 0 2px var(--blue)}
-.ph .pn{font-size:13.5px;font-weight:700;color:var(--blue)}
-.ph b{font-size:20px;line-height:1.3}
-.ph ul{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
-.ph .who{font-size:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
-.slot{margin:0;border:2px dashed var(--line);border-radius:14px;background:var(--card);overflow:hidden}
-.slot img{display:block;width:100%;height:auto;background:#fff}
-.slot .ph0{display:grid;place-items:center;min-height:140px;padding:16px;text-align:center;color:var(--sub);font-size:14.5px}
-.slot figcaption{padding:8px 12px;font-size:14px;border-top:1px solid var(--line);margin:0;color:var(--ink)}
-.slot.has{border-style:solid}
-.slot:not(.has) img{display:none}.slot.has .ph0{display:none}
-.slots{display:grid;gap:12px}
-.ops2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:760px){.ops2{grid-template-columns:1fr}}
-.ops2 div{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:15.5px}
-.ops2 b{display:block;font-size:17px;margin-bottom:6px}
-.ops2 ul{margin:0;padding-left:18px;display:grid;gap:4px}
-.combine{background:var(--bluet);border-radius:14px;padding:14px 18px;font-size:16px;margin-top:12px}
-.prose p{font-size:16.5px;line-height:1.8;margin:0 0 10px}
-ul.why{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
-ul.why a{color:var(--blue);font-size:14.5px;margin-left:4px}
-.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-@media(max-width:860px){.two2{grid-template-columns:1fr}}
-table.mini{font-size:15px}
-table.mini td:first-child{white-space:nowrap}
-details.fold{border:1px solid var(--line);border-radius:14px;margin:0 0 8px}
-details.fold>summary{cursor:pointer;font-weight:700;padding:14px 16px;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:10px}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::after{content:"펼치기";font-weight:500;color:var(--sub);font-size:14px}
-details.fold[open]>summary::after{content:"접기"}
-details.fold .fbody{padding:0 16px 16px}
-details.fold .fbody>h2{display:none}
-.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.cands div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
-.cands b{display:block;font-size:16px}
-.cands i{font-style:normal;color:var(--blue);font-size:13.5px;font-weight:700}
-.t2 .band{padding:0;background:none}
-.t2note{background:var(--org);border-radius:14px;padding:14px 16px;font-size:15px}
-.t2note b{display:block}
-.qtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
-.qtools button{font:inherit;font-size:14.5px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--soft);color:var(--ink);cursor:pointer}
-.qtools button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.qtools .sp{flex:1}
-.qtools .all{background:none;border:1px solid var(--line)}
-.qd.old>summary{grid-template-columns:30px auto minmax(0,1fr) 20px}
-.qd .qg{font-size:13px;font-weight:700;color:var(--blue);background:var(--card);border-radius:999px;padding:3px 10px;margin-top:2px;white-space:nowrap}
-.qd[data-g=etc] .qg{color:var(--sub)}
-.qd[hidden]{display:none}
-@media(max-width:600px){.qd.old>summary{grid-template-columns:28px minmax(0,1fr) 16px}.qd.old .qg{grid-column:2;justify-self:start}.qd.old .qt{grid-column:2}.qd.old>summary::after{grid-column:3;grid-row:1}.qd .qb{padding-left:18px}}
-
-/* 목차, 질문, 구성도 번호 */
-.side{position:fixed;inset:0 auto 0 0;width:236px;background:var(--card);border-right:1px solid var(--line);padding:22px 12px 14px;display:flex;flex-direction:column;z-index:20}
-.stitle{font-weight:800;font-size:17px;margin:0 0 12px;padding:0 12px}
-.side nav{flex:1;overflow-y:auto;display:grid;gap:1px;align-content:start}
-.side nav a{display:block;padding:8px 12px;font-size:15px;font-weight:700;color:var(--ink);border-radius:9px;line-height:1.4}
-.side nav a.sub{font-weight:500;font-size:14.5px;padding:6px 12px 6px 24px}
-.side nav a:hover{background:var(--soft)}
-.side nav a.cur{background:var(--bluet);color:var(--blue);font-weight:700}
-.pn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 4px 0;border-top:1px solid var(--line)}
-.pn2 button,.big,.tofig,.x,#dgo,#mopen{font:inherit;font-size:14.5px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
-.pn2 button:hover:enabled,.big:hover,.tofig:hover,.x:hover,#dgo:hover{border-color:var(--blue);color:var(--blue)}
-.pn2 button:disabled{opacity:.4;cursor:default}
-.mbar{display:none}
-html{scroll-padding-top:16px}
-[id]{scroll-margin-top:8px}
-@media(min-width:1101px){body{padding-left:236px}}
-@media(max-width:1100px){
-.mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px}
-.mbar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
-.side{width:min(290px,84vw);padding-top:70px;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}
-.side.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}
-html{scroll-padding-top:68px}}
-.qd .qt{font-weight:600;font-size:17px}
-.qd .qt mark{font-weight:700}
-.qd .qb p{margin:0 0 10px}
-.qd .qb p a,.db p a{color:var(--blue);font-weight:700;margin-right:12px}
-.qalt{font-weight:700;font-size:15px}
-table.alt{background:var(--card);border-radius:12px;margin:0 0 12px;font-size:15px}
-table.alt th{background:none;color:var(--ink)}
-table.alt tr:last-child td{border-bottom:0}
-@media(min-width:601px){table.alt td:first-child{width:27%}}
-table.alt tr.now td{background:var(--bluet)}
-.nowt{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:#1b64da;border-radius:999px;padding:1px 9px;margin-left:6px;white-space:nowrap}
-.fig{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.stage{position:relative;background:#fff}
-.stage img{display:block;width:100%;height:auto}
-.fig figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;max-width:none;padding:8px 12px 8px 16px;border-top:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:600}
-.big{flex:none}
-.pin{position:absolute;padding:0;border:2px solid rgb(27 100 218/.55);background:rgb(49 130 246/.06);border-radius:8px;cursor:pointer;transition:background .15s,box-shadow .15s,border-color .15s}
-.pin span{position:absolute;right:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#1b64da;color:#fff;font:700 14px/26px Pretendard,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
-.pin:hover,.pin:focus-visible,.pin.on{background:rgb(255 214 0/.28);border-color:#1b64da;box-shadow:0 0 0 4px rgb(49 130 246/.25);outline:none}
-.pin.flash{animation:fl .7s ease-in-out 3}
-@keyframes fl{50%{background:rgb(255 214 0/.55);box-shadow:0 0 0 12px rgb(49 130 246/.3)}}
-@media(max-width:700px){.pin{border-width:1px}.pin span{width:20px;height:20px;right:-9px;top:-9px;font-size:11.5px;line-height:20px;box-shadow:0 0 0 1px #fff}}
-@media(prefers-reduced-motion:reduce){.pin.flash{animation:none}.side{transition:none}}
-dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.3)}
-dialog::backdrop{background:rgb(0 0 0/.45)}
-#qdlg{width:min(760px,calc(100vw - 24px));max-height:86vh}
-.dh{display:flex;gap:12px;align-items:flex-start;padding:18px 20px 12px;position:sticky;top:0;background:var(--card);z-index:3}
-.dh b{flex:1;font-size:19px;line-height:1.45}
-.dh .qn{flex:none;width:28px;height:28px;border-radius:50%;background:#1b64da;color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
-.dh .x{flex:none}
-.db{padding:0 20px 4px;font-size:16px}.db p{margin:0 0 10px}
-.db table.alt{background:var(--soft)}
-.df{padding:4px 20px 20px}
-#fdlg{width:calc(100vw - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none}
-#fdlg[open]{display:flex;flex-direction:column}
-.fs{overflow:auto;flex:1;padding:16px;background:#fff}
-.fs .stage{width:max(100%,1900px)}
-/* 질문 유형별 색 */
-[data-g=topic],[data-f=topic]{--qc:#7c3aed;--qt:light-dark(#6d28d9,#c4b5fd);--qb:light-dark(#f1ebfe,#2c2145)}
-[data-g=p1],[data-f=p1]{--qc:#1b64da;--qt:light-dark(#1b64da,#8ab8ff);--qb:light-dark(#e8f1fe,#1a2a45)}
-[data-g=etc],[data-f=etc]{--qc:#0f766e;--qt:light-dark(#0f766e,#5eead4);--qb:light-dark(#e0f5f1,#12332f)}
-.qd.old{border-left:5px solid var(--qc)}
-.qd.old .qn,#dn{background:var(--qc);border-radius:999px}
-.qd.old[data-g] .qg{color:var(--qt);background:var(--qb)}
-.qd.old>summary{grid-template-columns:30px 76px minmax(0,1fr) 20px}
-.qd.old .qg{justify-self:start}
-.qd.old .qb{padding-left:148px}
-.qd.child{margin-left:32px}
-.ex{display:inline-block;font-size:13px;font-weight:700;color:var(--qt);border:1px solid var(--qc);border-radius:999px;padding:1px 9px;margin-right:8px;vertical-align:2px}
-.qtools button i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--qc);margin-right:7px}
-.askbox{background:var(--qb);border-radius:12px;padding:13px 16px;margin:4px 0 12px}
-.askbox b{color:var(--qt)}
-.askbox ul{margin:4px 0 0;padding-left:20px;display:grid;gap:4px;font-weight:600}
-.go a{display:inline-block;padding:4px 0}
-.pin span{min-width:26px;width:auto;padding:0 5px;border-radius:999px}
-@media(max-width:900px){.qd.old .qb{padding-left:18px}.qd.child{margin-left:14px}}
-@media(max-width:700px){.pin span{min-width:20px;width:auto;padding:0 4px}}
-@media(max-width:600px){.qd.old>summary{grid-template-columns:30px minmax(0,1fr) 16px}}
-/* v5 */
-:root{--bg:light-dark(#fff,#0f1216);--soft:light-dark(#f7f8fa,#1a1e24);--sub:light-dark(#4b5563,#b8c0ca);--red:light-dark(#e11d2e,#ff6b75)}
-body{font-size:17px;line-height:1.7}
-main{max-width:1080px;padding:72px 40px 160px;gap:120px}
-.side{background:light-dark(#fafbfc,#14181d);border-right:0;padding:36px 16px 20px}
-.stitle{font-size:18px;margin-bottom:22px}
-.side nav{gap:2px}
-.side nav a{padding:9px 12px;font-weight:600;font-size:15.5px;margin-top:10px}
-.side nav a.sub{font-size:15px;padding:6px 12px 6px 24px;margin-top:0}
-.pn2{border-top:0}
-.pn2 button,.big,.tofig,.x,#dgo,#mopen{border-radius:999px;font-weight:600}
-.eyebrow{margin:0 0 10px;color:var(--blue);font-weight:700;font-size:16px}
-h1{font-size:clamp(36px,5vw,54px);margin:0 0 22px;letter-spacing:-.03em}
-.lead{font-size:19px;margin:0;line-height:1.75}
-.topics{gap:20px;margin-top:48px}
-.topics a,.topics a.on{border:0;border-radius:24px;padding:30px 32px;font-size:16.5px;line-height:1.65;background:var(--soft);transition:transform .2s,box-shadow .2s}
-.topics a.on{background:light-dark(#eaf2ff,#1a2a45)}
-.topics a:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgb(20 40 80/.1)}
-.topics a span{font-weight:700;font-size:15px;color:var(--blue)}
-.topics b{font-size:24px;margin:8px 0 10px;letter-spacing:-.02em}
-.sec>h2,details.topic>summary h2{font-size:clamp(27px,3.4vw,38px);line-height:1.35;letter-spacing:-.025em;margin:0}
-.sec>h2{margin-bottom:44px}
-.qg5+.qg5{margin-top:56px}
-.qg5>h3{margin:0 0 6px;font-size:16px;color:var(--qt);display:flex;align-items:center;gap:9px}
-.qg5>h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--qc)}
-.q5{border-bottom:1px solid var(--line)}
-.q5>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;padding:24px 8px 24px 0}
-.q5>summary::-webkit-details-marker{display:none}
-.q5>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .2s}
-.q5[open]>summary::after{transform:rotate(-135deg)}
-.n5{font-weight:800;font-size:20px;color:var(--qt)}
-.t5 b{display:block;font-size:21px;line-height:1.45;letter-spacing:-.015em}
-.t5 small{display:block;font-size:16px;color:var(--sub);margin-top:3px}
-.q5>summary:hover b{color:var(--qt)}
-.q5.child{margin-left:44px}
-.q5 .qb{padding:2px 28px 40px 44px;max-width:820px}
-.qb p,.db p{margin:0 0 22px}
-.qb p.go a,.db p.go a{margin:0 0 0 14px;color:var(--blue);font-weight:700}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:0 0 24px}
-.opts>div{background:var(--soft);border-radius:18px;padding:20px 22px;font-size:16px}
-.opts b{display:block;font-size:17.5px;margin-bottom:8px}
-.opts p{margin:0;padding-left:20px;position:relative}
-.opts p+p{margin-top:8px}
-.opts p::before{content:"";position:absolute;left:2px;top:.6em;width:9px;height:9px;border-radius:50%;background:#12a150}
-.opts p.bad::before{background:#f59e0b}
-.askbox{padding:20px 24px;border-radius:18px;margin:0 0 22px;font-size:16.5px}
-.askbox ul{margin-top:8px;gap:8px;font-weight:500}
-details.topic{background:none;border-radius:0}
-details.topic>summary{padding:0;align-items:end}
-details.topic>summary .tg,details.topic.t2>summary .tg{background:none;padding:0;font-size:16px;color:var(--blue)}
-.tin{padding:64px 0 0;gap:96px}
-.tin h3.sh{font-size:26px;letter-spacing:-.02em;margin:0 0 22px}
-.lead2{font-size:18px;line-height:1.8;max-width:760px}
-.nums5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px 0 12px}
-.nums5 dt{font-size:15.5px;color:var(--sub)}
-.nums5 dd{margin:2px 0 0;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
-.cap5{margin:0 0 32px;font-size:15.5px}
-.steps5{list-style:none;counter-reset:s;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.steps5 li{counter-increment:s;position:relative;padding:54px 32px 0 0}
-.steps5 li::before{content:counter(s);position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:light-dark(#e6ebf2,#2b313a);z-index:1}
-.steps5 li:not(:last-child)::after{content:"";position:absolute;top:17px;left:48px;right:12px;height:2px;background:var(--line)}
-.steps5 li.on::before{background:#1b64da;color:#fff}
-.steps5 b{font-size:20px}.steps5 p{margin:6px 0 0;font-size:16.5px}.steps5 .tech{color:var(--blue);font-weight:600;font-size:15.5px}
-.ops5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
-.ops5>div{background:var(--soft);border-radius:22px;padding:28px 30px}
-.ops5 b{font-size:20px}.ops5 ul{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:16.5px}
-.slots{gap:56px}
-.fig{border-radius:22px}
-.fig figcaption{padding:14px 16px 14px 24px;font-size:16.5px}
-.hint5{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 24px;font-size:16px}
-.hint5 i{font-style:normal}.hint5 i.g{margin-left:18px}
-.hint5 .r{width:26px;height:26px;border-radius:50%;border:3px solid #e11d2e;background:#fff;color:#e11d2e;font-weight:800;font-size:15px;display:grid;place-items:center}
-.hint5 .g{background:#4b5563;color:#fff;border-radius:999px;font-size:13px;font-weight:700;padding:2px 10px}
-.pin{border:2.5px solid #e11d2e;background:rgb(225 29 46/.05);border-radius:12px}
-.pin span{width:36px;min-width:36px;height:36px;padding:0;right:-16px;top:-18px;border:4px solid #e11d2e;background:#fff;color:#e11d2e;font:800 20px/28px Pretendard,sans-serif;box-shadow:0 4px 12px rgb(225 29 46/.35)}
-.pin span::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #e11d2e;animation:rip 2.4s ease-out infinite}
-@keyframes rip{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}
-.pin:hover,.pin:focus-visible,.pin.on{background:rgb(225 29 46/.12);border-color:#e11d2e;box-shadow:0 0 0 5px rgb(225 29 46/.18)}
-.note5{position:absolute;padding:0;border:1.5px dashed transparent;background:none;border-radius:10px;cursor:help;transition:background .2s,border-color .2s}
-.note5 span{position:absolute;right:-8px;top:-10px;background:rgb(75 85 99/.9);color:#fff;font:700 11.5px/18px Pretendard,sans-serif;border-radius:999px;padding:0 7px}
-.note5:hover,.note5:focus-visible,.note5.on{background:rgb(75 85 99/.1);border-color:#4b5563;outline:none}
-.note5.flash{animation:fl2 .7s ease-in-out 3}
-.pin.flash{animation:fl2 .7s ease-in-out 3}
-@keyframes fl2{50%{box-shadow:0 0 0 14px rgb(225 29 46/.22)}}
-.tip5{position:fixed;z-index:60;width:min(290px,calc(100vw - 24px));padding:16px 20px;border-radius:18px;background:light-dark(rgb(255 255 255/.72),rgb(26 30 36/.74));-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid light-dark(rgb(255 255 255/.9),rgb(255 255 255/.14));box-shadow:0 16px 44px rgb(20 30 50/.24);font-size:15.5px;line-height:1.6;pointer-events:none}
-.tip5 b{font-size:16.5px}.tip5 p{margin:3px 0 0}
-.tip5[hidden]{display:none}
-#qdlg{border-radius:26px;width:min(720px,calc(100vw - 24px))}
-.dh{padding:28px 30px 16px}.dh b{font-size:22px}.db{padding:0 30px 4px}.df{padding:0 30px 28px}
-#qdlg .qn{background:#fff;border:3px solid #e11d2e;color:#e11d2e;width:32px;height:32px;font-weight:800;font-size:17px}
-details.fold{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
-details.fold>summary{padding:20px 4px;font-size:17.5px;font-weight:600}
-details.fold .fbody{padding:8px 4px 32px}
-.t2 .band{padding:0}
-.t2 .band h2{font-size:26px;letter-spacing:-.02em;margin-bottom:14px}
-.t2 .qd{background:none;border-bottom:1px solid var(--line);border-radius:0;margin:0}
-.t2 .qd>summary{padding:20px 4px;font-size:17px}
-.t2 .qd mark{background:none;font-weight:inherit}
-.cands{gap:36px 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.cands div{border:0;padding:0;font-size:16px}
-.cands b{font-size:18.5px;line-height:1.45;margin:4px 0 8px}
-@media(max-width:1100px){main{padding-top:48px}}
-@media(max-width:760px){
-body{font-size:16.5px}main{padding:36px 20px 110px;gap:88px}.tin{gap:72px;padding-top:44px}
-.topics a,.topics a.on{padding:24px}
-.nums5{grid-template-columns:repeat(2,minmax(0,1fr))}
-.steps5{grid-template-columns:1fr;gap:28px}.steps5 li{padding:2px 0 0 54px}.steps5 li:not(:last-child)::after{top:44px;bottom:-20px;left:17px;right:auto;width:2px;height:auto}
-.ops5{grid-template-columns:1fr}
-.q5>summary{grid-template-columns:36px minmax(0,1fr) 18px;padding:20px 4px 20px 0}.t5 b{font-size:18.5px}.q5 .qb{padding:0 0 32px}.q5.child{margin-left:18px}.q5.child>summary{grid-template-columns:42px minmax(0,1fr) 18px}
-.pin span{width:24px;min-width:24px;height:24px;border-width:3px;font-size:14px;line-height:18px;right:-9px;top:-11px;padding:0}
-.note5 span{font-size:0;line-height:0;padding:0;width:10px;height:10px;right:-4px;top:-5px}
-.dh{padding:22px 20px 14px}.db{padding:0 20px}.df{padding:0 20px 22px}
-details.topic>summary h2 br,.lead br{display:none}}
-@media(prefers-reduced-motion:reduce){.pin span::after,.pin.flash,.note5.flash{animation:none}.topics a{transition:none}}
-/* v6 */
-:root{--ink:light-dark(#16212b,#e9edf1);--sub:light-dark(#4a5763,#b9c3cc);--line:light-dark(#e4e9ed,#2a323a);--blue:light-dark(#08777d,#6fe0df);--bluet:light-dark(#e6f8f8,#123336);--soft:light-dark(#f6f9fa,#181e24);--sat:linear-gradient(105deg,#4fd3d6 0%,#83e8e4 48%,#5ad8da 100%);--mark:transparent}
-.pills{display:flex;flex-wrap:wrap;gap:10px}
-.pill{font:inherit;font-size:16px;font-weight:600;line-height:1.4;padding:10px 20px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:border-color .2s,box-shadow .2s,transform .2s}
-.pill:hover{border-color:#4fcfd2;transform:translateY(-1px)}
-.pill[aria-pressed=true]{background:var(--sat);background-size:180% 100%;border-color:transparent;color:#0f2a2e;box-shadow:0 6px 18px rgb(60 200 205/.32);animation:satin 7s ease-in-out infinite alternate}
-@keyframes satin{to{background-position:100% 0}}
-.pill:focus-visible,.qh:focus-visible,.side a:focus-visible,summary:focus-visible{outline:2px solid #12a5ab;outline-offset:3px}
-.side{background:var(--card)}
-.side nav a.cur{background:var(--bluet);color:var(--blue)}
-.hero{position:relative;padding:64px 56px 56px;border-radius:40px;background:radial-gradient(60% 90% at 88% 0,light-dark(#bff1ef,#12474a),transparent 70%),radial-gradient(50% 80% at 60% 110%,light-dark(#e4e0ff,#2a2650),transparent 70%),light-dark(#f3fbfb,#131a1f)}
-.eyebrow{color:var(--blue)}
-.topics a,.topics a.on{background:light-dark(rgb(255 255 255/.72),rgb(255 255 255/.06));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 28px rgb(20 80 90/.07)}
-.topics a:hover{border:0;box-shadow:0 18px 40px rgb(20 90 100/.15)}
-.topics a span{display:inline-block;background:light-dark(#eaf0f2,#2a343b);color:var(--ink);font-size:14px;padding:3px 13px;border-radius:999px;margin-bottom:4px}
-.topics a.on span{background:var(--sat);color:#0f2a2e}
-#qtabs{margin-bottom:40px}
-.sec>h2{margin-bottom:28px}
-[data-g=topic]{--dot:#b9adf6}[data-g=p1]{--dot:#6fdfe0}[data-g=etc]{--dot:#ffc39f}
-.deck{position:relative}
-.qa h3{margin:0;font-size:inherit}
-.qh{font:inherit;width:100%;text-align:left;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;transition:background .2s,box-shadow .2s}
-.qh i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--dot);color:#16212b;font-weight:800;font-size:16px;display:grid;place-items:center;transition:transform .25s}
-.qh .qt{font-size:18px;font-weight:600;line-height:1.45}
-.qh:hover{background:var(--soft)}.qh:hover i{transform:scale(1.1)}
-.qa .qb{display:none;padding:0;max-width:none;font-size:17px}
-.qa.on .qb{display:block;animation:up .35s cubic-bezier(.2,.7,.3,1)}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
-.qk{display:none}.qbig{display:none}
-.qb>p,.qb .opt6>p,.db>p,.db .opt6>p{margin:0 0 26px;line-height:1.8}
-.seg{margin:0 0 6px}.seg .pills{margin-bottom:24px}
-.opt6:not([hidden]){animation:up .3s cubic-bezier(.2,.7,.3,1)}
-.pc6{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:0 0 26px}
-.pc6 dt{font-size:15px;font-weight:700;color:var(--blue)}.pc6 div+div dt{color:light-dark(#b4501a,#ffb48a)}
-.pc6 dd{margin:4px 0 0;font-weight:600;line-height:1.6}
-.ask6{border-radius:22px;padding:24px 28px;margin:0 0 26px;background:linear-gradient(120deg,light-dark(#dff7f6,#123c3f),light-dark(#eeecff,#2a2748))}
-.ask6 b{display:block;font-size:15px;color:var(--blue);margin-bottom:8px}
-.ask6 p{margin:0;font-size:18px;font-weight:700;line-height:1.55}.ask6 p+p{margin-top:10px}
-.qb p.go,.db p.go{color:var(--sub)}.qb p.go a.pill,.db p.go a.pill{margin:14px 10px 0 0;color:var(--ink);font-size:16px}
-@media(min-width:900px){
-.qa{width:39%}
-.qa.on .qh{background:var(--card);box-shadow:0 10px 34px rgb(20 80 90/.12)}
-.qa.on .qh .qt{font-weight:800}
-.qa .qb{position:absolute;top:0;left:43%;right:0;padding:36px 40px 34px;border-radius:32px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 20px 60px rgb(20 80 90/.08)}
-.qk{display:inline-block;font-size:14px;font-weight:700;padding:3px 13px;border-radius:999px;background:var(--dot);color:#16212b}
-.qb>p.qk{margin:0 0 12px;line-height:1.6}
-.qbig{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em}
-.qb>p.qbig{line-height:1.4;margin:0 0 18px}}
-@media(max-width:899px){.qa{border-bottom:1px solid var(--line)}.qh{padding:20px 4px}.qa.on .qb{padding:6px 4px 34px}}
-#ftabs{margin:0 0 22px}
-.fig:not([hidden]){animation:up .4s cubic-bezier(.2,.7,.3,1)}
+/* 멘토링 페이지 */
+:root{--ink:light-dark(#1f2a33,#e8edf1);--sub:light-dark(#51606c,#aeb9c3);--line:light-dark(#dfe5ea,#303942);--blue:light-dark(#17757c,#74d0d3);--bluet:light-dark(#e4f3f3,#17353a);--soft:light-dark(#f5f7f9,#20272e);--card:light-dark(#fff,#1b2127);--mk:light-dark(#d3efef,#1f4d51);--red:#d64545}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{font-size:16.5px;line-height:1.7;background:light-dark(#fff,#14191e)}
+main{display:block;max-width:none;padding:0}
+main p,main li,main dd,main td,h1,h2,h3,summary{text-wrap:pretty}
+.s0{background:light-dark(#fff,#14191e)}.s1{background:light-dark(#f0f3f6,#1a2026)}.s2{background:light-dark(#e3eff0,#15292c)}.s3{background:light-dark(#edf0f8,#1c2130)}
+.w{max-width:1160px;margin:0 auto;padding:72px 40px}
+h1{font-size:34px;line-height:1.35;margin:6px 0 14px}
+h2{font-size:25px;line-height:1.4;margin:0 0 24px}h2:has(+.kick){margin-bottom:8px}
+h3{font-size:18px;margin:0 0 8px}
+.kick{max-width:none;color:var(--ink);font-size:16.5px;margin:0 0 26px}
+.eb{margin:0;color:var(--blue);font-weight:700}
+.sum{max-width:none;font-size:18.5px;margin:0 0 30px}
+mark{background:var(--mk);color:inherit;padding:2px 0;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600}
+main a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+.nt{margin:26px 0 0}
+.flow3,.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.flow3{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow3 li,.steps li,.c,.ql,.more,.story div{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.s0 .flow3 li,.s0 .steps li,.s0 .c{background:var(--soft)}
+.flow3 li{padding:22px 24px}.flow3 li:last-child{background:var(--bluet)!important;border-color:transparent}
+.flow3 small,.c>small,.steps small{color:var(--blue);font-weight:700;font-size:14.5px}
+.flow3 b{display:block;font-size:19px;margin:2px 0 8px}.flow3 p,.steps p{margin:0}
+.steps li{padding:20px;display:flex;flex-direction:column}
+.steps b{font-size:17.5px;margin-bottom:6px}.steps b::before{counter-increment:s;content:counter(s) ". ";color:var(--blue)}
+.steps p{font-size:16px;margin-bottom:14px}.steps small{margin-top:auto}
+.aft{margin:22px 0 0}
+.g2,.g3{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c{padding:26px 28px}.c p{margin:0 0 14px}.c h3{font-size:19px}
+.c ul{margin:0;padding-left:19px;display:grid;gap:7px;font-size:16px}
+.c dl{margin:0}.c dt{font-weight:700;margin-top:16px}.c dd{margin:2px 0 0}
+#cands .c p{margin:0;font-size:16px}
+.story{gap:14px}.story div{padding:20px 24px;font-size:16.5px}.story b{font-size:15px}.story .goal{border-color:transparent}
+.s0 .story div{background:var(--soft)}.s0 .story .goal{background:var(--bluet)}
+.more{margin-top:12px}.story+.more{margin-top:14px}
+.more summary,.q summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+.more summary{padding:18px 24px}.more b{font-size:17px}.more em{display:block;font-style:normal;color:var(--sub);font-size:16px}
+.more summary::after,.q summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+[open]>summary::after{transform:rotate(225deg)!important}
+.mb{padding:4px 24px 26px}.mb p{margin:0 0 12px}
+.org{margin:22px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.tofig,.pop button{font:inherit;font-size:16px;font-weight:600;padding:8px 18px;min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button:hover,.tofig:hover{border-color:#5cc4c8}
+.tabs [aria-pressed=true]{background:linear-gradient(105deg,#7fdcdd,#a5ebe8);border-color:transparent;color:#12343a}
+:focus-visible{outline:2px solid #2a9aa0;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-bottom:16px}
+.lg{margin:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}.lg i{display:inline-block;margin-right:8px}
+.pin,.tbd{font:700 13px/1 Pretendard,"Noto Sans KR",sans-serif;font-style:normal;border-radius:4px;padding:5px 8px;border:0;white-space:nowrap}
+.pin{background:var(--red);color:#fff}.tbd{background:#5d6b77;color:#fff;font-weight:600}
+.fig{background:#fff;border:1px solid light-dark(#cfd9dd,#303942);border-radius:8px;overflow:hidden;color:#1f2a33}
 .fig[hidden]{display:none}
-.fig{border-radius:28px;box-shadow:0 20px 60px rgb(20 80 90/.08)}
-.steps5 li.on::before{background:var(--sat);color:#0f2a2e}
-.big:hover,.pn2 button:hover:enabled,.x:hover,#dgo:hover{border-color:#4fcfd2;color:var(--blue)}
-details.topic>summary .op{border-radius:999px;color:var(--ink);font-weight:600;font-size:16px;padding:9px 18px}
-@media(max-width:760px){.hero{padding:36px 22px 24px;border-radius:28px}.qh .qt{font-size:17.5px}.pc6{grid-template-columns:1fr;gap:16px}.ask6{padding:20px 22px}.ask6 p{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.pill,.pill[aria-pressed=true],.qa.on .qb,.opt6:not([hidden]),.fig:not([hidden]){animation:none;transition:none}}
-/* v7 */
-.ask7{margin-top:28px}
-.intro7{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
-.intro7 p{margin:0;font-size:21px;font-weight:600;line-height:1.7}
-.flow7{list-style:none;margin:0;padding:0;display:flex;align-items:center}
-.flow7 li{padding:14px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16.5px;white-space:nowrap}
-.flow7 li+li{margin-left:44px;position:relative}
-.flow7 li+li::before{content:"→";position:absolute;left:-33px;font-weight:600;color:var(--blue);font-size:20px;line-height:1.3}
-.flow7 li.on{background:var(--sat);border-color:transparent;color:#0f2a2e}
-.steps5.five{grid-template-columns:repeat(5,minmax(0,1fr))}.steps5.five li{padding-right:20px}.five b{font-size:18px}
-.after7{margin:40px 0 0;font-size:17px}
-.ai7{gap:28px}.ai7>div{padding:36px 38px;border-radius:28px;background:light-dark(#e9f9f8,#12302f)}.ai7>div+div{background:light-dark(#f0eeff,#24223c)}
-.ai7 span{display:block;font-weight:700;font-size:15px;color:var(--blue);margin-bottom:4px}.ai7>div+div span{color:light-dark(#5a48b8,#c3b8ff)}
-.ai7 b{font-size:25px;letter-spacing:-.02em}.ai7 p{margin:14px 0 20px;font-size:17px;line-height:1.7}
-.gap7{height:36px}
-.two7,.pc7{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.two7 b{font-size:18px}.two7 p{margin:8px 0 0;line-height:1.7}
-.pc7 h4{margin:0 0 22px;font-size:18px;color:var(--blue)}.pc7 .con h4{color:light-dark(#b4501a,#ffb48a)}
-.pc7 p{margin:0 0 24px;font-size:16.5px;line-height:1.65}.pc7 p b{display:block;font-size:18px}
-.fbody a{color:var(--blue);font-size:15px}
-.f7{margin:0 0 14px!important;border:0!important;border-radius:22px!important;background:var(--soft);transition:background .2s}
-.f7:hover,.f7[open]{background:light-dark(#edf8f8,#15262a)}
-.f7>summary{padding:22px 28px!important;align-items:center}
-.f7>summary b{display:block;font-size:18px;font-weight:700}
-.f7>summary em{display:block;font-style:normal;font-weight:500;font-size:16px;color:var(--sub);margin-top:3px}
-details.f7>summary::after,details.f7[open]>summary::after{content:""!important;font-size:0!important;flex:none;width:11px;height:11px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .25s;margin:-6px 6px 0 0}
-details.f7[open]>summary::after{transform:rotate(225deg);margin-top:6px}
-.f7 .fbody{padding:10px 28px 32px!important}
-.team7{margin-top:40px}
-.r7{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.65}
-.h7{font-weight:700;padding:0 0 16px}.h7 i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sat);color:#0f2a2e;margin-right:9px;font-size:15px}
-.r7 b{font-size:18.5px}.r7 small{font-size:15px;color:var(--blue);font-weight:600;margin-left:8px;white-space:nowrap}.r7 p{margin:6px 0 0;font-size:15.5px;color:var(--sub)}
-@media(max-width:1180px){.intro7{grid-template-columns:1fr;gap:30px}}
-@media(max-width:760px){.two7,.pc7{grid-template-columns:1fr;gap:28px}.steps5.five{grid-template-columns:1fr}.flow7{flex-direction:column;align-items:flex-start}.flow7 li+li{margin:40px 0 0}.flow7 li+li::before{content:"↓";left:24px;top:-34px}.intro7 p{font-size:19px}.ai7>div{padding:28px 24px}.f7>summary{padding:20px!important}.f7 .fbody{padding:6px 20px 24px!important}
-.h7{display:none}.r7{grid-template-columns:1fr;gap:14px}.r7>[data-l]::before{content:attr(data-l);display:block;font-size:15px;font-weight:700;color:var(--blue)}}
-/* v8 */
-u.k{text-decoration:none;font-weight:600;background:linear-gradient(light-dark(#bfe3f5,#2c5b73),light-dark(#bfe3f5,#2c5b73)) 0 94%/100% 7px no-repeat;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.n8 p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--sub)}.cap5 a,.two7 a{color:var(--blue);font-size:inherit}
-.n8+.cap5{margin-top:28px;max-width:760px}
-.h8{margin:56px 0 24px;font-size:20px}
-#t1-dia .lead2{margin-bottom:24px}
-#t1-move .steps5{margin-top:40px}
-/* v9 섹션 배경 */
-main{gap:0!important;padding-top:0!important;padding-bottom:0!important}
-.tin{gap:0!important;padding-top:0!important}
-.hero,.sec,.tin>section,details.topic>summary{--b:light-dark(#fff,#14191e);background:var(--b);box-shadow:0 0 0 100vmax var(--b);clip-path:inset(0 -100vmax);padding:92px 0!important;margin:0!important;border-radius:0!important}
-.hero{--b:light-dark(#d9f4f3,#10292d);isolation:isolate;padding:80px 0!important}
-.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(50% 110% at 82% 0,light-dark(#93e3e3,#1a5054),transparent 75%),radial-gradient(40% 90% at 55% 115%,light-dark(#dcd8ff,#2a2650),transparent 75%)}
-@media(min-width:1101px){.hero::before{width:calc(100vw - 236px)}}
-.hero,.sec,.tin>section{background:var(--b)!important}
-.qb p.go a.pill,.db p.go a.pill{padding:10px 20px}
-details.topic>summary{padding-bottom:0!important}
-#t1-flow{padding-top:52px!important}
-#t1-story{--b:light-dark(#e6f3fb,#142634)}
-#t1-dia{--b:#123b45;color-scheme:dark;color:var(--ink)}
-#t1-dia .fig{border:0;background:#fff;color-scheme:light;color:var(--ink);box-shadow:0 24px 70px rgb(0 0 0/.3)}
-#t1-dia u.k{background-image:linear-gradient(#2b7f8c,#2b7f8c)}
-#t1-ai{--b:light-dark(#eceafd,#211f36)}
-#t1-ai .ai7>div{background:light-dark(#fff,#2b2945)}
-#t1-pros{--b:light-dark(#fff,#14191e)}
-#t1-team{--b:light-dark(#fdf1e4,#2c231a)}#t1-team .r7{border-color:light-dark(#ecdcc9,#463a2e)}
-#t1-more,#t2-more{--b:light-dark(#eef2f5,#1a2026)}
-#t1-more .f7,#t2-more .f7{background:light-dark(#fff,#222a31)}
-#ask,#t2-ask{--b:light-dark(#c9efec,#113a3b)}
-#ask .qh:hover{background:light-dark(rgb(255 255 255/.55),rgb(255 255 255/.06))}
-#t2-prob{--b:light-dark(#e6f3fb,#142634)}#t2-prob .story>div{background:light-dark(#fff,#1d3040)}
-#t2-dia{--b:light-dark(#eef2f5,#1a2026)}#t2-dia .dwrap{background:light-dark(#fff,#20272e);border-radius:28px}
-.t2 .tin>section:first-child{padding-top:52px!important}
-#others{--b:light-dark(#eceafd,#211f36)}
-u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d9f0,#2c5b73))}
-.n8{grid-template-columns:repeat(5,minmax(0,1fr))!important}.n8 dd{font-size:clamp(20px,2.1vw,26px)}
-.org9{margin-top:22px}
-@media(max-width:1180px){.n8{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:760px){.hero,.sec,.tin>section,details.topic>summary{padding:60px 0!important}details.topic>summary{padding-bottom:0!important}#t1-flow,.t2 .tin>section:first-child{padding-top:36px!important}.n8{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.fs{overflow-x:auto}.stage{position:relative;padding:0}.stage img{display:block;width:100%;height:auto}
+.stage button{position:absolute;transform:translate(-100%,-50%);cursor:pointer}
+.stage button::after{content:"";position:absolute;inset:-9px}
+.stage button:hover,.stage button[aria-expanded=true]{box-shadow:0 0 0 3px rgb(23 117 124/.3)}
+.fig figcaption{display:flex;justify-content:space-between;gap:14px;margin:0;max-width:none;padding:14px 20px;border-top:1px solid #dfe5ea;color:#1f2a33;font-size:16px}.fig figcaption a{color:#17757c;white-space:nowrap}
+.pop{position:absolute;z-index:30;width:360px;max-width:calc(100vw - 32px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgb(25 50 60/.18);padding:18px 20px;font-size:16px;line-height:1.6;text-wrap:pretty}
+.pop[hidden]{display:none}.pop b{display:block;font-size:16.5px;line-height:1.5}.pop p,.pop ul{margin:8px 0 0}.pop ul{padding-left:18px}.pop li+li{margin-top:4px}
+.pop button{margin-top:14px;font-size:15px;padding:6px 14px;min-height:36px}
+.ql{margin-top:16px;overflow:hidden}#t2-ask .ql{margin-top:0}
+.q+.q{border-top:1px solid var(--line)}.q[hidden]{display:none}
+.q summary{padding:19px 24px;justify-content:flex-start}.q summary::after{margin-left:auto}
+.q summary:hover,.more summary:hover{background:light-dark(#f7fafa,#222a30)}
+.q i{font-style:normal;font-weight:700;color:var(--blue);flex:none;width:34px}
+.q .qt{font-size:17.5px;font-weight:600;line-height:1.6}
+.qb{padding:2px 24px 28px 74px}.qb p{margin:0 0 12px}.qb table{margin:6px 0 16px}
+.askbox{background:var(--bluet);border-radius:8px;padding:16px 20px;margin:16px 0}.askbox b{color:var(--blue)}.askbox ul{margin:6px 0 0;padding-left:19px;display:grid;gap:4px}
+.go{display:flex;gap:18px}
+table{font-size:16px}th{font-size:15px;color:var(--ink)}th:first-child,th:last-child{border-radius:0}td,th{padding:13px 14px}
+.team td{text-wrap:balance}.team td:first-child,.team td:nth-child(2){white-space:nowrap}
+.pillars div,.flow li,.vlist li,.cat,.pcol,.dwrap{border-radius:8px}.badge{border-radius:4px}
+.pillars div,.flow li{font-size:16px;background:var(--card);border:1px solid var(--line)}.s0 .flow li{background:var(--soft)}
+.pillars .main,.flow li.key{background:var(--bluet);box-shadow:none;border-color:transparent}
+.cat,.vlist li{font-size:16px}.cat dl,.cat .why,.vlist li .tool,.flow li .tool,.flow li .n,.small,.note,.legend,.story b,.pcol ul{font-size:15.5px}.cat{background:var(--card)}
+.quote{font-size:19px;font-weight:700;margin:0 0 6px}.small{color:var(--ink)}
+.t2note{margin-top:16px;padding:18px 22px;border-radius:8px;background:var(--card);border:1px solid var(--line)}.t2note b{display:block}
+.dwrap{background:var(--card);border:1px solid var(--line)}#t2-dia figcaption{max-width:none;font-size:15.5px}
+.flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.side{position:fixed;inset:0 auto 0 0;width:220px;background:var(--card);border-right:1px solid var(--line);padding:30px 16px 18px;display:flex;flex-direction:column;z-index:40}
+.side .st{margin:0 12px 18px;font-weight:800;font-size:17px}
+.side nav{flex:1;overflow-y:auto;display:block;background:none;padding:0}
+.side nav a{display:block;padding:7px 12px;border-radius:6px;font-size:15.5px;line-height:1.5;color:var(--ink);font-weight:700;margin-top:10px}
+.side nav a.sub{font-weight:500;margin-top:0;padding-left:24px}
+.side nav a.cur{background:var(--bluet);color:var(--blue);font-weight:700}
+.mbar{display:none}
+@media(min-width:1101px){body{padding-left:220px}}
+@media(max-width:1100px){html{scroll-padding-top:56px}.side{transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 0 30px rgb(0 0 0/.15);padding-top:70px;width:260px}.side.open{transform:none;visibility:visible}.mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding:7px 16px;font-weight:600}.mbar button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:6px 14px;min-height:40px}.steps,.flow.f5{grid-template-columns:repeat(3,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body{font-size:16px}.w{padding:48px 18px}h1{font-size:26px}h2{font-size:22px}.sum{font-size:17px}.flow3,.steps,.flow.f5,.g2,.g3{grid-template-columns:minmax(0,1fr)}.c,.flow3 li{padding:20px}.stage{width:820px}.q summary{padding:16px 16px;gap:8px}.q .qt{font-size:16.5px}.qb{padding:0 16px 22px}.more summary{padding:16px 18px}.mb{padding:4px 18px 22px}.fig figcaption{padding:12px 16px}}
+@media(max-width:600px){table{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="mbar"><button type="button" id="mopen" aria-expanded="false" aria-controls="side">목차</button><b id="mcur">진행 상황</b></div>
-<aside class="side" id="side"><p class="stitle">2팀 1차 멘토링</p><nav aria-label="목차"><a href="#status">소개</a><a href="#t1">1안 무중단 이관</a><a href="#t1-story" class=sub>어떤 쇼핑몰인가</a><a href="#t1-dia" class=sub>구성도</a><a href="#t1-move" class=sub>옮기는 방법</a><a href="#t1-ai" class=sub>AI 활용</a><a href="#t1-pros" class=sub>장점과 한계</a><a href="#t1-team" class=sub>팀별 하는 일</a><a href="#t1-more" class=sub>더 볼 자료</a><a href="#ask">여쭙고 싶은 점</a><a href="#t2">2안 실측 사이징</a><a href="#t2-prob" class=sub>해결하려는 문제</a><a href="#t2-dia" class=sub>구조도</a><a href="#t2-flow" class=sub>진행 순서</a><a href="#t2-ask" class=sub>2안 질문</a><a href="#t2-more" class=sub>더 볼 자료</a><a href="#others">다른 후보</a></nav><div class="pn2"><button type="button" id="prev">이전</button><button type="button" id="next">다음</button></div></aside>
+<div class="mbar"><button type="button" id="mopen" aria-expanded="false" aria-controls="side">목차</button><span id="mcur"></span></div>
+<aside class="side" id="side"><p class="st">2팀 1차 멘토링</p><nav aria-label="목차"><a href="#status">한눈에 보기</a><a href="#t1-story" class="sub">시나리오</a><a href="#t1-dia" class="sub">구성도</a><a href="#t1-move" class="sub">이관 방법</a><a href="#t1-ai" class="sub">이관 뒤 운영</a><a href="#t1-pros" class="sub">장점과 한계</a><a href="#t1-team" class="sub">팀 구성</a><a href="#ask">여쭙고 싶은 점</a><a href="#t1-more">1안 참고 자료</a><a href="#t2">2안 실측 사이징</a><a href="#t2-prob" class="sub">해결하려는 문제</a><a href="#t2-dia" class="sub">구조도</a><a href="#t2-flow" class="sub">진행 순서</a><a href="#t2-ask" class="sub">2안 질문</a><a href="#t2-more" class="sub">참고 자료</a><a href="#others">다른 후보</a></nav></aside>
 <main>
 
-<header class="hero" id="status">
-<p class="eyebrow">kt cloud 실무 통합 프로젝트</p>
-<h1>2팀 1차 멘토링</h1>
-<p class="lead">주제 1안과 2안을 고려 중이고, 1안 위주로 디벨롭하고 있습니다. <br>1안은 아키텍처 가안까지 그렸습니다.</p>
-<div class="topics">
-<a class="on" href="#t1"><span>1안, 메인</span><b>하이브리드 무중단 이관</b>글로벌몰만 AWS로 옮기고, 서울과 AWS를 함께 운영</a>
-<a href="#t2"><span>2안</span><b>실측 사이징 자동화</b>실제로 부하를 걸어 보고 알맞은 서버 사양을 찾는 플랫폼</a>
-</div>
-<a class="pill ask7" href="#ask">질문 먼저 보기</a>
-</header>
-
-
-
-<details class="topic" id="t1" open>
-<summary><div><span class="tg">1안, 메인</span><h2>하이브리드 클라우드 기반 <br>무중단 이관 프로젝트</h2></div><span class="op"></span></summary>
-<div class="tin">
-
-<section id="t1-flow" class="intro7">
-<p>국내몰과 글로벌몰을 운영 중인 쇼핑몰에서 <u class="k">글로벌몰을 AWS로 마이그레이션</u>하고, <u class="k">두 환경을 연결해 운영</u>합니다.</p>
-<ol class="flow7"><li>온프렘 구축</li><li>마이그레이션</li><li class="on">AWS 글로벌 운영</li></ol>
-</section>
-
-<section id="t1-story">
-<h3 class="sh">어떤 쇼핑몰인가</h3>
-<p class="lead2">도메인은 뷰티 쇼핑몰로 설정했습니다. 글로벌몰 주문이 2년 새 세 배로 늘었고, 절반 이상이 미국 고객이라고 가정했습니다.</p>
-<dl class="nums5 n8">
-<div><dt>회원</dt><dd>1,200만 명</dd><p>올리브영 온라인 회원의 절반 이상</p></div>
-<div><dt>연 매출</dt><dd>2조 원</dd><p>올리브영 매출의 약 3분의 1</p></div>
-<div><dt>하루 주문</dt><dd>14만 건</dd><p>연 매출 ÷ 객단가 4만 원 ÷ 365일</p></div>
-<div><dt>세일 트래픽</dt><dd>1,000 RPS</dd><p>평시 65 RPS의 약 15배</p></div>
-<div><dt>서비스 목표</dt><dd>99.9%</dd><p>주문 성공률. 응답은 p95 300ms</p></div></dl>
-<p class="cap5">모두 가정한 값이고, 실제 구축은 구성을 그대로 두고 사양과 데이터만 줄입니다. 올리브영 수치는 <a href="https://byline.network/2026/03/19_cjoliveyoung-2/">2025년 매출</a>, <a href="https://m.etnews.com/20260427000356">온라인 회원</a> 기사 기준입니다.</p>
-<h4 class="h8">뷰티를 고른 이유</h4>
-<div class="two7">
-<div><b>글로벌몰만 옮길 이유가 분명함</b><p>올리브영 글로벌몰도 <u class="k">매출의 절반 이상이 미국</u>에서 나옵니다. <a href="https://www.smarttoday.co.kr/ko-kr/articles/85651">기사 보기</a></p></div>
-<div><b>AI 상담이 자연스러움</b><p>피부 타입, 성분, 사용법처럼 <u class="k">사기 전에 물어볼 것이 많습니다.</u></p></div>
-</div>
-</section>
-
-<section id="t1-dia">
-<h3 class="sh">이관 전과 후의 구성도</h3>
-<p class="lead2">이관 전에는 서울 IDC에 두 몰이 같이 있고, 이관 후에는 <u class="k">글로벌몰만 AWS</u>에 있습니다.</p>
-<p class="hint5"><i class="r">?</i>여쭙고 싶은 점<i class="g">미정</i>아직 정하지 않은 점</p>
-<div class="pills" id="ftabs" role="group" aria-label="구성도 고르기"><button type="button" class="pill" data-fig="onprem" aria-pressed="true">이관 전</button><button type="button" class="pill" data-fig="final" aria-pressed="false">이관 후</button></div>
-<div class="slots">
-<figure class="fig"><div class="stage" data-fig="onprem"><img src="diagrams/onprem.png" alt="온프렘 구성도"><button type="button" class="pin" data-q="3" aria-label="질문 보기: 모니터링 위치" style="left:58%;top:29.59%;width:36.5%;height:14.88%"><span>?</span></button><button type="button" class="pin" data-q="4" aria-label="질문 보기: 재고 연동" style="left:44.4%;top:63.4%;width:10.6%;height:6%"><span>?</span></button><button type="button" class="note5" data-q="2" data-t="외부 접속 방식" data-d="포트포워딩이 안 되면 Cloudflare 터널로 대신하는 방법을 생각하고 있습니다." aria-label="미정: 외부 접속 방식. 포트포워딩이 안 되면 Cloudflare 터널로 대신하는 방법을 생각하고 있습니다." style="left:10.6%;top:12.89%;width:8%;height:5.12%"><span>미정</span></button><button type="button" class="note5" data-q="2" data-t="온프렘 위치" data-d="팀원 노트북으로 구축할지, kt cloud로 가정할지 고민하고 있습니다." aria-label="미정: 온프렘 위치. 팀원 노트북으로 구축할지, kt cloud로 가정할지 고민하고 있습니다." style="left:86.6%;top:17.4%;width:10.7%;height:3.4%"><span>미정</span></button><button type="button" class="note5" data-q="5" data-t="챗봇 도입 시점" data-d="온프렘부터 둘지, 이관하면서 추가할지 고민하고 있습니다." aria-label="미정: 챗봇 도입 시점. 온프렘부터 둘지, 이관하면서 추가할지 고민하고 있습니다." style="left:16.35%;top:84.21%;width:15.85%;height:9.42%"><span>미정</span></button><button type="button" class="note5" data-q="5" data-t="챗봇 도입 시점" data-d="온프렘부터 둘지, 이관하면서 추가할지 고민하고 있습니다." aria-label="미정: 챗봇 도입 시점. 온프렘부터 둘지, 이관하면서 추가할지 고민하고 있습니다." style="left:66.95%;top:84.21%;width:15.85%;height:9.42%"><span>미정</span></button></div><figcaption><span>이관 전, 서울 IDC</span><button type="button" class="big" data-fig="onprem">크게 보기</button></figcaption></figure>
-<figure class="fig" hidden><div class="stage" data-fig="final"><img src="diagrams/final.png?v=3" alt="최종 아키텍처"><button type="button" class="pin" data-q="2" aria-label="질문 보기: 서울과 AWS 연결" style="left:31.2%;top:59.2%;width:8.5%;height:9.9%"><span>?</span></button><button type="button" class="note5" data-q="3" data-t="관제 위치" data-d="kt cloud에 둘지, 다른 곳에 둘지 온프렘 위치에 맞춰 정하려고 합니다." aria-label="미정: 관제 위치. kt cloud에 둘지, 다른 곳에 둘지 온프렘 위치에 맞춰 정하려고 합니다." style="left:1.8%;top:14.4%;width:24.9%;height:11.4%"><span>미정</span></button><button type="button" class="note5" data-q="4" data-t="재고 차감 방식" data-d="서울과 연결이 끊기면 차감 요청을 큐에 쌓아 두었다가 처리하는 방법을 생각하고 있습니다." aria-label="미정: 재고 차감 방식. 서울과 연결이 끊기면 차감 요청을 큐에 쌓아 두었다가 처리하는 방법을 생각하고 있습니다." style="left:81%;top:58.4%;width:5.3%;height:7.9%"><span>미정</span></button><button type="button" class="note5" data-q="5" data-t="챗봇 모델" data-d="온프렘에서 쓰던 모델을 Bedrock으로 바꿀지 고민하고 있습니다." aria-label="미정: 챗봇 모델. 온프렘에서 쓰던 모델을 Bedrock으로 바꿀지 고민하고 있습니다." style="left:84.7%;top:80.6%;width:3.6%;height:8%"><span>미정</span></button></div><figcaption><span>이관 후, 서울 IDC와 AWS</span><button type="button" class="big" data-fig="final">크게 보기</button></figcaption></figure>
-</div>
-</section>
-
-<section id="t1-move">
-<h3 class="sh">서비스를 멈추지 않고 옮기는 방법</h3>
-<p class="lead2">DB를 먼저 복제해 두고, 고객 접속을 <u class="k">조금씩 AWS로 넘깁니다.</u> 문제가 생기면 서울로 되돌립니다.</p>
-<ol class="steps5 five">
-<li><b>계획</b><p>서버 목록과 비용 비교</p><p class="tech">AWS Transform</p></li>
-<li><b>AWS 구축</b><p>코드로 환경 생성</p><p class="tech">Terraform</p></li>
-<li><b>DB 복제</b><p>전체 복사 후 바뀐 부분만 계속 복사</p><p class="tech">DMS</p></li>
-<li><b>앱 배포</b><p>글로벌몰을 EKS에 다시 배포</p><p class="tech">EKS, Argo CD</p></li>
-<li class="on"><b>트래픽 전환</b><p>10%, 50%, 100% 순서로 이동</p><p class="tech">Route 53</p></li>
+<header class="s0" id="status"><div class="w">
+<p class="eb">2팀 1차 멘토링</p>
+<h1>하이브리드 클라우드 기반 무중단 이관 프로젝트</h1>
+<p class="sum">국내몰과 글로벌몰을 운영 중인 쇼핑몰에서 <mark>글로벌몰을 AWS로 마이그레이션하고, 두 환경을 연결해 운영</mark>합니다.</p>
+<ol class="flow3">
+<li><small>1단계</small><b>온프렘 구축</b><p>팀원 노트북 3대를 서울 IDC로 보고 구축합니다. 방화벽과 로드밸런서는 2대씩, 쿠버네티스와 DB는 3대씩 둡니다.</p></li>
+<li><small>2단계</small><b>마이그레이션</b><p>글로벌몰만 AWS 미국 리전으로 중단 없이 옮깁니다. 국내몰은 서울에 그대로 둡니다.</p></li>
+<li><small>3단계</small><b>AWS 글로벌 운영</b><p>서울 IDC와 AWS를 함께 운영합니다. 고객용 챗봇과 운영 AI를 쓰고, kt cloud에서 통합 관제를 합니다.</p></li>
 </ol>
-<p class="after7">전환이 끝나면 서울 글로벌몰 노트북은 종료합니다. kt cloud는 <u class="k">통합 모니터링과 국내몰 DR</u>을 맡습니다.</p>
-</section>
+<p class="nt">1안을 메인으로 보고 있고, <a href="#t2">2안</a>도 함께 검토하고 있습니다. 질문부터 보시려면 <a href="#ask">여쭙고 싶은 점</a>으로 이동해 주세요.</p>
+</div></header>
 
-<section id="t1-ai">
-<h3 class="sh">AI는 고객 상담과 장애 대응에 씁니다</h3>
-<div class="ops5 ai7">
-<div><span>고객용</span><b>상담 챗봇</b><p>상품 문의와 주문 조회를 맡아 <u class="k">미국 고객과 서울 상담팀의 시차 문제</u>를 줄입니다.</p><ul><li>올리브영 AI 상담 '티키'에서 영감</li><li>오픈소스 Dify로 구현</li><li>질문에 맞는 모델을 골라 비용 절감</li></ul></div>
-<div><span>운영팀용</span><b>운영 AI (AIOps)</b><p>알림과 로그를 요약하고 <u class="k">장애 원인과 롤백 여부</u>를 추천합니다.</p><ul><li>요약은 저가 모델, 판단은 고급 모델</li><li>이관 중 진행과 롤백 판단에도 사용</li><li>실제 조치는 사람이 승인한 뒤 실행</li></ul></div>
+<section id="t1-story" class="s1"><div class="w"><h2>시나리오: 왜 글로벌몰만 옮기나</h2><p class="kick">가상의 뷰티 쇼핑몰 B사를 기준으로 했고, 구성은 실무와 같게 두되 사양과 데이터만 줄여서 구축합니다.</p><div class="story">
+<div><b>현재</b>B사는 회원 1,200만 명, 연 매출 2조 원 규모의 뷰티 쇼핑몰이다. 국내몰과 해외 고객용 글로벌몰을 모두 서울 IDC의 온프레미스 환경에서 운영하고 있다.</div>
+<div><b>문제</b>최근 2년간 글로벌몰 주문이 세 배로 늘었고, 그중 절반 이상이 미국 고객이다. 미국 고객의 요청은 매번 서울까지 오가야 해서 응답이 느리고, 현지 프로모션처럼 주문이 몰리는 시기에 맞춰 자원을 늘리기도 어렵다.</div>
+<div><b>결정</b>경영진은 내년 미국 시장 진출에 맞춰 글로벌몰을 미국 중심으로 키우기로 했다. 국내몰과 주문·재고 시스템은 서울 IDC에 그대로 두고, 글로벌몰만 AWS 미국 리전으로 이전한다. 미국 고객과 가까운 곳에서 서비스하고, 해외 수요에 맞춰 자원을 늘리고 줄일 수 있기 때문이다.</div>
+<div><b>어려운 점</b>글로벌몰은 24시간 주문을 받고 있어 서비스를 멈추고 옮길 수 없다. 이전한 뒤에도 상품과 재고는 서울이 원본이라 두 환경은 계속 연결되어 있어야 하고, 연결 구간에 장애가 나면 어느 쪽 문제인지 찾기도 어렵다.</div>
+<div class="goal"><b>목표</b>글로벌몰을 서비스 중단 없이 AWS로 이전하고, 서울 IDC와 AWS를 하나의 서비스처럼 운영할 수 있는 체계를 갖춘다.</div>
 </div>
+<details class="more"><summary><span><b>규모와 도메인은 어떻게 정했나요?</b><em>회원 1,200만 명, 연 매출 2조 원으로 가정한 근거와 뷰티 쇼핑몰로 정한 이유</em></span></summary><div class="mb"><div class="two"><div><h3>뷰티 쇼핑몰로 정한 이유</h3><p>올리브영 글로벌몰도 매출의 절반 이상이 미국에서 나올 만큼, 글로벌몰만 옮기는 상황이 자연스럽습니다. <a href="https://www.smarttoday.co.kr/ko-kr/articles/85651" target="_blank" rel="noopener">2025년 상반기 기사</a></p><p>피부 타입이나 성분처럼 사기 전에 물어볼 것이 많아 AI 상담과도 잘 맞습니다.</p></div><div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>가정</th><th>근거</th></tr></thead><tbody><tr><td>회원</td><td>1,200만 명</td><td>올리브영 온라인 회원은 약 2,150만 명 <a href="https://m.etnews.com/20260427000356" target="_blank" rel="noopener">기사</a></td></tr><tr><td>연 매출</td><td>2조 원</td><td>올리브영 2025년 매출은 5조 8,335억 원 <a href="https://byline.network/2026/03/19_cjoliveyoung-2/" target="_blank" rel="noopener">기사</a></td></tr><tr><td>하루 주문</td><td>약 14만 건</td><td>객단가 4만 원 가정</td></tr><tr><td>트래픽</td><td>평시 65 RPS</td><td>주문당 요청 40회 가정. 세일 때 약 1,000 RPS</td></tr><tr><td>서비스 목표</td><td>99.9%</td><td>주문 성공률. 응답 시간은 p95 300ms</td></tr></tbody></table></div></div></div></details>
+</div></section>
 
-</section>
+<section id="t1-dia" class="s2"><div class="w"><h2>구성도: 이관 전과 이관 후</h2><div class="bar"><div class="tabs" id="ftabs" role="group" aria-label="구성도 고르기"><button type="button" data-fig="onprem" aria-pressed="true">이관 전</button><button type="button" data-fig="final" aria-pressed="false">이관 후</button></div><p class="lg"><span><i class="pin">질문</i>누르면 질문이 보입니다</span><span><i class="tbd">미정</i>아직 정하지 않은 부분입니다</span></p></div><figure class="fig" data-fig="onprem"><div class="fs"><div class="stage" data-fig="onprem"><img src="diagrams/onprem.png" alt="온프렘 구성도"><button type="button" class="pin" data-q="3" aria-expanded="false" style="left:94.50%;top:29.59%">질문 3</button><button type="button" class="pin" data-q="4" aria-expanded="false" style="left:55.00%;top:63.40%">질문 4</button><button type="button" class="tbd" data-q="2" data-t="외부 접속 방식" data-d="포트포워딩이 안 되면 Cloudflare 터널로 대신하는 방법을 생각하고 있습니다." aria-expanded="false" style="left:22.40%;top:15.20%">미정</button><button type="button" class="tbd" data-q="2" data-t="온프렘 위치" data-d="팀원 노트북으로 구축할지, kt cloud로 가정할지 고민하고 있습니다." aria-expanded="false" style="left:86.50%;top:21.60%">미정</button><button type="button" class="tbd" data-q="5" data-t="챗봇 도입 시점" data-d="온프렘부터 둘지, 이관하면서 추가할지 고민하고 있습니다." aria-expanded="false" style="left:32.20%;top:84.21%">미정</button><button type="button" class="tbd" data-q="5" data-t="챗봇 도입 시점" data-d="온프렘부터 둘지, 이관하면서 추가할지 고민하고 있습니다." aria-expanded="false" style="left:82.80%;top:84.21%">미정</button></div></div><figcaption><span>이관 전. 국내몰과 글로벌몰이 모두 서울 IDC에 있습니다.</span><a href="diagrams/onprem.png" target="_blank" rel="noopener">크게 보기</a></figcaption></figure><figure class="fig" data-fig="final" hidden><div class="fs"><div class="stage" data-fig="final"><img src="diagrams/final.png?v=4" alt="최종 아키텍처"><button type="button" class="pin" data-q="2-1" aria-expanded="false" style="left:38.40%;top:53.60%">질문 2-1</button><button type="button" class="tbd" data-q="3" data-t="관제 위치" data-d="kt cloud에 둘지, 다른 곳에 둘지 온프렘 위치에 맞춰 정하려고 합니다." aria-expanded="false" style="left:9.40%;top:15.40%">미정</button><button type="button" class="tbd" data-q="4" data-t="재고 차감 방식" data-d="서울과 연결이 끊기면 차감 요청을 큐에 쌓아 두었다가 처리하는 방법을 생각하고 있습니다." aria-expanded="false" style="left:88.50%;top:61.00%">미정</button><button type="button" class="tbd" data-q="5" data-t="챗봇 모델" data-d="온프렘에서 쓰던 모델을 Bedrock으로 바꿀지 고민하고 있습니다." aria-expanded="false" style="left:91.40%;top:83.60%">미정</button></div></div><figcaption><span>이관 후. 글로벌몰은 AWS에서, 국내몰은 서울 IDC에서 운영합니다.</span><a href="diagrams/final.png?v=4" target="_blank" rel="noopener">크게 보기</a></figcaption></figure></div></section>
 
-<section id="t1-pros">
-<h3 class="sh">저희가 생각하는 장점과 한계</h3>
-<div class="pc7">
-<div><h4>장점</h4>
-<p><b>실제 이관 순서를 그대로 경험</b>IDC 구축부터 계획, 무중단 이전, 운영까지</p>
-<p><b>결과를 수치로 보여 줄 수 있음</b>전환 중 오류율, DB 복제 지연, DR 전환 시간, AI 모델 비용</p>
-<p><b>인프라에 집중</b>쇼핑몰과 챗봇은 오픈소스 사용</p></div>
-<div class="con"><h4>한계</h4>
-<p><b>범위가 큼</b>사이트 세 곳에 AI까지 구축</p>
-<p><b>노트북 온프렘의 제약</b>팀원 PC 부담과 외부 연결 문제</p>
-<p><b>차별점이 필요함</b>운영 AI를 이관의 진행과 롤백 판단에 직접 연결해 보완</p></div>
-</div>
-</section>
+<section id="t1-move" class="s0"><div class="w"><h2>이관 방법: 서비스를 멈추지 않고 옮기는 순서</h2><ol class="steps"><li><b>계획</b><p>서버 목록과 비용을 비교해 계획을 세웁니다.</p><small>AWS Transform</small></li><li><b>AWS 구축</b><p>AWS 환경을 코드로 만듭니다.</p><small>Terraform</small></li><li><b>DB 복제</b><p>전체를 먼저 복사하고, 바뀐 부분만 이어서 복사합니다.</p><small>DMS</small></li><li><b>앱 배포</b><p>글로벌몰을 EKS에 다시 배포합니다.</p><small>EKS, Argo CD</small></li><li><b>트래픽 전환</b><p>10%, 50%, 100% 순서로 AWS로 옮깁니다.</p><small>Route 53</small></li></ol><p class="aft">전환이 끝나면 서울의 글로벌몰 노트북을 종료합니다.</p></div></section>
 
-<section id="t1-team">
-<h3 class="sh">4개 팀이 단계마다 하는 일</h3>
-<p class="lead2">실제 회사 조직처럼 4개 팀으로 나눴습니다. <u class="k">한 사람이 주 업무와 다른 팀의 부 업무</u>를 하나씩 맡아, 팀 사이에 작업을 넘기고 함께 확인하는 과정까지 경험하려고 합니다.</p>
-<div class="team7" role="table" aria-label="단계별 팀 업무">
-<div class="r7 h7" role="row"><span role="columnheader">팀</span><span role="columnheader"><i>1</i>온프렘 구축</span><span role="columnheader"><i>2</i>마이그레이션</span><span role="columnheader"><i>3</i>AWS 글로벌 운영</span></div>
-<div class="r7" role="row"><div role="rowheader"><b>인프라운영팀</b><small>Infra Ops</small><p>주 이경현, 박진호<br>부 정혜빈, 백승호</p></div><div role="cell" data-l="1 온프렘 구축">서버, 네트워크, DB 이중화 구축</div><div role="cell" data-l="2 마이그레이션">AWS와 VPN 연결, 글로벌몰 서버 정리</div><div role="cell" data-l="3 AWS 글로벌 운영">국내몰 운영, 백업과 DR</div></div>
-<div class="r7" role="row"><div role="rowheader"><b>클라우드플랫폼팀</b><small>Cloud Platform</small><p>주 양희연, 윤민혁<br>부 이나영, 이경현</p></div><div role="cell" data-l="1 온프렘 구축">마이그레이션 계획 수립, AWS 설계</div><div role="cell" data-l="2 마이그레이션">AWS 구축, DB 복제, 트래픽 전환</div><div role="cell" data-l="3 AWS 글로벌 운영">EKS 운영, 상품과 재고 연동</div></div>
-<div class="r7" role="row"><div role="rowheader"><b>SRE팀</b><p>주 정혜빈<br>부 양희연</p></div><div role="cell" data-l="1 온프렘 구축">모니터링 구축, 이관 전 성능 측정</div><div role="cell" data-l="2 마이그레이션">오류율과 복제 지연 확인</div><div role="cell" data-l="3 AWS 글로벌 운영">통합 모니터링, 장애 훈련, 비용 리포트</div></div>
-<div class="r7" role="row"><div role="rowheader"><b>보안 AIOps팀</b><small>SecOps, AIOps</small><p>주 이나영, 백승호<br>부 윤민혁, 박진호</p></div><div role="cell" data-l="1 온프렘 구축">접근 통제 구성, AI 설계</div><div role="cell" data-l="2 마이그레이션">롤백 판단 AI 적용, 보안 점검</div><div role="cell" data-l="3 AWS 글로벌 운영">운영 AI와 챗봇 운영</div></div>
-</div>
-</section>
+<section id="t1-ai" class="s3"><div class="w"><h2>이관 뒤 운영: AI 두 가지와 kt cloud</h2><div class="g3">
+<div class="c"><small>AI 활용 1</small><h3>고객용 챗봇</h3><p>상품 문의와 주문 조회를 맡아 <mark>미국 고객과 서울 상담팀의 시차 문제</mark>를 줄입니다.</p><ul><li>올리브영 '티키'에서 영감을 받아 도입</li><li>오픈소스 Dify로 구현</li><li>질문에 맞는 모델을 골라 비용 절감</li></ul></div>
+<div class="c"><small>AI 활용 2</small><h3>운영 AI (AIOps)</h3><p>알림과 로그를 요약하고 <mark>장애 원인과 롤백 여부를 추천</mark>합니다.</p><ul><li>요약은 저가 모델, 판단은 고급 모델</li><li>이관 중 진행과 롤백 판단에도 사용</li><li>실제 조치는 사람이 승인한 뒤 실행</li></ul></div>
+<div class="c"><small>kt cloud</small><h3>통합 관제와 국내몰 DR</h3><p>IDC와 AWS의 상태를 <mark>Grafana 한 화면</mark>에서 봅니다.</p><ul><li>서울 IDC에 장애가 나면 승인 후 DR로 전환</li><li>평소에는 최소 사양으로 대기</li><li>전환 시간은 장애 훈련으로 측정</li></ul></div>
+</div></div></section>
 
-<section id="t1-more">
-<h3 class="sh">더 궁금하실 때 볼 자료</h3>
-<details class="fold f7"><summary><span><b>노트북 3대에 서버를 어떻게 나눴나요?</b><em>VM 14대, 메모리 합계 약 48GB. 노트북별 배치와 IP 대역</em></span></summary><div class="fbody"><h2>노트북 사양과 대역</h2>
+<section id="t1-pros" class="s0"><div class="w"><h2>1안의 장점과 한계</h2><div class="g2">
+<div class="c"><h3>장점</h3><dl><dt>실제 이관 순서를 그대로 따라감</dt><dd>IDC 구축, 계획, 무중단 이전, 이후 운영까지 경험합니다.</dd><dt>수치로 보여 줄 결과가 많음</dt><dd>전환 중 오류율, DB 복제 지연, DR 전환 시간, AI 모델 비용을 측정합니다.</dd><dt>인프라에 시간을 쓸 수 있음</dt><dd>쇼핑몰과 챗봇은 오픈소스를 씁니다.</dd></dl></div>
+<div class="c"><h3>한계</h3><dl><dt>범위가 큼</dt><dd>사이트 세 곳에 AI까지 더해집니다.</dd><dt>노트북 온프렘의 제약</dt><dd>팀원 PC에 부담이 되고, 외부 연결을 따로 풀어야 합니다.</dd><dt>차별점이 필요함</dt><dd>운영 AI를 이관의 진행과 롤백 판단에 직접 연결하려고 합니다.</dd></dl></div>
+</div></div></section>
+
+<section id="t1-team" class="s1"><div class="w"><h2>팀 구성과 단계별 업무</h2><p class="kick">실제 회사 조직처럼 4개 팀으로 나눴습니다. 한 사람이 주 업무와 다른 팀의 부 업무를 하나씩 맡아, 팀 사이에 작업을 넘기고 함께 확인하는 과정까지 경험하려고 합니다.</p><div class="scroll"><table class="stack team"><thead><tr><th>팀</th><th>담당</th><th>1. 온프렘 구축</th><th>2. 마이그레이션</th><th>3. AWS 글로벌 운영</th></tr></thead><tbody><tr><td>인프라운영팀</td><td>주 이경현, 박진호<br>부 정혜빈, 백승호</td><td>서버, 네트워크, DB 이중화 구축</td><td>AWS와 VPN 연결, 글로벌몰 서버 정리</td><td>국내몰 운영, 백업과 DR</td></tr><tr><td>클라우드플랫폼팀</td><td>주 양희연, 윤민혁<br>부 이나영, 이경현</td><td>마이그레이션 계획 수립, AWS 설계</td><td>AWS 구축, DB 복제, 트래픽 전환</td><td>EKS 운영, 상품과 재고 연동</td></tr><tr><td>SRE팀</td><td>주 정혜빈<br>부 양희연</td><td>모니터링 구축, 이관 전 성능 측정</td><td>오류율과 복제 지연 확인</td><td>통합 모니터링, 장애 훈련, 비용 리포트</td></tr><tr><td>보안 AIOps팀</td><td>주 이나영, 백승호<br>부 윤민혁, 박진호</td><td>접근 통제 구성, AI 설계</td><td>롤백 판단 AI 적용, 보안 점검</td><td>운영 AI와 챗봇 운영</td></tr></tbody></table></div></div></section>
+
+<section id="ask" class="s2"><div class="w"><h2>멘토님께 여쭙고 싶은 점</h2><p class="kick">질문을 누르면 고민한 배경과 생각해 본 방법이 나옵니다.</p><div class="tabs" id="qtabs" role="group" aria-label="질문 유형"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="topic" aria-pressed="false">주제 관련</button><button type="button" data-f="p1" aria-pressed="false">주제 1안</button><button type="button" data-f="etc" aria-pressed="false">기타</button></div><div class="ql"><details class="q" id="q1" data-g="topic"><summary><i>1</i><span class="qt">무중단 마이그레이션 주제가 <mark>마지막 프로젝트로 적당한지, 규모는 적정한지</mark> 궁금합니다</span></summary><div class="qb"><p>글로벌몰만 AWS로 옮기고 끝내지 않고, 이관 뒤 서울 IDC와 AWS를 함께 운영하는 것과 이관 전후 비교 측정까지 하려고 합니다.</p><p>1안을 메인으로 보고 있고, 추가로 검토한 주제도 있습니다.</p><p class="go"><a href="#t2">2안 보기</a><a href="#others">다른 후보 보기</a></p></div></details>
+<details class="q" id="q2" data-g="p1"><summary><i>2</i><span class="qt">온프렘을 <mark>팀원 노트북으로 구축할지, kt cloud로 가정해도 될지</mark> 궁금합니다</span></summary><div class="qb"><p>서울 IDC를 처음부터 직접 구축해 보고 싶어서 팀원 노트북 3대를 국내몰, 글로벌몰, 공통 장비로 나누는 방식을 먼저 생각했습니다. 다만 노트북마다 메모리를 13.5~19GB씩 프로젝트 기간 내내 써야 해서 버틸 수 있을지 걱정입니다.</p><p>그래서 kt cloud를 온프렘으로 가정하는 방법도 보고 있습니다. 이 경우 나중에 포트폴리오에 썼을 때 클라우드에서 클라우드로 옮긴 것처럼 보여 문제가 되지 않을지 고민입니다.</p><div class="scroll"><table class="stack alt"><thead><tr><th>생각해 본 방법</th><th>좋은 점</th><th>걱정되는 점</th></tr></thead><tbody><tr><td>팀원 노트북 3대</td><td>IDC 구축을 직접 경험함. 글로벌몰 노트북만 옮기면 돼서 이관 범위가 분명함</td><td>메모리 부담. 작업과 시연 때 3대가 모두 켜져 있어야 함</td></tr><tr><td>kt cloud를 온프렘으로 가정</td><td>노트북 부담이 없음. 고정 공인 IP로 AWS와 VPN을 연결할 수 있음</td><td>온프렘 경험으로 인정받기 어려울 수 있음</td></tr></tbody></table></div><div class="askbox"><b>여쭙고 싶은 점</b><ul><li>포트폴리오까지 생각하면 어느 쪽이 나을까요?</li><li>더 좋은 방식이 있다면 조언 부탁드립니다</li></ul></div><button type="button" class="tofig" data-q="2">구성도에서 보기</button></div></details>
+<details class="q" id="q2-1" data-g="p1"><summary><i>2-1</i><span class="qt">노트북으로 한다면, <mark>포트포워딩이 안 될 때</mark> 외부 접속과 AWS 연결은 어떻게 하는 게 좋을까요?</span></summary><div class="qb"><p>팀원 집 인터넷을 쓰기 때문에 포트포워딩이 막혀 있거나 공인 IP가 바뀔 수 있습니다. 그러면 외부 고객 접속과 AWS Site-to-Site VPN 연결이 어려워집니다.</p><p>저희는 외부 접속은 Cloudflare 터널로, AWS 연결은 Tailscale로 대신하는 방법을 떠올렸습니다. 같은 과정의 다른 팀이 이 방식으로 시연한 적은 있지만, 실무에서도 괜찮은 방식인지는 확신이 없습니다.</p><div class="askbox"><b>여쭙고 싶은 점</b><ul><li>이렇게 대신해도 괜찮을까요?</li><li>Site-to-Site VPN을 꼭 써 보는 편이 좋다면 어떤 방법이 있을까요?</li></ul></div><button type="button" class="tofig" data-q="2-1">구성도에서 보기</button></div></details>
+<details class="q" id="q3" data-g="p1"><summary><i>3</i><span class="qt"><mark>모니터링(관제)을 서비스와 다른 곳에 따로</mark> 두는 게 좋을까요?</span></summary><div class="qb"><p>지금 온프렘 그림에서는 방화벽, 로드밸런서, 모니터링이 공통 노트북 한 대에 있습니다. 이 노트북이 꺼지면 두 몰과 관제가 같이 멈춰서 장애가 났다는 알림도 받을 수 없습니다.</p><p>온프렘을 어디에 두느냐(2번 질문)에 따라 관제 위치도 달라질 것 같습니다.</p><div class="scroll"><table class="stack alt"><thead><tr><th>온프렘 위치</th><th>관제를 둘 곳</th><th>달라지는 점</th></tr></thead><tbody><tr><td>온프렘이 노트북이면</td><td>공통 노트북에 두거나 kt cloud로 분리</td><td>노트북에 두면 같이 멈춤. kt cloud로 빼면 서울에 장애가 나도 관제가 남음</td></tr><tr><td>온프렘이 kt cloud면</td><td>kt cloud에 같이 두거나 AWS로 분리</td><td>kt cloud에 같이 두면 노트북 때와 같은 문제가 생김</td></tr></tbody></table></div><div class="askbox"><b>여쭙고 싶은 점</b><ul><li>프로젝트 규모에서도 관제를 따로 분리하는 게 맞을까요?</li><li>작게 줄여 만든 환경이니 한곳에 두고, 한계로 설명해도 괜찮을까요?</li></ul></div><button type="button" class="tofig" data-q="3">구성도에서 보기</button></div></details>
+<details class="q" id="q4" data-g="p1"><summary><i>4</i><span class="qt">재고는 <mark>서울 DB에서만 차감하고 글로벌몰에는 복제만</mark> 해도 괜찮을까요?</span></summary><div class="qb"><p>국내몰과 글로벌몰은 같은 재고를 팔고, 원본은 서울 국내몰 DB에 있습니다. 두 DB에서 각각 차감하면 값이 엇갈릴 수 있어서, 글로벌몰 주문도 서울 재고 API로 차감하고 글로벌몰 DB에는 복제만 하려고 합니다.</p><p>이관 뒤에는 서울과 AWS 연결이 끊기는 경우가 걱정입니다. 이때는 차감 요청을 SQS에 쌓아 두었다가 연결되면 처리하려고 합니다.</p><div class="askbox"><b>여쭙고 싶은 점</b><ul><li>실무에서도 이렇게 원본 한곳에서 차감하나요?</li><li>연결이 끊긴 동안 들어온 주문은 받아도 될까요?</li></ul></div><button type="button" class="tofig" data-q="4">구성도에서 보기</button></div></details>
+<details class="q" id="q5" data-g="p1"><summary><i>5</i><span class="qt"><mark>Dify 챗봇을 온프렘부터 둘지, 이관하면서 추가할지</mark> 궁금합니다</span></summary><div class="qb"><p>Dify는 AI 챗봇을 만들고 운영하는 오픈소스 도구입니다. 저희는 상품 문의와 주문 조회를 맡는 고객 상담 챗봇에 쓰려고 합니다.</p><div class="scroll"><table class="stack alt"><thead><tr><th>생각해 본 방법</th><th>좋은 점</th><th>걱정되는 점</th></tr></thead><tbody><tr><td>온프렘부터 두기</td><td>이관 전후를 비교할 수 있고, 챗봇 이관도 해 볼 수 있음. 모델은 온프렘에서 OpenAI나 Ollama를 쓰다가 AWS로 옮기면서 Bedrock으로 바꿈</td><td>모델이 바뀌면 답변 품질도 달라져 비교가 어려울 수 있음. 대화 기록과 상품 지식 데이터도 옮겨야 함</td></tr><tr><td>이관하면서 추가하기</td><td>시나리오가 자연스럽고 AWS에 한 번만 구축하면 됨</td><td>이관 전후 비교를 할 수 없음</td></tr></tbody></table></div><div class="askbox"><b>여쭙고 싶은 점</b><ul><li>온프렘에서 쓰던 모델을 이관하면서 Bedrock으로 바꿔도 괜찮을까요?</li><li>대화 기록과 지식 데이터를 옮길 때 특히 조심할 점이 있을까요?</li><li>국내몰과 글로벌몰에 각각 두는 게 맞을까요? 글로벌몰에만 두고 같이 쓰면 국내 고객의 데이터와 주문 조회가 미국을 거치게 되어 걱정입니다</li></ul></div><button type="button" class="tofig" data-q="5">구성도에서 보기</button></div></details>
+<details class="q" id="q6" data-g="etc"><summary><i>6</i><span class="qt">취업용 포트폴리오로는 <mark>GitHub와 GitLab</mark> 중 어느 쪽이 좋을까요?</span></summary><div class="qb"><p>현업에서는 GitLab을 많이 쓴다고 들었습니다. 포트폴리오로 보여 주기에는 GitHub가 쉽고, 기업 내부 환경과 비슷한 경험은 GitLab이 나을 것 같아 고민입니다.</p><div class="askbox"><b>여쭙고 싶은 점</b><ul><li>코드 관리와 CI/CD를 어느 쪽으로 하는 게 도움이 될까요?</li></ul></div></div></details>
+</div></div></section>
+
+<section id="t1-more" class="s1"><div class="w"><h2>1안 참고 자료</h2><details class="more"><summary><span><b>노트북 3대에 서버를 어떻게 나눴나요?</b><em>VM 14대, 메모리 합계 약 48GB. 노트북별 배치와 IP 대역</em></span></summary><div class="mb">
 <p class="kick">VM 합계 48GB 구성 기준. 구역끼리 대역이 겹치지 않게 나눔</p>
 <div class="two">
 <div class="scroll">
@@ -690,14 +306,14 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 </div>
 </div>
 <p class="note">PC 부담 줄이는 방법: Dify, Harbor, 모니터링을 클라우드로 옮기면 VM 합계 약 48GB → 35GB. 구조도에는 원안(온프렘 배치)으로 표시함.</p></div></details>
-<details class="fold f7"><summary><span><b>어떤 기술을 어디에 쓰나요?</b><em>네트워크, DB, 이관, 모니터링, AI에 쓰는 도구</em></span></summary><div class="fbody"><h2>기술 구성 한눈에</h2>
+<details class="more"><summary><span><b>어떤 기술을 어디에 쓰나요?</b><em>네트워크, DB, 이관, 모니터링, AI에 쓰는 도구</em></span></summary><div class="mb">
 <p class="kick">범주별로 어떤 도구를 어디에, 무엇에 쓰는지 정리함</p>
 <div class="stackgrid">
 <div class="cat"><h3>네트워크와 보안</h3><p class="why">망 분리, 접근 통제, 두 환경 연결</p><dl>
 <dt>pfSense ×2</dt><dd>온프렘 방화벽, VIP로 이중화</dd>
 <dt>HAProxy + Keepalived ×2</dt><dd>온프렘 L4 분배, VIP로 이중화</dd>
 <dt>Teleport, Vault</dt><dd>서버 접근 기록, 비밀값 보관</dd>
-<dt>Tailscale</dt><dd>노트북 3대 연결 (현재안, 확인 필요 사항 참고)</dd>
+<dt>Tailscale</dt><dd>노트북 3대 연결</dd>
 <dt>S2S VPN + Transit GW</dt><dd>서울 IDC와 AWS 연결</dd>
 <dt>CloudFront + WAF, ALB</dt><dd>해외 고객 진입, 웹 공격 차단</dd>
 </dl></div>
@@ -740,7 +356,7 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 <dt>kt cloud 웜 스탠바이</dt><dd>k8s 최소 노드, PostgreSQL 복제본. 평소 축소, 장애 시 확장</dd>
 </dl></div>
 </div></div></details>
-<details class="fold f7"><summary><span><b>운영 AI와 챗봇은 어떻게 동작하나요?</b><em>알림이 들어와 사람이 승인하기까지, 챗봇이 상품과 주문을 읽는 방법</em></span></summary><div class="fbody"><h2>AI 처리 흐름</h2>
+<details class="more"><summary><span><b>운영 AI와 챗봇은 어떻게 동작하나요?</b><em>알림이 들어와 사람이 승인하기까지의 순서와, 챗봇이 상품과 주문을 읽는 방법</em></span></summary><div class="mb">
 <p class="kick">운영 AI는 싼 모델로 요약하고 비싼 모델로 판단한 뒤 사람이 승인함. 고객 챗봇은 데이터 종류마다 읽는 길을 나눔</p>
 <div class="two">
 <div>
@@ -769,35 +385,9 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 <p class="note">안전장치: Bedrock Guardrails(실시간 차단), promptfoo(배포 전 테스트), 대화 로그 개인정보 마스킹, 근거 문서 없으면 상담원 연결.</p>
 </div>
 </div></div></details>
-<details class="fold f7"><summary><span><b>회사 시나리오가 궁금하신가요?</b><em>B사가 글로벌몰만 옮기기로 한 배경</em></span></summary><div class="fbody"><div class="prose">
-<p>B사는 <mark>회원 1,200만 명, 연 매출 2조 원 규모</mark>의 뷰티 쇼핑몰이다. 국내몰과 해외 고객용 글로벌몰을 모두 서울 IDC의 온프레미스 환경에서 운영하고 있다.</p>
-<p>최근 2년간 글로벌몰 주문이 세 배로 늘었고, 그중 절반 이상이 미국 고객이다. 미국 고객의 요청은 매번 서울까지 오가야 해서 응답이 느리고, 현지 프로모션처럼 주문이 몰리는 시기에 맞춰 자원을 늘리기도 어렵다. 경영진은 내년 미국 시장 진출에 맞춰 글로벌몰을 미국 중심으로 키우기로 했다.</p>
-<p>B사는 국내몰과 주문·재고 시스템은 서울 IDC에 그대로 두고, 글로벌몰만 AWS 미국 리전으로 이전하기로 했다. 미국 고객과 가까운 곳에서 서비스할 수 있고, 해외 수요에 맞춰 자원을 늘리고 줄일 수 있기 때문이다.</p>
-<p>다만 글로벌몰은 24시간 주문을 받고 있어 서비스를 멈추고 옮길 수 없다. 이전한 뒤에도 상품과 재고는 서울이 원본이라 두 환경은 계속 연결되어 있어야 하고, 연결 구간에 장애가 나면 어느 쪽 문제인지 찾기도 어렵다. B사는 <mark>글로벌몰을 서비스 중단 없이 AWS로 이전하고, 서울 IDC와 AWS를 하나의 서비스처럼 운영할 수 있는 체계</mark>를 갖추고자 한다.</p>
-</div></div></details>
-<a class="pill org9" href="original/plan1.html" target="_blank" rel="noopener">1안 원본 문서 보기</a>
-</section>
-</div>
-</details>
+<p class="org"><a href="original/plan1.html" target="_blank" rel="noopener">1안 원본 문서 보기</a></p></div></section>
 
-<section class="sec" id="ask">
-<h2>멘토님께 여쭙고 싶은 점</h2>
-<div class="pills" id="qtabs" role="group" aria-label="질문 유형"><button type="button" class="pill" data-f="all" aria-pressed="true">전체</button><button type="button" class="pill" data-f="topic" aria-pressed="false">주제 관련</button><button type="button" class="pill" data-f="p1" aria-pressed="false">주제 1안</button><button type="button" class="pill" data-f="etc" aria-pressed="false">기타</button></div>
-<div class="deck" id="qs">
-<article class="qa" id="q1" data-g="topic"><h3><button type="button" class="qh" aria-expanded="false" aria-controls="b1"><i>1</i><span class="qt">이 주제가 마지막 프로젝트로 괜찮을까요?</span></button></h3><div class="qb" id="b1"><p class="qk">주제 관련</p><p class="qbig" aria-hidden="true">이 주제가 마지막 프로젝트로 괜찮을까요?</p><p>글로벌몰만 AWS로 옮긴 뒤, 서울 IDC와 AWS를 함께 운영하고 이관 전후를 비교 측정하려고 합니다.</p><div class="ask6"><b>여쭙고 싶은 점</b><p>주제가 마지막 프로젝트로 적당할까요?</p><p>7명이 하기에 규모도 적정할까요?</p></div><p class="go">추가로 검토한 주제도 있습니다<br><a class="pill" href="#t2">2안 보기</a><a class="pill" href="#others">다른 후보 보기</a></p></div></article>
-<article class="qa" id="q2" data-g="p1"><h3><button type="button" class="qh" aria-expanded="false" aria-controls="b2"><i>2</i><span class="qt">온프렘을 어디에 만들까요?</span></button></h3><div class="qb" id="b2"><p class="qk">주제 1안</p><p class="qbig" aria-hidden="true">온프렘을 어디에 만들까요?</p><p>IDC를 직접 구축해 보고 싶어 팀원 노트북을 먼저 생각했습니다. 메모리가 버틸지 걱정돼 kt cloud로 가정하는 방법도 보고 있습니다.</p><div class="seg"><div class="pills" role="group" aria-label="방법 고르기"><button type="button" class="pill" data-o="0" aria-pressed="true">팀원 노트북 3대</button><button type="button" class="pill" data-o="1" aria-pressed="false">kt cloud로 가정</button></div><div class="opt6" data-o="0"><dl class="pc6"><div><dt>좋은 점</dt><dd>IDC 구축을 직접 경험할 수 있음</dd></div><div><dt>걱정되는 점</dt><dd>노트북마다 메모리 13.5~19GB를 기간 내내 써야 함</dd></div></dl><p>집 인터넷이라 포트포워딩이 막히면 외부 접속과 AWS VPN 연결이 어려워집니다. Cloudflare 터널과 Tailscale로 대신하는 방법을 떠올렸는데, 실무에서도 괜찮은지 확신이 없습니다.</p><div class="ask6"><b>여쭙고 싶은 점</b><p>포트포워딩이 안 되면 이렇게 대신해도 괜찮을까요?</p><p>Site-to-Site VPN을 꼭 써 보는 편이 좋을까요?</p></div></div><div class="opt6" data-o="1" hidden><dl class="pc6"><div><dt>좋은 점</dt><dd>노트북 부담이 없고 고정 공인 IP를 쓸 수 있음</dd></div><div><dt>걱정되는 점</dt><dd>클라우드에서 클라우드로 옮긴 것처럼 보일 수 있음</dd></div></dl><div class="ask6"><b>여쭙고 싶은 점</b><p>나중에 포트폴리오에 썼을 때 문제가 될까요?</p><p>더 좋은 방식이 있다면 조언 부탁드립니다</p></div></div></div><button type="button" class="tofig pill" data-q="2">구성도에서 보기</button></div></article>
-<article class="qa" id="q3" data-g="p1"><h3><button type="button" class="qh" aria-expanded="false" aria-controls="b3"><i>3</i><span class="qt">모니터링(관제)은 따로 둘까요?</span></button></h3><div class="qb" id="b3"><p class="qk">주제 1안</p><p class="qbig" aria-hidden="true">모니터링(관제)은 따로 둘까요?</p><p>지금은 공통 노트북에 방화벽, 로드밸런서, 모니터링이 모여 있습니다. 이 노트북이 꺼지면 장애 알림도 받을 수 없습니다.</p><div class="seg"><div class="pills" role="group" aria-label="방법 고르기"><button type="button" class="pill" data-o="0" aria-pressed="true">온프렘이 노트북이면</button><button type="button" class="pill" data-o="1" aria-pressed="false">온프렘이 kt cloud면</button></div><div class="opt6" data-o="0"><p>관제를 kt cloud로 빼면 서울에 장애가 나도 계속 볼 수 있습니다.</p></div><div class="opt6" data-o="1" hidden><p>관제도 kt cloud에 두면 같이 멈출 수 있어, AWS로 빼는 방법을 생각하고 있습니다.</p></div></div><div class="ask6"><b>여쭙고 싶은 점</b><p>프로젝트 규모에서도 관제를 분리하는 게 맞을까요?</p><p>한곳에 두고 한계로 설명해도 괜찮을까요?</p></div><button type="button" class="tofig pill" data-q="3">구성도에서 보기</button></div></article>
-<article class="qa" id="q4" data-g="p1"><h3><button type="button" class="qh" aria-expanded="false" aria-controls="b4"><i>4</i><span class="qt">재고는 서울에서만 차감해도 될까요?</span></button></h3><div class="qb" id="b4"><p class="qk">주제 1안</p><p class="qbig" aria-hidden="true">재고는 서울에서만 차감해도 될까요?</p><p>국내몰과 글로벌몰이 같은 재고를 팝니다. 두 DB에서 각각 차감하면 값이 엇갈릴 수 있어, 서울에서만 차감하고 글로벌몰 DB에는 복제만 하려고 합니다.</p><div class="ask6"><b>여쭙고 싶은 점</b><p>실무에서도 원본 한곳에서 차감하나요?</p><p>서울과 연결이 끊긴 동안 들어온 주문은 받아도 될까요?</p></div><button type="button" class="tofig pill" data-q="4">구성도에서 보기</button></div></article>
-<article class="qa" id="q5" data-g="p1"><h3><button type="button" class="qh" aria-expanded="false" aria-controls="b5"><i>5</i><span class="qt">Dify 챗봇은 언제부터 넣을까요?</span></button></h3><div class="qb" id="b5"><p class="qk">주제 1안</p><p class="qbig" aria-hidden="true">Dify 챗봇은 언제부터 넣을까요?</p><p>Dify는 AI 챗봇을 만들고 운영하는 오픈소스 도구입니다. 상품 문의와 주문 조회를 맡기려고 합니다.</p><div class="seg"><div class="pills" role="group" aria-label="방법 고르기"><button type="button" class="pill" data-o="0" aria-pressed="true">온프렘부터</button><button type="button" class="pill" data-o="1" aria-pressed="false">이관하면서 추가</button></div><div class="opt6" data-o="0"><dl class="pc6"><div><dt>좋은 점</dt><dd>이관 전후를 비교할 수 있음</dd></div><div><dt>걱정되는 점</dt><dd>대화 기록과 지식 데이터도 옮겨야 함</dd></div></dl><p>온프렘에서는 OpenAI나 Ollama 모델을 쓰고, 이관하면서 Bedrock으로 바꾸려고 합니다.</p><div class="ask6"><b>여쭙고 싶은 점</b><p>이관하면서 모델까지 바꿔도 괜찮을까요?</p><p>데이터를 옮길 때 조심할 점이 있을까요?</p></div></div><div class="opt6" data-o="1" hidden><dl class="pc6"><div><dt>좋은 점</dt><dd>시나리오가 자연스럽고 AWS에 한 번만 구축</dd></div><div><dt>걱정되는 점</dt><dd>이관 전후 비교가 어려움</dd></div></dl><p>글로벌몰에만 두고 국내몰도 같이 쓰면, 국내 고객 데이터가 미국을 거치게 됩니다.</p><div class="ask6"><b>여쭙고 싶은 점</b><p>데이터 문제가 없으려면 두 몰에 각각 둬야 할까요?</p></div></div></div><button type="button" class="tofig pill" data-q="5">구성도에서 보기</button></div></article>
-<article class="qa" id="q6" data-g="etc"><h3><button type="button" class="qh" aria-expanded="false" aria-controls="b6"><i>6</i><span class="qt">GitHub와 GitLab 중 어디가 좋을까요?</span></button></h3><div class="qb" id="b6"><p class="qk">기타</p><p class="qbig" aria-hidden="true">GitHub와 GitLab 중 어디가 좋을까요?</p><p>현업에서는 GitLab을 많이 쓴다고 들었습니다. 포트폴리오로 보여 주기에는 GitHub가 쉬울 것 같아 고민입니다.</p><div class="ask6"><b>여쭙고 싶은 점</b><p>취업을 생각하면 코드 관리와 CI/CD를 어느 쪽으로 하는 게 좋을까요?</p></div></div></article>
-</div>
-</section>
-
-<details class="topic t2" id="t2" open>
-<summary><div><span class="tg">2안</span><h2>실측 사이징 자동화 플랫폼</h2></div><span class="op"></span></summary>
-<div class="tin">
-<section>
-<p class="quote">"계산한 견적이 아니라, 실측으로 검증된 사양을 돌려준다."</p>
+<section id="t2" class="s3"><div class="w"><h2>2안: 실측 사이징 자동화 플랫폼</h2><p class="quote">"계산한 견적이 아니라, 실측으로 검증된 사양을 돌려준다."</p>
 <p class="sum">요청서 한 장을 받아 온프렘에서 반복 실측으로 합격 사양을 찾고, AWS와 kt cloud에서 한 번씩 최종 검증한 뒤 자원을 자동 회수하는 플랫폼을 구축하고 상시 운영한다. 웹 화면, 자연어 주문, AI 분석 없이 인프라 파이프라인으로만 만든다.</p>
 <div class="pillars">
 <div class="main"><b>On-premise<span class="badge">본체</span></b>상시 운영되는 플랫폼 본체(Git, CI, 파이프라인, 모니터링)와, 추가 비용 없이 사양을 올려 가며 재는 반복 실측 존</div>
@@ -806,17 +396,17 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 </div>
 <p class="small"><b>요청자가 받는 결과</b>: 실측으로 검증된 사양(tfvars), 환경별 비용 비교 리포트, 같은 환경을 다시 만드는 IaC 코드. 측정에 쓴 자원은 즉시 자동 삭제</p>
 <div class="t2note"><b>고민 중: 요청 입력 방식</b>처음에는 자연어로 받고 AI가 명세로 바꾸는 방식이었고, 지금은 YAML 요청서를 Git PR로 받는 단순한 방식을 보고 있습니다</div>
-</section>
+</div></section>
 
-<section class="band" id="t2-prob"><h2>해결하려는 문제</h2>
+<section id="t2-prob" class="s0"><div class="w"><h2>2안이 해결하려는 문제</h2>
 <p class="kick">신규 서비스의 인프라 사양을 정할 때 생기는 두 가지 문제에서 출발함</p>
 <div class="story">
 <div><b>사양을 감으로 잡는 문제</b>신규 서비스 인프라 사양을 감이나 단순 계산기로 잡으면 과다 할당(비용 낭비) 또는 과소 할당(장애)이 반복된다.</div>
 <div><b>직접 검증하는 비용</b>직접 검증하려면 테스트 환경 구축, 부하 측정, 정리에 수작업이 많이 들고, 삭제 누락으로 좀비 리소스 과금이 생긴다.</div>
 <div class="goal"><b>목표와 범위</b>요청서만 받으면 표준 모듈로 인프라를 실제로 띄워 측정하고, 합격한 사양과 비용 비교를 남긴 뒤 자원을 정리한다. 지원 워크로드는 표준 유형 2~3개(웹 3티어, 사내 업무 시스템 등)로 한정한다.</div>
-</div></section>
+</div></div></section>
 
-<section class="band" id="t2-dia"><h2>구조도</h2>
+<section id="t2-dia" class="s1"><div class="w"><h2>2안 구조도</h2>
 <p class="kick">온프렘이 플랫폼 본체와 반복 실측을 맡고, 클라우드 두 곳은 합격 사양을 한 번씩만 띄워 확인한다. 동그라미 숫자는 아래 핵심 흐름 단계와 같다</p>
 <div class="legend" aria-hidden="true">
 <span><i style="background:var(--onp);box-shadow:inset 0 0 0 1.5px var(--onps)"></i>On-premise</span>
@@ -897,22 +487,21 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 
 </div>
 <figcaption>요청 한 건이 지나가는 길. 점선 화살표는 플랫폼 state와 실행 기록을 kt cloud에 백업하는 경로. 좁은 화면에서는 그림을 옆으로 밀어서 볼 수 있다.</figcaption>
-</figure></section>
-<section class="band" id="t2-flow"><h2>진행 순서</h2>
+</figure></div></section>
+
+<section id="t2-flow" class="s0"><div class="w"><h2>2안 진행 순서</h2>
 <p class="kick">요청 한 건이 들어와서 결과가 남을 때까지, 사람은 PR 승인만 한다. 3단계 반복 실측이 이 안의 중심이다</p>
 <ol class="flow f5">
-<li><span class="n">① 1단계</span><b>요청 등록</b><span>요청자가 요청서 YAML(워크로드 유형, 예상 트래픽, 목표 응답시간, 예산, 대상 환경)로 PR을 만든다.</span><span class="tool">Git</span></li>
+<li><span class="n">① 1단계</span><b>요청 등록</b><span>요청자가 요청서 YAML(워크로드 유형, 예상 트래픽, 목표 응답시간, 예산, 대상 환경)⁠로 PR을 만든다.</span><span class="tool">Git</span></li>
 <li><span class="n">② 2단계</span><b>사전 검증</b><span>CI가 스키마로 누락을 막고, 정책 검사로 모순과 정책 위반을 걸러 내고, terraform plan을 돌린다. 담당자가 PR을 승인하면 측정을 시작한다.</span><span class="tool">CI, 정책 검사 도구</span></li>
-<li class="key"><span class="n">③ 3단계</span><b>온프렘 반복 실측</b><span>추가 비용이 없는 On-premise에 표준 모듈로 초기 사양을 자동 구축해 부하를 측정하고, 미달하면 사양을 올려 재측정해 합격 사양을 찾는다.</span><span class="tool">Terraform, 부하 측정 도구</span></li>
+<li class="key"><span class="n">③ 3단계</span><b>온프렘 반복 실측</b><span>추가 비용이 없는 <span style="white-space:nowrap">On-premise</span>에 표준 모듈로 초기 사양을 자동 구축해 부하를 측정하고, 미달하면 사양을 올려 재측정해 합격 사양을 찾는다.</span><span class="tool">Terraform, 부하 측정 도구</span></li>
 <li><span class="n">④ 4단계</span><b>클라우드 최종 검증</b><span>합격 사양을 AWS와 kt cloud에 각 1회 배포해 성능과 실측 비용을 확인한다. 미달하면 한 단계 올려 1회 재측정하고, 건당 비용 상한을 넘으면 중단 후 보고한다.</span><span class="tool">AWS, kt cloud</span></li>
 <li><span class="n">⑤ 5단계</span><b>결과 기록, 회수</b><span>검증 사양(tfvars)과 환경별 비용 비교 리포트를 PR 코멘트와 대시보드로 남기고, 측정 자원은 즉시 자동 삭제한다.</span><span class="tool">Git, Grafana, terraform destroy</span></li>
-</ol></section>
+</ol></div></section>
 
+<section id="t2-ask" class="s2"><div class="w"><h2>2안에서 여쭙고 싶은 점</h2><div class="ql"><details class="q"><summary><i>1</i><span class="qt">요청을 자연어로 받고 AI가 명세로 바꾸는 방식이 <mark>인프라 과제치고 개발 비중이 커 보이는지</mark>, YAML 요청서를 Git PR로 받는 방식으로 단순화하는 편이 나은지 궁금합니다</span></summary><div class="qb"><p>원안은 자연어 주문과 AI 명세 변환이었고, 인프라 과제로 좁힌 안은 YAML 요청서와 PR 승인입니다. 아직 어느 쪽으로 갈지 정하지 않았습니다.</p></div></details><details class="q"><summary><i>2</i><span class="qt">노트북 온프렘에서 찾은 합격 사양을 클라우드로 옮길 때 <mark>같은 벤치마크로 환산 기준을 둘지</mark>, 온프렘은 어느 계층이 먼저 막히는지 찾는 용도로 좁힐지 궁금합니다</span></summary><div class="qb"><p>노트북과 클라우드는 CPU, 디스크 성능이 달라서 온프렘 합격 사양이 그대로 맞지 않을 수 있습니다.</p></div></details></div></div></section>
 
-
-
-<section id="t2-ask"><h3 class="sh">2안에서 여쭙고 싶은 점</h3><details class="qd"><summary><span class="qn">1</span><span class="qt">요청을 자연어로 받고 AI가 명세로 바꾸는 방식이 <mark>인프라 과제치고 개발 비중이 커 보이는지</mark>, YAML 요청서를 Git PR로 받는 방식으로 단순화하는 편이 나은지 궁금합니다</span></summary><div class="qb"><p>원안은 자연어 주문과 AI 명세 변환이었고, 인프라 과제로 좁힌 안은 YAML 요청서와 PR 승인입니다. 아직 어느 쪽으로 갈지 정하지 않았습니다.</p></div></details><details class="qd"><summary><span class="qn">2</span><span class="qt">노트북 온프렘에서 찾은 합격 사양을 클라우드로 옮길 때 <mark>같은 벤치마크로 환산 기준을 둘지</mark>, 온프렘은 어느 계층이 먼저 막히는지 찾는 용도로 좁힐지 궁금합니다</span></summary><div class="qb"><p>노트북과 클라우드는 CPU, 디스크 성능이 달라서 온프렘 합격 사양이 그대로 맞지 않을 수 있습니다.</p></div></details></section>
-<section id="t2-more"><h3 class="sh">더 궁금하실 때 볼 자료</h3><details class="fold f7"><summary><span><b>기존 도구와 무엇이 다른가요?</b><em>출시 전 인프라를 직접 띄워 세 환경을 비교. Infracost, Compute Optimizer, Akamas와 비교한 표</em></span></summary><div class="fbody">
+<section id="t2-more" class="s1"><div class="w"><h2>2안 참고 자료</h2><details class="more"><summary><span><b>기존 도구와 무엇이 다른가요?</b><em>Infracost, Compute Optimizer, Akamas와 비교한 표</em></span></summary><div class="mb">
 <p class="kick">비슷한 일을 하는 도구는 이미 있다. 다만 가격표로 계산하거나, 이미 운영 중인 자원의 데이터로 권고하거나, 있는 앱의 설정을 튜닝한다. 이 안은 아직 없는 인프라를 실제로 띄워 세 환경을 같은 기준으로 잰다</p>
 <div class="cmp c4">
 <div class="card"><span class="k">가격표로 계산</span><b>Infracost, AWS Migration Evaluator</b>배포 전 비용을 추정한다. 성능은 재지 않는다.</div>
@@ -948,7 +537,7 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 </div>
 <p class="note" style="margin-top:14px">출처(2026-12-21 확인): <a href="https://github.com/infracost/infracost">Infracost</a>, <a href="https://aws.amazon.com/migration-evaluator/">AWS Migration Evaluator</a>, <a href="https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html">AWS Compute Optimizer</a>, <a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/">Kubernetes VPA</a>, <a href="https://www.cloudbolt.io/how-stormforge-works/">StormForge</a>, <a href="https://www.dynatrace.com/news/blog/a-guide-to-autonomous-performance-optimization/">Akamas(Dynatrace 블로그)</a></p>
 </div></details>
-<details class="fold f7"><summary><span><b>플랫폼은 어떻게 운영하나요?</b><em>모니터링, 알림, 이중화, 비용 상한</em></span></summary><div class="fbody">
+<details class="more"><summary><span><b>플랫폼은 어떻게 운영하나요?</b><em>모니터링, 알림, 이중화, 비용 상한</em></span></summary><div class="mb">
 <p class="kick">플랫폼 자체를 서비스처럼 운영한다. 관측은 네 가지를 보고, 기준을 넘으면 Slack으로 알린다</p>
 <h3 style="margin-top:0">관측과 알림 (Prometheus, Grafana, Alertmanager, Loki)</h3>
 <div class="grid4">
@@ -968,7 +557,8 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 <tr><td>비용 상한, 알림</td><td>테스트 비용이 임계치를 넘으면 신규 요청 차단 + 즉시 알림</td></tr>
 </tbody>
 </table>
-</div></div></details><details class="fold f7"><summary><span><b>어떤 기술을 쓰나요?</b><em>요청 검사, 부하 측정, 비용 관리에 쓰는 도구와 후보</em></span></summary><div class="fbody">
+</div></div></details>
+<details class="more"><summary><span><b>어떤 기술을 쓰나요?</b><em>요청 검사, 부하 측정, 비용 관리에 쓰는 도구와 후보</em></span></summary><div class="mb">
 <p class="kick">범주별로 무엇을 어디에 두는지 정리함. 아직 도구를 정하지 않은 곳은 후보로 표시</p>
 <div class="stackgrid">
 <div class="cat"><h3>플랫폼 본체</h3><p class="why">On-premise, 상시 운영</p><dl>
@@ -1003,28 +593,16 @@ u.k{background-image:linear-gradient(light-dark(#a9d9f0,#2c5b73),light-dark(#a9d
 <dt>TTL 회수</dt><dd>삭제가 누락된 자원을 주기적으로 강제 회수</dd>
 <dt>비용 상한</dt><dd>건당 상한 초과 시 중단 후 보고. 누적 테스트 비용이 임계치를 넘으면 신규 요청 차단</dd>
 </dl></div>
-</div></div></details><a class="pill org9" href="original/plan2.html" target="_blank" rel="noopener">2안 원본 문서 보기</a>
-</section>
-</div>
-</details>
+</div></div></details>
+<p class="org"><a href="original/plan2.html" target="_blank" rel="noopener">2안 원본 문서 보기</a></p></div></section>
 
-<section class="sec" id="others">
-<h2>다른 후보</h2>
-<div class="cands" id="cands"></div>
-</section>
+<section id="others" class="s3"><div class="w"><h2>함께 논의한 다른 후보</h2><div class="g3" id="cands"></div></div></section>
 
 </main>
-<dialog id="qdlg" aria-labelledby="dq"><div class="dh"><span class="qn" id="dn"></span><b id="dq"></b><button type="button" class="x" aria-label="닫기">닫기</button></div><div class="db" id="db"></div><div class="df"><button type="button" id="dgo">질문 목록에서 보기</button></div></dialog>
-<dialog id="fdlg" aria-label="구성도 크게 보기"><div class="dh"><b id="ft"></b><button type="button" class="x" aria-label="닫기">닫기</button></div><div class="fs" id="fs"></div></dialog>
-
 <script>
 {
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function openFor(id){const el=id&&document.getElementById(id);if(!el)return;const d=el.matches('details.topic')?el:el.closest('details.topic');if(d)d.open=true;}
-addEventListener('hashchange',()=>openFor(location.hash.slice(1)));
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openFor(a.getAttribute('href').slice(1))));
-openFor(location.hash.slice(1));
 const C=[
  ['사내 LLM 서빙 플랫폼과 GPU 비용 최적화','희연','사내 데이터를 외부로 보낼 수 없는 회사가 오픈소스 LLM을 쿠버네티스에 올려, 응답 속도 기준을 지키면서 GPU 자동 확장, 캐싱, 저가 인스턴스로 비용을 줄임. Bedrock 같은 관리형 서비스와 비교해 어느 사용량부터 자체 운영이 유리한지 근거를 남김'],
  ['AWS와 kt cloud 멀티클라우드 Active-Active','나영','같은 쇼핑몰을 두 클라우드에 동시에 띄워 트래픽을 나누고, 한쪽이 멈추면 Route 53 헬스체크로 2분 안에 남은 쪽으로 넘김. DB 쓰기는 한쪽에만 두고, Argo CD로 한 번 배포하면 두 클러스터에 같이 반영. 전환 시간과 오류율 측정'],
@@ -1032,55 +610,37 @@ const C=[
  ['kt cloud와 AWS 하이브리드 백업, 복구 자동화','민혁','국정자원 화재 사례에서 출발. kt cloud를 본 센터로 두고 AWS에 지워지지 않는 백업을 쌓으며, 센터가 멈추면 서비스 의존성과 중요도 등급을 보고 AI가 복구 순서를 제안. 1등급 서비스 1시간 내 복구를 훈련으로 반복 측정'],
  ['사내 AI 에이전트 플랫폼','진호','AI 에이전트가 해킹당하거나 실수해도 회사 데이터가 안전하도록, 도구 호출을 위험 등급별로 검사하는 검문소, 15분짜리 임시 자격 증명, 샌드박스, 10초 비상 정지를 갖춤. 고객 데이터는 온프렘, AI는 AWS'],
  ['공연, 행사 인파 안전 AI 관제','경현','행사마다 Terraform으로 관제 시스템을 띄우고, 현장 서버가 구역별 인원을 세서 보내면 AI가 15분 뒤 밀집도를 예측해 경보를 냄. 행사가 끝나면 리포트를 남기고 자원을 자동으로 정리']];
-$('#cands').innerHTML=C.map(c=>`<div><i>${esc(c[1])}</i><b>${esc(c[0])}</b>${esc(c[2])}</div>`).join('');
-// 구성도 번호와 질문 연결
-const qd=$('#qdlg'),fd=$('#fdlg');let curQ=0;
-const deck=$('#qs'),qas=$$('#qs .qa'),wide=matchMedia('(min-width:900px)');
-function fit(){const a=$('#qs .qa.on .qb');deck.style.minHeight=wide.matches&&a?a.offsetHeight+'px':'';}
-function pick(n,shut){qas.forEach(q=>{const on=q.id==='q'+n&&!(shut&&q.classList.contains('on'));q.classList.toggle('on',on);q.querySelector('.qh').setAttribute('aria-expanded',on);});fit();}
-qas.forEach(q=>q.querySelector('.qh').addEventListener('click',()=>pick(q.id.slice(1),!wide.matches)));
-$$('#qtabs .pill').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;$$('#qtabs .pill').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  qas.forEach(q=>q.hidden=f!=='all'&&q.dataset.g!==f);if(wide.matches){const c=$('#qs .qa.on');if(!c||c.hidden)pick(qas.find(q=>!q.hidden).id.slice(1));}fit();}));
-deck.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d||!e.target.matches('.qh'))return;const v=qas.filter(q=>!q.hidden),k=v.indexOf(e.target.closest('.qa')),t=v[k+d];if(t){e.preventDefault();t.querySelector('.qh').focus();if(wide.matches)pick(t.id.slice(1));}});
-document.addEventListener('click',e=>{const b=e.target.closest('.seg .pill');if(!b)return;const g=b.closest('.seg');g.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));g.querySelectorAll('.opt6').forEach(o=>o.hidden=o.dataset.o!==b.dataset.o);fit();});
-new ResizeObserver(fit).observe(deck);wide.addEventListener('change',()=>{if(wide.matches&&!$('#qs .qa.on'))pick(1);fit();});if(wide.matches)pick(1);document.fonts?.ready.then(fit);
-const showFig=n=>{$$('.fig').forEach(f=>f.hidden=f.querySelector('.stage').dataset.fig!==n);$$('#ftabs .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fig===n));};
-$$('#ftabs .pill').forEach(b=>b.addEventListener('click',()=>showFig(b.dataset.fig)));
-function showQ(n){const d=$('#q'+n);curQ=n;qd.dataset.g=d.dataset.g;$('#dn').textContent='?';$('#dq').textContent=d.querySelector('.qt').textContent;
-  $('#db').innerHTML=d.querySelector('.qb').innerHTML;$('#db').querySelectorAll('.tofig,.qk,.qbig').forEach(x=>x.remove());qd.showModal();qd.scrollTop=0;}
-document.addEventListener('click',e=>{
-  const p=e.target.closest('.pin');if(p)return showQ(p.dataset.q);
-  const t=e.target.closest('.tofig');if(t)return toFig(t.dataset.q);
-  const b=e.target.closest('.big');if(b){const st=$(`.fig .stage[data-fig="${b.dataset.fig}"]`);$('#fs').replaceChildren(st.cloneNode(true));$('#ft').textContent=st.querySelector('img').alt;return fd.showModal();}
-  if(e.target.closest('.x')||e.target===qd||e.target===fd)return e.target.closest('dialog').close();
-  if(e.target.closest('#db a')){qd.close();if(fd.open)fd.close();}});
-function toFig(n){$('#t1').open=true;const fg=$$('.fig').find(f=>f.querySelector(`.pin[data-q="${n}"]`))||$('.fig');showFig(fg.querySelector('.stage').dataset.fig);const all=[...fg.querySelectorAll(`.stage>[data-q="${n}"]`)],ps=all.filter(x=>x.matches('.pin')).length?all.filter(x=>x.matches('.pin')):all;ps[0].closest('.fig').scrollIntoView({block:'center'});
-  ps.forEach(p=>{p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash','on');setTimeout(()=>p.classList.remove('flash','on'),4000);});}
-$('#dgo').addEventListener('click',()=>{qd.close();if(fd.open)fd.close();$('#qtabs .pill').click();pick(curQ);(wide.matches?$('#ask'):$('#q'+curQ)).scrollIntoView({block:'start'});});
-// 미정 설명
-const tip=document.createElement('div');tip.className='tip5';tip.setAttribute('role','tooltip');tip.hidden=true;
-function showTip(el){(el.closest('dialog')||document.body).append(tip);tip.innerHTML='<b></b><p></p>';tip.firstChild.textContent=el.dataset.t;tip.lastChild.textContent=el.dataset.d;tip.hidden=false;
-  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
-  tip.style.left=Math.max(12,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-12))+'px';tip.style.top=(r.top-h-12>70?r.top-h-12:r.bottom+12)+'px';}
-const hideTip=()=>{tip.hidden=true;};
-for(const t of ['mouseover','focusin','click'])document.addEventListener(t,e=>{const n=e.target.closest?.('.note5');if(n)showTip(n);else if(t!=='focusin')hideTip();});
-document.addEventListener('focusout',hideTip);addEventListener('scroll',hideTip,{passive:true,capture:true});
+$('#cands').innerHTML=C.map(c=>`<div class="c"><small>${esc(c[1])}</small><h3>${esc(c[0])}</h3><p>${esc(c[2])}</p></div>`).join('');
+const press=(b,v)=>b.setAttribute('aria-pressed',v);
+// 구성도
+const showFig=n=>{$$('.fig').forEach(f=>f.hidden=f.dataset.fig!==n);$$('#ftabs button').forEach(b=>press(b,b.dataset.fig===n));hide();};
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.append(pop);let on=null,at=0;
+function hide(){pop.hidden=true;on?.setAttribute('aria-expanded','false');on=null;}
+function show(b){if(on===b)return;hide();on=b;at=Date.now();b.setAttribute('aria-expanded','true');
+  if(b.classList.contains('pin')){const q=$('#q'+b.dataset.q);pop.innerHTML='<b></b><ul></ul><button type="button">배경까지 보기</button>';pop.firstChild.textContent=$('.qt',q).textContent;pop.children[1].innerHTML=$('.askbox ul',q).innerHTML;pop.lastChild.onclick=()=>{hide();goQ(q);};}
+  else{pop.innerHTML='<b></b><p></p>';pop.firstChild.textContent=b.dataset.t;pop.lastChild.textContent=b.dataset.d;}
+  pop.setAttribute('aria-label',pop.firstChild.textContent);pop.hidden=false;
+  const r=b.getBoundingClientRect(),o=document.body.getBoundingClientRect(),W=document.documentElement.clientWidth,w=pop.offsetWidth,h=pop.offsetHeight;
+  const x=Math.max(16,Math.min(r.right-w,W-w-16)),up=r.bottom+10+h>innerHeight&&r.top-h-10>60;
+  pop.style.left=x+scrollX+'px';pop.style.top=(up?r.top-h-10:r.bottom+10)+scrollY+'px';}
+const tag=e=>e.target.closest?.('.stage button');
+document.addEventListener('click',e=>{const b=tag(e);if(b)show(b);else if(!e.target.closest('.pop'))hide();});
+document.addEventListener('mouseover',e=>{const b=tag(e);if(b?.classList.contains('tbd'))show(b);else if(on?.classList.contains('tbd')&&!e.target.closest('.pop'))hide();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=on;hide();b?.focus();}});
+$$('.fs').forEach(f=>f.addEventListener('scroll',()=>{if(Date.now()-at>300)hide();}));addEventListener('resize',()=>{if(Date.now()-at>300)hide();});
+$$('#ftabs button').forEach(b=>b.addEventListener('click',()=>showFig(b.dataset.fig)));
+// 질문
+const filter=f=>{$$('#qtabs button').forEach(b=>press(b,b.dataset.f===f));$$('#ask .q').forEach(q=>q.hidden=f!=='all'&&q.dataset.g!==f);};
+$$('#qtabs button').forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
+function goQ(q){filter('all');q.open=true;q.scrollIntoView({block:'start'});}
+$$('.tofig').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q,t=$(`.stage .pin[data-q="${q}"]`)||$(`.stage .tbd[data-q="${q}"]`);showFig(t.closest('.fig').dataset.fig);t.closest('.fig').scrollIntoView({block:'center',behavior:'instant'});t.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});setTimeout(()=>show(t),60);}));
 // 목차
 const side=$('#side'),links=$$('#side nav a'),mo=$('#mopen');
-const drawer=on=>{side.classList.toggle('open',on);mo.setAttribute('aria-expanded',on);mo.textContent=on?'닫기':'목차';};
+const drawer=v=>{side.classList.toggle('open',v);mo.setAttribute('aria-expanded',v);mo.textContent=v?'닫기':'목차';};
 mo.addEventListener('click',()=>drawer(!side.classList.contains('open')));
-document.addEventListener('click',e=>{if(side.classList.contains('open')&&!e.target.closest('.side,.mbar'))drawer(false);});
-addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false);});
-let cur=0,lock=0;
-function mark(i){cur=i;links.forEach((a,k)=>{a.classList.toggle('cur',k===i);if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
-  $('#mcur').textContent=links[i].textContent;$('#prev').disabled=i===0;$('#next').disabled=i===links.length-1;
-  const a=links[i],n=a.parentElement;if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2;}
-function spy(){if(Date.now()<lock)return;let k=0;links.forEach((a,i)=>{const el=$(a.getAttribute('href'));if(el.getClientRects().length&&el.getBoundingClientRect().top<innerHeight*.35)k=i;});
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=links.length-1;if(k!==cur)mark(k);}
-const go=i=>{lock=Date.now()+400;mark(i);drawer(false);};
-links.forEach((a,i)=>a.addEventListener('click',()=>go(i)));
-$('#prev').addEventListener('click',()=>links[cur-1]?.click());$('#next').addEventListener('click',()=>links[cur+1]?.click());
-addEventListener('scroll',spy,{passive:true});mark(0);spy();
+document.addEventListener('click',e=>{if(!e.target.closest('.side,.mbar')||e.target.closest('.side a'))drawer(false);});
+let cur=-1;function spy(){let k=0;links.forEach((a,i)=>{if($(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.35)k=i;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=links.length-1;if(k===cur)return;cur=k;links.forEach((a,i)=>{a.classList.toggle('cur',i===k);i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');});$('#mcur').textContent=links[k].textContent;}
+addEventListener('scroll',spy,{passive:true});spy();
 }
 </script>
 </body>
