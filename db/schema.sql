@@ -130,10 +130,22 @@ CREATE TABLE reviews (
   member_id  text NOT NULL REFERENCES members(member_id),
   rating     int NOT NULL CHECK (rating BETWEEN 1 AND 5),
   skin_type  text,
-  body       text NOT NULL,
-  created_at timestamptz NOT NULL
+  title      text,                             -- 원문
+  title_ko   text,                             -- 번역문
+  body       text,                             -- 원문. 받은 데이터에 원문이 없으면 NULL
+  body_ko    text,                             -- 번역문. 번역이 필요 없거나 안 됐으면 NULL
+  created_at timestamptz NOT NULL,
+  source     text NOT NULL DEFAULT 'seed' CHECK (source IN ('seed','sephora')),
+  sephora_review_no int UNIQUE REFERENCES sephora.reviews(review_no),  -- 실제 상품·작성일은 이 행에 있다
+  CHECK (body IS NOT NULL OR body_ko IS NOT NULL),
+  CHECK ((source = 'sephora') = (sephora_review_no IS NOT NULL))
 );
 CREATE INDEX reviews_product_idx ON reviews (product_id);
+-- 화면·챗봇용: 번역문이 있으면 번역문, 없으면 원문
+CREATE VIEW review_view AS
+SELECT review_id, product_id, member_id, rating, skin_type, COALESCE(title_ko, title) AS title, COALESCE(body_ko, body) AS body,
+       body_ko IS NOT NULL AS is_translated, source, created_at
+FROM reviews;
 
 CREATE TABLE faq (
   faq_id   serial PRIMARY KEY,
