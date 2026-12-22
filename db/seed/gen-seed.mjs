@@ -330,3 +330,5 @@ for (const [name, { cols, rows }] of Object.entries(files)) {
   summary.push(`${name.padEnd(20)} ${rows.length.toLocaleString()}`);
 }
 console.log(summary.join("\n"));
+
+await import("./gen-sephora.mjs"); // Sephora 상품·리뷰

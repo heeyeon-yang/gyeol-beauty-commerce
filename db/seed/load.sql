@@ -12,6 +12,9 @@
 \copy orders FROM 'seed/out/orders.csv' CSV HEADER
 \copy order_items FROM 'seed/out/order_items.csv' CSV HEADER
 \copy reviews (product_id,member_id,rating,skin_type,body,created_at) FROM 'seed/out/reviews.csv' CSV HEADER
+\copy sephora.products FROM 'seed/out/sephora_products.csv' CSV HEADER
+\copy sephora.reviews FROM 'seed/out/sephora_reviews.csv' CSV HEADER
+\copy reviews (product_id,member_id,rating,skin_type,title,title_ko,body,body_ko,created_at,source,sephora_review_no) FROM 'seed/out/reviews_sephora.csv' CSV HEADER
 \copy faq (category,question,answer) FROM 'seed/out/faq.csv' CSV HEADER
 SELECT setval(pg_get_serial_sequence('brands','brand_id'), (SELECT max(brand_id) FROM brands));
 SELECT setval(pg_get_serial_sequence('categories','category_id'), (SELECT max(category_id) FROM categories));
