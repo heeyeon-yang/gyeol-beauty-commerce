@@ -346,6 +346,7 @@ main :is(p,li,dd,dt,td,th,h2,h3,b,span,div,summary,figcaption){text-wrap:wrap!im
 /* 좁은 카드에서는 한 단어만 남는 줄을 막음 */
 main :is(.c,.steps,.flow,.flow3,.pillars) :is(p,dd,li,span,h3){text-wrap:pretty!important}
 .p2 .top mark{--mk:light-dark(rgb(217 92 136/.14),rgb(255 159 193/.2))}
+.flow3 .nx{margin-top:12px}.ops{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:12px 0 0;line-height:1.7}.ops dt{font-weight:700}.ops dd{margin:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -357,7 +358,7 @@ main :is(.c,.steps,.flow,.flow3,.pillars) :is(p,dd,li,span,h3){text-wrap:pretty!
 <header class="s0" id="status"><div class="intro"><div class="w"><div><h1>2팀 1차 멘토링</h1><p>주제 두 가지를 검토했고, <b>1안을 메인으로 구체화했습니다.</b></p></div><p class="jump"><a href="#ask">질문 보기</a><a href="#t2">2안 보기</a></p></div></div>
 <div class="top"><div class="w"><p class="eb"><b>1안</b>메인 주제</p><h2>하이브리드 클라우드 기반 무중단 이관 프로젝트</h2>
 <p class="sum">국내몰과 글로벌몰을 운영 중인 쇼핑몰에서 <mark>글로벌몰을 AWS로 마이그레이션하고, 두 환경을 연결해 운영</mark>한다.</p></div></div><div class="w">
-<ol class="flow3"><li><div class="hd"><small>1단계</small><b>온프렘 구축</b></div><p>서울 IDC 환경에 국내몰과 글로벌몰을 이중화해 구축한다. 구축 위치는 <mark>노트북과 kt cloud 중에서 검토하고 있다.</mark></p></li><li><div class="hd"><small>2단계</small><b>마이그레이션</b></div><p>글로벌몰만 AWS 미국 리전으로 무중단 이관하고, 국내몰은 서울 IDC에 유지한다.</p></li><li><div class="hd"><small>3단계</small><b>AWS 글로벌 운영</b></div><p>서울 IDC와 AWS를 연동해 운영한다. 장애 대응은 AIOps, 비용 관리는 FinOps로 한다.</p></li></ol>
+<ol class="flow3"><li><div class="hd"><small>1단계</small><b>온프렘 구축</b></div><p>회원 1,200만 명 규모인 뷰티 쇼핑몰의 국내몰과 글로벌몰을 서울 IDC 환경에 구축한다.</p><p class="nx">구축 위치는 <mark>노트북과 kt cloud 중에서 검토 중</mark></p></li><li><div class="hd"><small>2단계</small><b>마이그레이션</b></div><p><mark>글로벌몰만</mark> AWS 미국 리전으로 무중단 이관하고, 국내몰은 서울 IDC에 유지한다.</p></li><li><div class="hd"><small>3단계</small><b>AWS 글로벌 운영</b></div><p>서울 IDC와 AWS를 연동해 운영한다.</p><dl class="ops"><dt>연동</dt><dd>통합 모니터링, 상품과 재고 동기화</dd><dt>안정성</dt><dd>국내몰 DR, 백업, 자동 확장</dd><dt>배포</dt><dd>Argo CD로 배포 자동화</dd><dt>장애 대응</dt><dd>AIOps</dd><dt>비용 관리</dt><dd>FinOps</dd></dl></li></ol>
 
 </div></header>
 
